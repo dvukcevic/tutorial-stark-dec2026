@@ -1,0 +1,61 @@
+project:
+  type: website
+  render:
+    - "*.qmd"
+
+website:
+  title: "Permutation & Randomisation Tests in Practice"
+  description: "A three-hour tutorial presented by Philip B. Stark at Monash University on 10 December 2026."
+  site-url: https://dvukcevic.github.io/tutorial-stark-dec2026
+  repo-url: https://github.com/dvukcevic/tutorial-stark-dec2026
+  repo-actions: [source]
+  open-graph: true
+  llms-txt: true
+  navbar:
+    search: true
+    title: "Nonparametric testing"
+    left:
+      - href: index.qmd
+        text: Overview
+      - text: Content
+        menu:
+          - href: 01_notes_and_lab.qmd
+          - href: 02_notes_and_lab.qmd
+          - href: 03_notes_and_lab.qmd
+    tools:
+      - icon: github
+        href: https://github.com/dvukcevic/tutorial-stark-dec2026
+        aria-label: GitHub repository
+  page-navigation: true
+  back-to-top-navigation: true
+  page-footer:
+    left: "Built with [Quarto](https://quarto.org/)"
+    right: "Content licensed under [CC BY-SA 4.0](http://creativecommons.org/licenses/by-sa/4.0/)"
+
+author:
+  - name:
+      given: Philip B.
+      family: Stark
+    orcid: 0000-0002-3771-9604
+    email:  stark@stat.berkeley.edu
+    affiliations:
+      - name: University of California, Berkeley
+
+date: 2026-12-10
+date-format: "D MMMM YYYY"
+published-title: "Presented on"
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    toc: true
+    #toc-depth: 3
+    #code-fold: false
+    #code-tools: true
+    #highlight-style: github
+    df-print: paged
+
+execute:
+  freeze: auto

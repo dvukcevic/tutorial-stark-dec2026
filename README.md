@@ -1,0 +1,52 @@
+# Permutation & randomisation tests in practice
+
+A three-hour tutorial presented by [Philip B. Stark][philip] at
+[Monash University][monash] on 10 December 2026.
+
+[philip]: https://statistics.berkeley.edu/people/philip-b-stark
+[monash]: https://www.monash.edu/
+
+
+## Course summary
+
+Data are often analysed using parametric models that change the subject: the
+statistical null does not capture the scientific null and may even contradict
+how the data were collected. That results in a Type III error – testing a
+statistical null that has little to do with the scientific null. In many cases,
+an analysis that honours the real problem can be based on permutation or
+randomisation tests. Moreover, permutation and randomisation tests are easier
+to explain, teach, and reason about. This is not a new idea: it goes back at
+least to Fisher (1935) and Pitman (1937), but has been extended substantially.
+This interactive tutorial will explore how permutation and randomisation tests
+put experimental design and null hypotheses front and centre.
+
+Topics include:
+
+- simulation, randomisation, and permutation tests,
+- Monte Carlo permutation tests versus “full group” permutation tests,
+- exact Monte Carlo p-values,
+- nonparametric combinations of tests,
+- numerical issues and the quality of pseudorandom number generators (PRNGs),
+- permutation confidence sets for a shift parameter in the two-sample problem,
+- permutation confidence sets for the average treatment effect in RCTs with
+  binary treatments and binary outcomes, and
+- a brief discussion of the connection between permutation tests and conformal
+  prediction.
+
+The tutorial includes software demos and hands-on coding exercises. No
+prior experience with randomisation testing is required.
+
+
+## Licence
+
+[![Creative Commons License][cc-img]][cc]  
+This work is licensed under a [Creative Commons Attribution-ShareAlike 4.0
+International License][cc].
+
+[cc]: http://creativecommons.org/licenses/by-sa/4.0/
+[cc-img]: https://licensebuttons.net/l/by-sa/4.0/88x31.png
+
+
+## Acknowledgements
+
+Thanks to... `[TODO: add any info here]`

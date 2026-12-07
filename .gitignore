@@ -1,0 +1,17 @@
+# Quarto build & internal cache
+/.quarto/
+/_site/
+*_cache/
+/cache/
+*.local
+
+# R & RStudio session files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+
+# Operating system & editor clutter
+.DS_Store
+Thumbs.db

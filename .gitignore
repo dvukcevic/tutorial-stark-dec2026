@@ -4,6 +4,7 @@
 *_cache/
 /cache/
 *.local
+**/*.quarto_ipynb
 
 # R & RStudio session files
 .Rproj.user/

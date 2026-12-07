@@ -1,0 +1,149 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Permutation & Randomisation Tests in Practice",
+    "section": "",
+    "text": "A three-hour tutorial presented by Philip B. Stark at Monash University."
+  },
+  {
+    "objectID": "index.html#overview",
+    "href": "index.html#overview",
+    "title": "Permutation & Randomisation Tests in Practice",
+    "section": "Overview",
+    "text": "Overview\nData are often analysed using parametric models that change the subject: the statistical null does not capture the scientific null and may even contradict how the data were collected. That results in a Type III error – testing a statistical null that has little to do with the scientific null. In many cases, an analysis that honours the real problem can be based on permutation or randomisation tests. Moreover, permutation and randomisation tests are easier to explain, teach, and reason about. This is not a new idea: it goes back at least to Fisher (1935) and Pitman (1937), but has been extended substantially. This interactive tutorial will explore how permutation and randomisation tests put experimental design and null hypotheses front and centre.\nTopics include:\n\nsimulation, randomisation, and permutation tests,\nMonte Carlo permutation tests versus “full group” permutation tests,\nexact Monte Carlo p-values,\nnonparametric combinations of tests,\nnumerical issues and the quality of pseudorandom number generators (PRNGs),\npermutation confidence sets for a shift parameter in the two-sample problem,\npermutation confidence sets for the average treatment effect in RCTs with binary treatments and binary outcomes, and\na brief discussion of the connection between permutation tests and conformal prediction.\n\nThe tutorial includes software demos and hands-on coding exercises.\n\n\n\n\n\n\nNoteWho this tutorial is for\n\n\n\nDesigned especially for PhD students, junior academic staff, and researchers familiar with classical statistics. No prior experience with randomisation testing is required."
+  },
+  {
+    "objectID": "index.html#content",
+    "href": "index.html#content",
+    "title": "Permutation & Randomisation Tests in Practice",
+    "section": "Content",
+    "text": "Content\n\nDesign, nulls & test inversion\nMonte Carlo computation & reproducibility gotchas\nBroader test structures & conformal teaser"
+  },
+  {
+    "objectID": "index.html#setup-prerequisites",
+    "href": "index.html#setup-prerequisites",
+    "title": "Permutation & Randomisation Tests in Practice",
+    "section": "Setup & prerequisites",
+    "text": "Setup & prerequisites\n\nSoftware environment: [TODO: Specify R or Python version, key packages, and how participants access notebooks/scripts]\nPre-session check: [TODO: Add a quick command or snippet to verify packages and random number generation work smoothly]"
+  },
+  {
+    "objectID": "index.html#further-reading",
+    "href": "index.html#further-reading",
+    "title": "Permutation & Randomisation Tests in Practice",
+    "section": "Further reading",
+    "text": "Further reading\n\n[TODO: Add links/citations to papers]\n[TODO: Add links to other online resources]"
+  },
+  {
+    "objectID": "index.html#licence",
+    "href": "index.html#licence",
+    "title": "Permutation & Randomisation Tests in Practice",
+    "section": "Licence",
+    "text": "Licence\n\nThis work is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License."
+  },
+  {
+    "objectID": "index.html#acknowledgements",
+    "href": "index.html#acknowledgements",
+    "title": "Permutation & Randomisation Tests in Practice",
+    "section": "Acknowledgements",
+    "text": "Acknowledgements\nThanks to… [TODO: add any info here]\nThis website is built with Quarto."
+  },
+  {
+    "objectID": "02_notes_and_lab.html",
+    "href": "02_notes_and_lab.html",
+    "title": "Part 2: Monte Carlo computation & reproducibility gotchas",
+    "section": "",
+    "text": "Full enumeration, subgroups, and Monte Carlo: [TODO: Explain when exact enumeration is feasible vs. impractical and how subgroups / Monte Carlo sampling enter]\nTaxonomy of Monte Carlo tests: [TODO: Contrast simulation tests, randomization tests, and permutation tests]"
+  },
+  {
+    "objectID": "02_notes_and_lab.html#from-full-enumeration-to-monte-carlo",
+    "href": "02_notes_and_lab.html#from-full-enumeration-to-monte-carlo",
+    "title": "Part 2: Monte Carlo computation & reproducibility gotchas",
+    "section": "",
+    "text": "Full enumeration, subgroups, and Monte Carlo: [TODO: Explain when exact enumeration is feasible vs. impractical and how subgroups / Monte Carlo sampling enter]\nTaxonomy of Monte Carlo tests: [TODO: Contrast simulation tests, randomization tests, and permutation tests]"
+  },
+  {
+    "objectID": "02_notes_and_lab.html#conservative-simulation-p-values",
+    "href": "02_notes_and_lab.html#conservative-simulation-p-values",
+    "title": "Part 2: Monte Carlo computation & reproducibility gotchas",
+    "section": "2. Conservative Simulation \\(P\\)-Values",
+    "text": "2. Conservative Simulation \\(P\\)-Values\n\nWhy “plus one adds something”: [TODO: Explain why (hits + 1) / (reps + 1) gives a valid/conservative level bound rather than treating Monte Carlo solely as an approximation error]\n\n\n\n\n\n\n\nNoteKey Takeaway on Replicate Counts\n\n\n\n[TODO: Note how choosing the number of Monte Carlo replicates interacts with significance level alpha and discreteness]"
+  },
+  {
+    "objectID": "02_notes_and_lab.html#practical-prng-sampling-gotchas",
+    "href": "02_notes_and_lab.html#practical-prng-sampling-gotchas",
+    "title": "Part 2: Monte Carlo computation & reproducibility gotchas",
+    "section": "3. Practical PRNG & Sampling Gotchas",
+    "text": "3. Practical PRNG & Sampling Gotchas\n\nState spaces, seeds, and pigeonhole principle: [TODO: Summarize finite state spaces, seed hygiene, and reproducibility]\nGenerators and integer/sampling pitfalls: [TODO: Cover LCG/MT/cryptographic hash overview, integer scaling/masking, R quirks, and shuffling/sampling methods; link to permute-prng.ipynb]\n\n\n\n\n\n\n\nWarningNumerical & Reproducibility Traps\n\n\n\n[TODO: Highlight 2–3 concrete coding bugs—such as biased integer mapping or unintended sampling replacement/order effects]"
+  },
+  {
+    "objectID": "02_notes_and_lab.html#hands-on-lab-2-monte-carlo-p-values-sampling-quirks-15-min",
+    "href": "02_notes_and_lab.html#hands-on-lab-2-monte-carlo-p-values-sampling-quirks-15-min",
+    "title": "Part 2: Monte Carlo computation & reproducibility gotchas",
+    "section": "Hands-On Lab 2: Monte Carlo \\(P\\)-Values & Sampling Quirks (~15 min)",
+    "text": "Hands-On Lab 2: Monte Carlo \\(P\\)-Values & Sampling Quirks (~15 min)\n\n\n\n\n\n\nImportantYour Task\n\n\n\n\nImplement \\((\\text{hits} + 1) / (\\text{reps} + 1)\\) for a Monte Carlo test and check how results behave across seeds and replicate counts.\nInspect the starter snippet for a subtle PRNG or sampling quirk and test how it affects output.\n\n\n\n[TODO: Insert starter code chunk in R or Python with # TODO: markers and a small diagnostic/quirk to explore]\n\n\n\n\n\n\nTipCheck Your Intuition\n\n\n\n[TODO: Add 1–2 reflection questions on why \"plus one\" matters in finite samples and how to spot sampling bugs early]"
+  },
+  {
+    "objectID": "01_notes_and_lab.html",
+    "href": "01_notes_and_lab.html",
+    "title": "Part 1: Design, nulls & test inversion",
+    "section": "",
+    "text": "Honouring design and null hypotheses: [TODO: Contrast classical model-based assumptions with design-based / null-based symmetries]\nTwo-sample pitfalls & teaching evaluations: [TODO: Outline the teaching evaluation / two-sample examples and why standard t-tests can mislead]\n\n\n\n\n\n\n\nNoteClassical vs. Permutation Framing\n\n\n\n[TODO: Add a 2–3 bullet summary of what changes when moving from parametric models to permutation/randomisation inference for an audience already comfortable with classical tests]"
+  },
+  {
+    "objectID": "01_notes_and_lab.html#why-permutation-and-randomisation-tests",
+    "href": "01_notes_and_lab.html#why-permutation-and-randomisation-tests",
+    "title": "Part 1: Design, nulls & test inversion",
+    "section": "",
+    "text": "Honouring design and null hypotheses: [TODO: Contrast classical model-based assumptions with design-based / null-based symmetries]\nTwo-sample pitfalls & teaching evaluations: [TODO: Outline the teaching evaluation / two-sample examples and why standard t-tests can mislead]\n\n\n\n\n\n\n\nNoteClassical vs. Permutation Framing\n\n\n\n[TODO: Add a 2–3 bullet summary of what changes when moving from parametric models to permutation/randomisation inference for an audience already comfortable with classical tests]"
+  },
+  {
+    "objectID": "01_notes_and_lab.html#weak-vs.-strong-nulls",
+    "href": "01_notes_and_lab.html#weak-vs.-strong-nulls",
+    "title": "Part 1: Design, nulls & test inversion",
+    "section": "2. Weak vs. Strong Nulls",
+    "text": "2. Weak vs. Strong Nulls\n\nWeak vs. strong nulls in the two-sample problem: [TODO: Explain the distinction, when they coincide or diverge, and implications for test statistics and interpretation]"
+  },
+  {
+    "objectID": "01_notes_and_lab.html#duality-inverting-tests-into-confidence-sets",
+    "href": "01_notes_and_lab.html#duality-inverting-tests-into-confidence-sets",
+    "title": "Part 1: Design, nulls & test inversion",
+    "section": "3. Duality & Inverting Tests into Confidence Sets",
+    "text": "3. Duality & Inverting Tests into Confidence Sets\n\nRecapping duality: [TODO: Briefly connect hypothesis tests at level alpha with confidence sets—building on participants' classical background]\nInverting permutation tests: [TODO: Explain inverting a family of tests over candidate parameters and why non-continuity of P-values requires care]\n\n\n\n\n\n\n\nWarningWatch Out for Step-Changes in \\(P\\)-Values\n\n\n\n[TODO: Highlight why discrete/Monte Carlo P-values jump as a parameter varies and how that affects confidence set construction]"
+  },
+  {
+    "objectID": "01_notes_and_lab.html#hands-on-lab-1-two-sample-comparison-grid-inversion-15-min",
+    "href": "01_notes_and_lab.html#hands-on-lab-1-two-sample-comparison-grid-inversion-15-min",
+    "title": "Part 1: Design, nulls & test inversion",
+    "section": "Hands-On Lab 1: Two-Sample Comparison & Grid Inversion (~15 min)",
+    "text": "Hands-On Lab 1: Two-Sample Comparison & Grid Inversion (~15 min)\n\n\n\n\n\n\nImportantYour Task\n\n\n\n\nCompare a two-sample permutation test against a standard two-sample \\(t\\)-test on the sample data below.\nInvert the test across a grid of candidate shift values \\(\\Delta\\) to inspect the resulting confidence set.\nNote where the \\(P\\)-value jumps or behaves non-smoothly.\n\n\n\n[TODO: Insert starter code chunk in R or Python with synthetic/example data and clear # TODO: markers]\n\n\n\n\n\n\nTipCheck Your Intuition\n\n\n\n[TODO: Add 1–2 reflection questions comparing the parametric confidence interval/test with the permutation inversion result]"
+  },
+  {
+    "objectID": "03_notes_and_lab.html",
+    "href": "03_notes_and_lab.html",
+    "title": "Part 3: Broader test structures & conformal teaser",
+    "section": "",
+    "text": "Nonparametric combinations of tests: [TODO: Introduce combining multiple test statistics/views when alternatives are complex; point to tests-combo.ipynb]\nDistance-based and multi-group perspectives: [TODO: Connect multi-group / ANOVA-style and distance-based tests; point to permute-distance.ipynb]\n\n\n\n\n\n\n\nNoteMatching the Test Statistic to the Alternative\n\n\n\n[TODO: Summarize how choice of test statistic or combination rule shapes power against location vs. scale/shape/multivariate alternatives]"
+  },
+  {
+    "objectID": "03_notes_and_lab.html#beyond-basic-two-sample-tests",
+    "href": "03_notes_and_lab.html#beyond-basic-two-sample-tests",
+    "title": "Part 3: Broader test structures & conformal teaser",
+    "section": "",
+    "text": "Nonparametric combinations of tests: [TODO: Introduce combining multiple test statistics/views when alternatives are complex; point to tests-combo.ipynb]\nDistance-based and multi-group perspectives: [TODO: Connect multi-group / ANOVA-style and distance-based tests; point to permute-distance.ipynb]\n\n\n\n\n\n\n\nNoteMatching the Test Statistic to the Alternative\n\n\n\n[TODO: Summarize how choice of test statistic or combination rule shapes power against location vs. scale/shape/multivariate alternatives]"
+  },
+  {
+    "objectID": "03_notes_and_lab.html#conformal-prediction-teaser-810-min",
+    "href": "03_notes_and_lab.html#conformal-prediction-teaser-810-min",
+    "title": "Part 3: Broader test structures & conformal teaser",
+    "section": "2. Conformal Prediction Teaser (~8–10 min)",
+    "text": "2. Conformal Prediction Teaser (~8–10 min)\n\nExchangeability as the common thread: [TODO: Show how exchangeability links permutation/rank reasoning to distribution-free conformal prediction sets]\nWhere to go next: [TODO: Add brief pointers to conformal prediction references/notebooks for participants wanting a deeper dive]"
+  },
+  {
+    "objectID": "03_notes_and_lab.html#hands-on-lab-3-combineddistance-tests-toy-conformal-teaser-15-min",
+    "href": "03_notes_and_lab.html#hands-on-lab-3-combineddistance-tests-toy-conformal-teaser-15-min",
+    "title": "Part 3: Broader test structures & conformal teaser",
+    "section": "Hands-On Lab 3: Combined/Distance Tests & Toy Conformal Teaser (~15 min)",
+    "text": "Hands-On Lab 3: Combined/Distance Tests & Toy Conformal Teaser (~15 min)\n\n\n\n\n\n\nImportantYour Task\n\n\n\n\nCompare a combined or distance-based permutation test against a simpler test on a non-shift or multi-feature example.\n(Optional teaser) Run the short toy conformal prediction snippet and see how rank/nonconformity scores produce a prediction interval.\n\n\n\n[TODO: Insert starter code chunk in R or Python with # TODO: markers for the test comparison and optional conformal teaser]\n\n\n\n\n\n\nTipWrap-Up Reflection\n\n\n\n[TODO: Add 1–2 closing questions connecting exchangeability, test design, and confidence/prediction sets in participants' own work]"
+  }
+]

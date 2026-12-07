@@ -1,0 +1,10 @@
+# Permutation & Randomisation Tests in Practice
+
+> A three-hour tutorial presented by Philip B. Stark at Monash University on 10 December 2026.
+
+## Pages
+
+- [Permutation & Randomisation Tests in Practice](https://dvukcevic.github.io/tutorial-stark-dec2026/index.llms.md)
+- [Part 2: Monte Carlo computation & reproducibility gotchas](https://dvukcevic.github.io/tutorial-stark-dec2026/02_notes_and_lab.llms.md)
+- [Part 1: Design, nulls & test inversion](https://dvukcevic.github.io/tutorial-stark-dec2026/01_notes_and_lab.llms.md)
+- [Part 3: Broader test structures & conformal teaser](https://dvukcevic.github.io/tutorial-stark-dec2026/03_notes_and_lab.llms.md)

@@ -1,0 +1,197 @@
+---
+format:
+  html:
+    css: notebook.css
+---
+
+# Case study: Gender Bias in Student Evaluations of Teaching
+
+This example involved randomizing students to four treatments
+(actually 6, but only 4 matter for the discussion here).
+
+MacNell, Driscoll, and Hunt (2014. [What's in a Name: Exposing Gender Bias in Student Ratings of Teaching](http://link.springer.com/article/10.1007%2Fs10755-014-9313-4), _Innovative Higher Education_) conducted a controlled, randomized experiment on
+the effect of students' perception of instructors' gender on teaching evaluations
+in an online course.
+Students in the class did not know the instructors' true genders.
+
+MacNell et al. randomized 47 students in an online course into four groups: two taught by a female
+instructor (12 students with 12 responders and 11 students with 8 responders)
+and two by a male instructor (11 students with 11 responders and 13 students with 12 responders).
+One of the groups taught by each instructor was led to believe the instructor was male ('Adam');
+the other was led to believe the instructor was female ('Lilian').
+(The nonresponders were all in the sections where the TA used the female name.)
+Comparable instructor biographies were given to all students.
+Instructors treated the groups identically, including returning assignments at the same time.
+
+When students thought the instructor was female, the responding students rated the instructor lower, on average,
+in every aspect of teaching.
+
+In the actual randomization, all ${{47} \choose {11, 11, 12, 13}} = 5.44e+25$ allocations
+were (intended to be) equally likely.
+But there might be real differences between the two instructors.
+Hence, we'd like to use each of them as their own "control."
+
+Each student's potential outcomes are represented by a ticket with 4 numbers:
+
++ the rating the student would assign to instructor A if instructor A is identified as male
++ the rating the student would assign to instructor A if instructor A is identified as female
++ the rating the student would assign to instructor B if instructor B is identified as male
++ the rating the student would assign to instructor B if instructor B is identified as female
+
+The null hypothesis is that the first two numbers are equal and the second two numbers are equal,
+but the first two numbers might differ from the second two numbers.
+
+This corresponds to the hypohtesis that  
+students assigned to a given TA would rate that TA the same whether that TA used the male or female name.
+
+For all students assigned instructor A, we know both of the first two numbers if the hull hypothesis
+is true; but we know neither of the second two numbers.
+
+Similarly, if the null hypothesis is true, we know both of the second two numbers for all students
+assigned to instructor B, but we know neither of the first two numbers for those students.
+
+Because of how the randomization was performed, all allocations 
+of students to sections that keep the number of students in each section the same are equally likely, so
+in particular all allocations that keep the same students assigned to each actual instructor
+the same are equally likely.
+This is a subgroup of the full permutation group; because of how the randomization was performed,
+the allocations were equally likely a priori, and this is also a randomization test.
+
+Hence, all ${23 \choose 12}$ ways of splitting the 23 students assigned to the female instructor into two groups, one with 11 students and one with 12, are equally likely. 
+Similarly, all
+${24 \choose 11}$ ways of splitting the 24 students assigned to the male instructor into two groups, one with 13 students and one with 11, are equally likely.
+
+We can thus imagine shuffling the female TA's students between her sections, and the male TA's students
+between his sections, and examine the distribution of the difference between the mean score for the sections where the
+TA was identified as male is larger than the mean score for the sections where the TA was identified as
+female.
+(The 4 nonresponders are also allocated at random between sections of the same 
+instructor; they are not included in the averages for the section where they land.)
+
+If the difference is rarely as large as the observed mean difference, the observed mean difference gives
+evidence that being identified as female really does lower the scores.
+
+The original analysis used Student's t-test.
+
+| Characteristic | M - F | Randomization $P$ | t-test $P$ |
+|:---------------|------:|------------------:|-----------:|
+| Overall | 0.47 | 0.12 | 0.128 |
+| Professional | 0.61 | 0.07 | 0.124 |
+| Respectful | 0.61 | 0.06 | 0.124 |
+| Caring | 0.52 | 0.10 | 0.071 |
+| Enthusiastic | 0.57 | 0.06 | 0.112 |
+| Communicate | 0.57 | 0.07 | NA |
+| Helpful | 0.46 | 0.17 | 0.049 |
+| Feedback | 0.47 | 0.16 | 0.054 |
+| Prompt | 0.80 | 0.01 | 0.191 |
+| Consistent | 0.46 | 0.21 | 0.045 |
+| Fair | 0.76 | 0.01 | 0.188 |
+| Responsive | 0.22 | 0.48 | 0.013 |
+| Praise | 0.67 | 0.01 | 0.153 |
+| Knowledge | 0.35 | 0.29 | 0.038 |
+| Clear | 0.41 | 0.29 | NA |
+
+: Student evaluation results {#tbl-student-eval}
+
+Those results are for a 5-point scale, so a difference of 0.8 (Promptness) is 20% of the entire scale.
+
+We will base a number of exercises on this experiment. 
+
+Here is a summary:
+
+`group`:
+
+* 3 (12 students) -- TA identified as male, true TA gender female 
+* 4 (11 students) -- TA identified as male, true TA gender male
+* 5 (11 students, 8 responders) -- TA identified as female, true TA gender female
+* 6 (13 students, 12 responders) -- TA identified as female, true TA gender male
+  
+`tagender` -- 1 if TA is actually male, 0 if actually female   
+
+`taidgender` -- 1 if TA is identified as male, 0 if identified as female 
+
+::: {.panel-tabset}
+
+## Python
+
+```{python}
+# the full MacNell et al. data set
+
+import pandas as pd
+
+ratings = pd.read_csv("data/Macnell-RatingsData.csv")
+categories = ratings.columns.values.tolist()[1:15]
+print(ratings.describe())
+```
+
+## R
+
+```{r}
+# the full MacNell et al. data set
+ratings <- read.csv("data/Macnell-RatingsData.csv")
+categories <- names(ratings)[2:15]
+numeric_ratings <- ratings[vapply(ratings, is.numeric, logical(1))]
+sapply(numeric_ratings, function(x) {
+  c(count = sum(!is.na(x)),
+    mean = mean(x, na.rm = TRUE),
+    sd   =   sd(x, na.rm = TRUE),
+    min  =  min(x, na.rm = TRUE),
+    quantile(x, c(0.25, 0.5, 0.75), na.rm = TRUE),
+    max  =  max(x, na.rm = TRUE))
+})
+```
+
+:::
+
+::: {.panel-tabset}
+
+## Python
+
+```{python}
+ratings.head()
+```
+
+## R
+
+```{r}
+head(ratings)
+```
+
+:::
+
+::: {.panel-tabset}
+
+## Python
+
+```{python}
+ratings[ratings.group==3][['overall']]
+```
+
+## R
+
+```{r}
+ratings[ratings$group == 3, "overall", drop = FALSE]
+```
+
+:::
+
+::: {.callout-tip}
+## Exercise
+
+Implement a randomization test for the null hypothesis that
+the female instructor's "overall" ratings do not depend on the name she used.
+Use the difference in sample means between the two sections taught by the female instructor as the
+test statistic.
+
+In performing the randomization test, use a method for allocating at random that does not involve generating
+a random permutation but instead directly draws a random sample.
+Base the test on 1,000 pseudorandom reallocations.
+
+Hint: the ratings for "overall" when she used the female identity are (in the pandas dataframe)
+
+`ratings[ratings.group==3][['overall']]`
+
+and the ratings for "overall" when she used the male identity are
+
+`ratings[ratings.group==5][['overall']]`
+:::

@@ -1,0 +1,89 @@
+# The $k$-sample problem and RCTs 
+
+We have a group of $N$ individuals randomized into $K$ groups of sizes $n_1, \ldots, n_K$ with
+$\sum_{k=1}^K n_k = N$.
+The groups correspond to different notional _treatments_.
+Let $\mathcal{T_k}$ denote the labels of individuals assigned to treatment $k$. 
+
+## The Neyman potential outcomes model
+
+For each of the $N$ individuals, we measure a quantitative (real-valued) response.
+Each individual $i$ has $K$ _potential outcomes_ $(r_{ik})_{k=1}^K$.
+The value $r_{ik}$ is the response individual $i$ would have if assigned to treatment $k$.
+This is the _Neyman potential outcomes model_.
+(It can be generalized in many ways, for instance, instead of having fixed potential outcomes,
+to have potential distributions of outcomes.)
+
+The set up assumes individual $i$'s response depends _only_ on that individual's assigned treatment, and not on any
+other individual's assignment.
+This is the assumption of _non-interference_. 
+In some cases, this assumption is reasonable; in others, it is not.
+
+For instance, imagine testing a vaccine for a communicable disease, where $K=2$: an individual is vaccinated
+or not.
+The value of $r_{i1}$ is 1 if individual $i$ is not vaccinated and contracts the disease and 0 if not vaccinated and
+does not get the disease.
+The value of $r_{i2}$ is 1 if individual $i$ is vaccinated and contracts the disease and 0 if 
+$i$ is vaccinated and
+does not get the disease.
+
+If you and I have contact, whether you get the disease might depend on whether I am vaccinated&mdash;and _vice versa_&mdash;since if the vaccine protects me from illness, I won't infect you.
+Similarly, suppose we are testing the effectiveness of an advertisement for a product.
+If you and I are connected and you buy the product, I might be more likely to buy it, even if I don't
+see the advertisement.
+
+Conversely, suppose that "treatment" is exposure to a potential carcinogen, and the response is whether the
+subject contracts cancer. 
+If cancer is not communicable, my exposure and your disease
+status have no connection.
+
+## Strong and weak null hypotheses
+
+The _strong null hypothesis_ is that individual by individual, treatment makes no difference whatsoever: 
+$$
+\forall i, \;\;\; r_{i1} = \cdots = r_{iK}.
+$$
+Below we consider a variant of this, where potential outcomes are the same across subsets of the treatments
+but not necessarily across all treatments.
+
+The _weak null hypothesis_ is that, on average across the subjects in the study, treatment makes no
+difference: 
+$$
+    \frac{1}{N} \sum_i r_{i1}  = \cdots = \frac{1}{N} \sum_i r_{iK}.
+$$
+Fisher and Neyman disagreed about which null was the "right" null to test.)
+
+Under the strong null, any differences between statistics computed for the various treatment groups are entirely due to the luck of the draw: which individuals happened to be assigned to which treatment.
+
+We can find the _null distribution_ of any statistic computed from the responses of the groups: if the strong null hypothesis is true, we know what individual $i$'s response would have been 
+whatever treatment had been assigned&mdash;namely, the observed response.
+
+Consider $K=2$, where the two treatments are a placebo (control) and an active treatment.
+Suppose we suspect that treatment tends to increase response: in general, $r_{i2} \ge r_{i1}$.
+
+Then we might expect $\bar{r}_1 := \frac{1}{n_1} \sum_{i \in \mathcal{T}_1} r_{i1}$ to be less than
+$\bar{r}_2 := \frac{1}{n_2} \sum_{i \in \mathcal{T}_2} r_{i2}$.
+
+How large a difference between $\bar{r}_1$ and $\bar{r}_2$ would be evidence that treatment increases the response,
+beyond what might be expected by chance through the luck of the draw when the strong null is true?
+
+This amounts to asking whether the observed difference in means between the two groups is a high percentile
+of the distribution of the difference in means, calculated on the assumption that the null hypothesis is true.
+
+Because of how subjects are assigned to treatment or to control, all allocations of $n_1$ subjects to
+treatment 1, $n_2$ to treatment 2, etc., are equally likely.
+
+## Randomly allocating subjects: algorithms matter
+
+One way to partition $N$ subjects randomly into a groups of sizes $n_1$, $n_2$, $\ldots$, $n_K$ is
+to permute the $N$ subjects at random uniformly, then take the first $n_1$ to be the first group, the next $n_2$ to be
+the second group, etc., up to $n_{K-1}$, and the $K$th group to be the $n_K$ that remain.
+be the in the permuted list to be the control
+group, and the remaining $n$ to be the treatment group.
+
+In practice that places unnecessary demands on the quality of the PRNG: drawing a random sample
+is "easier" than forming a random permutation because there are far fewer random samples than
+random permutations. 
+
+Requiring a PRNG to produce a uniform distribution on $N!$ permutations is a stronger demand than
+that it produce a uniform distribution on $N \choose n_1, \ldots, n_k$ allocations.

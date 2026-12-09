@@ -1,0 +1,142 @@
+# Hypothesis tests based on Monte Carlo
+
+Monte Carlo tests simulate $N$ new data sets $\{Y_j\}_{j=1}^N$ on the assumption that the null hypothesis is true.
+
+They construct a $P$-value from the values of the test statistic for the $N+1$ data sets.
+
+Can think of them as randomized tests in which $U$ represents the Monte Carlo aspect in $\phi(X, U)$.
+
+Rough taxonomy:
+
++ Simulation: generate samples from a known null distribution
++ Random permutation: under the null, the distribution of the data is invariant under some group of transformations. Sample transformations.
++ Randomization: data arise from assigning units to "treatments" at random. Under the (strong) null, each unit's outcome would have been the same regardless of which treatment it was assigned.
+
+## Simulation tests
+
+$X \sim \mathbb{P} = \mathbb{P}^*$, a known distribution. 
+Let $\{Y_j\}_{j=1}^N$ be IID $\mathbb{P}^*$.
+
+Then the following is a conservative $P$-value (Barnard, 1963; Birnbaum, 1974; Bolviken, 1996; Foutz, 1980):
+\begin{equation}
+    P := \frac{1 + \sum_j 1\{T(Y_j) \ge T(X) \}}{1+N}.
+\end{equation}
+
+Extends to sampling $\{Y_j\}$ from a known proposal distribution $\mathbb{Q}$ instead of sampling from the null distribution $\mathbb{P}^*$.
+
+## Random permutation tests
+
+Suppose $X \sim \mathbb{P}$ and consider the null hypothesis that $\mathbb{P}$ is invariant under a group $\mathcal{G}$ of transformations on $\mathcal{X}$, i.e., $\forall g \in \mathcal{G}$, $X \sim g(X)$.
+
+Random permutation tests generate $\{Y_j\}$ by applying randomly selected elements of $\mathcal{G}$ 
+to the original data $X$.
+Elements can be selected with or without replacement, with or without weights, 
+from all of $\mathcal{G}$ or from a subgroup of $\mathcal{G}$; or 
+a randomly selected element of $\mathcal{G}$ can be applied to a fixed subset of $\mathcal{G}$. 
+
+1. Let
+$\{g_j\}_{j=1}^N$ be a subset of $N$ elements of $\mathcal{G}$, not necessarily a subgroup; 
+$\hat{g}$ drawn uniformly at random from $\mathcal{G}$; and $Y_j := g_j \hat{g}^{-1}(X)$.
+
+\begin{equation} 
+P := \frac{\sum_{j=1}^N 1\{T(Y_j)) \geq T(X) \}}{N}
+\end{equation}
+is a conservative $P$-value (Ramdas et al., 2023).
+    
+2. Suppose $\mathcal{G}$ is a finite group and
+$\hat{g}$ is selected at random from $\mathcal{G}$ with probability $p(g)$ of selecting $g \in \mathcal{G}$;
+and $Y_j := g_j \hat{g}^{-1}(X)$.
+    
+\begin{equation} 
+P :=  \sum_{j=1}^{|\mathcal{G}|} p(g_j) \cdot 
+1\{ T(Y_j) \geq T(X) \}
+\end{equation} 
+is a conservative $P$-value (Ramdas et al., 2023).
+
+3. Suppose
+$\{\hat{g}_i\}_{j=1}^N$ is a uniform random sample (with or without replacement) of size $N$ 
+from $\mathcal{G}$ or a subgroup of $\mathcal{G}$.
+
+Define $Y_j := \hat{g}_j(X)$.
+    
+Then
+\begin{equation}
+    P := \frac{1 + \sum_{j=1}^N 1\{T(Y_j) \geq T(X)\}}{1 + N}
+\end{equation}
+is a conservative $P$-value 
+(Dwass, 1957; Davison and Hinkley, 1997; Ramdas et al., 2023).
+
+**Sketch proof.**
+Here's a proof that justifies adding 1 to the numerator and denominator.
+Let $\hat{g}_0 := I$, the identity transformation, so that $Y_0 = \hat{g}_0(X) = X$.
+Then
+\begin{equation}
+    P := \frac{\sum_{j=0}^N 1\{T(Y_j) \geq T(X)\}}{1 + N}.
+\end{equation}
+The event $P \le p$ is the event that $T(X)$ is 
+larger than all but (at most) $(N+1)p$ of the values $\{T(Y_j)\}_{k=0}^N$.
+
+Under the null, $T(X)$ is equally likely to be any of the $N+1$ values.
+What's the chance it would fall where it is among the sorted values $\{T(Y_j)\}_{j=0}^N$?
+
+Let $p' := \lfloor (N+1) p \rfloor /(N+1)$. 
+
+Then $p' \le p$ and $(N+1)p'$ is an integer.
+
+Sort the values $\{T(Y_j)\}_{j=0}^N$ from largest to smallest, breaking ties arbitrarily.
+
+Consider the $(N+1)p'$th element of the list.
+
+If it is strictly greater than the $(N+1)p'+1$st element of the list, then there are $(N+1)p'$ 
+elements of $\{Y_j\}$ for which $T(Y_j)$ is strictly greater than all but $(N+1)p$ of the values 
+$\{T(Y_j)\}_{j=0}^N$.
+
+If the $(N+1)p'$th element of the list is equal to the $(N+1)p'+1$ element, then there are
+_fewer_ than $(N+1)p'$ such elements.
+
+Thus, the chance that a randomly selected element of the multiset $\{T(Y_j)\}_{j=0}^N$
+is strictly greater than all but at most $(N+1)p'$ of the elements is
+\begin{equation}
+    \mathbb{P} \{ P \le p \} = \mathbb{P} \{ P \le p' \} \le \frac{(N+1)p'}{N+1} = p' \le p. \Box
+\end{equation}
+
+**Hence, $P$ is _itself_ a conservative $P$-value** for a randomized test.
+
+This argument is also the basis of _conformal prediction_ (more later if time permits).
+
+## Randomization tests
+
+$N$ units, each
+assigned to one of $K$ possible treatments, $k=1, \ldots K$.
+
+A _treatment assignment_ $\boldsymbol{\sigma}$ assigns a treatment to each unit:  maps $\{1, \ldots, n\}$ to 
+$\Sigma \subset \{1, \ldots, K\}^n$,
+where 
+$\Sigma$ is the set of treatment assignments the original randomization design might have produced.
+
+Depending on the design, $\Sigma$ will be a different subset of $\{1, \ldots, K\}^n$.
+
+Let 
+$p(\boldsymbol{\sigma})$ be the probability that the original assignment is $\boldsymbol{\sigma}$, for $\boldsymbol{\sigma} \in \Sigma$;
+$p(\boldsymbol{\sigma})$ might depend on
+covariates.
+Let $\boldsymbol{\sigma}_0$ denote the actual treatment assignment.
+The data $X := (W, \boldsymbol{\sigma}_0)$ comprise the (vector of) responses $W$
+and the corresponding treatment assignment $\boldsymbol{\sigma}_0$.
+
+1. Draw a weighted random sample of $N$ treatment assignments $\boldsymbol{\sigma}_j \in \{1, \ldots, K\}^n$, $j=1, \ldots, N$, with or without replacement, with probability $p(\boldsymbol{\sigma})$ of selecting $\boldsymbol{\sigma} \in \Sigma$ in the first draw (adjusting the selection probabilities appropriately in subsequent draws if the sample is drawn without replacement).
+Let $Y_j := (W, \boldsymbol{\sigma}_j)$, $j=0, \ldots, N$. 
+Then
+\begin{equation}
+P := \frac{\sum_{j=0}^{N} p(\boldsymbol{\sigma}_j) \cdot 
+    1\{ T(Y_j) \geq T(X) \}}{\sum_{j=0}^N p(\boldsymbol{\sigma}_j)}
+\end{equation}
+is a conservative $P$-value.
+
+2. Let $Y_j := (W, \boldsymbol{\sigma}_j)$.
+Then
+\begin{equation}
+P := \sum_{j=1}^{|\Sigma|} p(\boldsymbol{\sigma}_j) \cdot 
+    1\{ T(Y_j) \geq T(X) \}
+\end{equation}
+is a conservative $P$-value (Hemerik and Goeman, 2021; Kempthorne and Doerfler, 1969; Zhang and Zhao, 2023; Ramdas et al., 2023).

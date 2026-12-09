@@ -14,22 +14,43 @@ website:
   navbar:
     search: true
     title: "Randomisation inference"
-    left:
-      - href: index.qmd
-        text: Overview
-      #- text: Content
-      #  menu:
-      #    - href: 01_notes_and_lab.qmd
-      #    - href: 02_notes_and_lab.qmd
-      #    - href: 03_notes_and_lab.qmd
-      - href: notebook.qmd
-        text: Notebook
-      - href: evalues.qmd
-        text: E-values
     tools:
       - icon: github
         href: https://github.com/dvukcevic/tutorial-stark-dec2026
         aria-label: GitHub repository
+  sidebar:
+    style: "docked"
+    contents:
+      - href: index.qmd
+        text: Home
+      - text: "---"
+      - section: Notebook
+        contents:
+          - href: notebook.qmd
+            text: Workshop overview
+          - href: notebook-01-key-ideas.qmd
+            text: Key ideas in this workshop
+          - href: notebook-02-randomized-tests.qmd
+            text: Randomized tests
+          - href: notebook-03-motivating-example-rct.qmd
+            text: "Motivating example for permutation/randomization tests: an RCT"
+          - href: notebook-04-k-sample-problem-rcts.qmd
+            text: The k-sample problem and RCTs
+          - href: notebook-05-pseudorandom-number-generators.qmd
+            text: Pseudo-random number generators and pseudorandom sampling
+          - href: notebook-06-monte-carlo-tests.qmd
+            text: Hypothesis tests based on Monte Carlo
+          - href: notebook-07-gender-bias-case-study.qmd
+            text: "Case study: Gender Bias in Student Evaluations of Teaching"
+          - href: notebook-08-combining-tests.qmd
+            text: Combining tests
+          - href: notebook-09-npc-dependent-tests.qmd
+            text: Nonparametric combination of tests (NPC)
+          - href: notebook-10-permutation-tests-general.qmd
+            text: Permutation tests in greater generality
+      - text: "---"
+      - href: evalues.qmd
+        text: E-values
   page-navigation: true
   back-to-top-navigation: true
   page-footer:
@@ -55,11 +76,12 @@ format:
       light: cosmo
       dark: darkly
     toc: true
-    #toc-depth: 3
-    #code-fold: false
+    code-fold: true
     #code-tools: true
     #highlight-style: github
     df-print: paged
 
 execute:
+  enabled: true
+  engine: knitr
   freeze: auto

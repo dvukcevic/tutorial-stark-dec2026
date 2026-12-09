@@ -1,0 +1,18 @@
+#  Key ideas in this workshop
+
+1. **Nonparametric tests are often the right tool for applied problems.**
+Nonparametric tests based on aspects of the null (e.g., group invariance, which yields permutation tests) or how the data were collected
+(e.g., RCT with known design, which yields randomization tests for some hypotheses) can test the "right" null, while parametric tests  are often a poor fit to applied problems.
+Moreover, the "folk wisdom" that nonparametric tests are less powerful than parametric tests is often wrong.
+
+2. **Your random number generator might be inadequate.**
+Don't take it for granted that the PRNG or sampling algorithm in your programming language or software environment is adequate. Not every PRNG is adequate for every task, and algorithms for random sampling tax PRNGs differently. Popular packages have implemented basic things like generating random integers and random samples poorly.
+
+3. **Monte Carlo tests can be exact or conservative.**
+Testing procedures based on Monte Carlo methods can be exact or conservative, even though they rely on simulation.
+
+4. **Combining evidence to test intersections.**
+There are useful ways to combine evidence across tests to test intersection hypotheses. Such methods can be used for a broad variety of things, from combining independent experiments to building multivariate randomization tests from univariate randomization tests, where the methods automatically account for dependence among the components.
+
+5. **General approaches to combining tests.**
+There are useful general approaches for testing hypotheses that can be expressed as invariance under some transformation.

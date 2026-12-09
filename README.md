@@ -41,11 +41,11 @@ prior experience with randomisation testing is required.
 ## Licence
 
 [![Creative Commons License][cc-img]][cc]  
-This work is licensed under a [Creative Commons Attribution-ShareAlike 4.0
-International License][cc].
+This work is licensed under a [Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License][cc].
 
-[cc]: http://creativecommons.org/licenses/by-sa/4.0/
-[cc-img]: https://licensebuttons.net/l/by-sa/4.0/88x31.png
+[cc]: http://creativecommons.org/licenses/by-nc-sa/4.0/
+[cc-img]: https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png
 
 
 ## Acknowledgements

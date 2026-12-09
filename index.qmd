@@ -70,7 +70,7 @@ No prior experience with randomisation testing is required.
 
 The tutorial is organized into the following sections:
 
-#. [Key ideas in this workshop](notebook-01-key-ideas.qmd)
+#. [Key ideas in this tutorial](notebook-01-key-ideas.qmd)
 #. [Randomized tests](notebook-02-randomized-tests.qmd)
 #. [Motivating example for permutation/randomization tests: an RCT](notebook-03-motivating-example-rct.qmd)
 #. [The k-sample problem and RCTs](notebook-04-k-sample-problem-rcts.qmd)

@@ -10,7 +10,7 @@ A three-hour tutorial presented on 10 December 2026 by
 [monash]: https://www.monash.edu/
 
 
-## Course summary
+## Overview
 
 Data are often analysed using parametric models that change the subject: the
 statistical null does not capture the scientific null and may even contradict

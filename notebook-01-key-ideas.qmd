@@ -1,4 +1,4 @@
-#  Key ideas in this workshop
+#  Key ideas in this tutorial
 
 1. **Nonparametric tests are often the right tool for applied problems.**
 Nonparametric tests based on aspects of the null (e.g., group invariance, which yields permutation tests) or how the data were collected

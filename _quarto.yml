@@ -26,7 +26,7 @@ website:
       - section: Main content
         contents:
           - href: notebook-01-key-ideas.qmd
-            text: Key ideas in this workshop
+            text: Key ideas in this tutorial
           - href: notebook-02-randomized-tests.qmd
             text: Randomized tests
           - href: notebook-03-motivating-example-rct.qmd

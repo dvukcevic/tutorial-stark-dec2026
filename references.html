@@ -9,7 +9,7 @@
 <meta name="author" content="Philip B. Stark">
 <meta name="dcterms.date" content="2026-12-10">
 
-<title>Part 3: Broader test structures &amp; conformal teaser – Permutation &amp; Randomisation Tests in Practice</title>
+<title>references – Permutation &amp; Randomisation Tests in Practice</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -38,6 +38,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./evalues.html" rel="next">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -50,9 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f48fb05cf36c7d3a21b32e8ede64a95a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e208fba40f2592a9d698092b10760180.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-57da33f64c2521d00309af743de5b9d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-e208fba40f2592a9d698092b10760180.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -82,12 +83,13 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
-<meta property="og:title" content="Part 3: Broader test structures &amp; conformal teaser – Permutation &amp; Randomisation Tests in Practice">
+<link rel="stylesheet" href="notebook.css">
+<meta property="og:title" content="Permutation &amp; Randomisation Tests in Practice">
 <meta property="og:description" content="A three-hour tutorial presented by Philip B. Stark at Monash University on 10 December 2026.">
 <meta property="og:site_name" content="Permutation &amp; Randomisation Tests in Practice">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -265,50 +267,134 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Randomisation inference</span>
+    <span class="navbar-title">Permutation &amp; Randomisation Tests in Practice</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-  <span class="navbar-toggler-icon"></span>
-</button>
-          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Overview</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./notebook.html"> 
-<span class="menu-text">Notebook</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./evalues.html"> 
-<span class="menu-text">E-values</span></a>
-  </li>  
-</ul>
-          </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
+        <div class="quarto-navbar-tools tools-end">
     <a href="https://github.com/dvukcevic/tutorial-stark-dec2026" title="" class="quarto-navigation-tool px-1" aria-label="GitHub repository"><i class="bi bi-github"></i></a>
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
+          <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./references.html">References</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Main content</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-01-key-ideas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Key ideas in this tutorial</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-02-randomized-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Randomized tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-03-motivating-example-rct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Motivating example for permutation/randomization tests: an RCT</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-04-k-sample-problem-rcts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The k-sample problem and RCTs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-05-pseudorandom-number-generators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pseudo-random number generators and pseudorandom sampling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-06-monte-carlo-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hypothesis tests based on Monte Carlo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-07-gender-bias-case-study.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Case study: Gender Bias in Student Evaluations of Teaching</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-08-combining-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Combining tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-09-npc-dependent-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nonparametric combination of tests (NPC)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-10-permutation-tests-general.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Permutation tests in greater generality</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./evalues.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">E-values (supplementary content)</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#beyond-basic-two-sample-tests" id="toc-beyond-basic-two-sample-tests" class="nav-link active" data-scroll-target="#beyond-basic-two-sample-tests">1. Beyond Basic Two-Sample Tests</a></li>
-  <li><a href="#conformal-prediction-teaser-810-min" id="toc-conformal-prediction-teaser-810-min" class="nav-link" data-scroll-target="#conformal-prediction-teaser-810-min">2. Conformal Prediction Teaser (~8–10 min)</a></li>
-  <li><a href="#hands-on-lab-3-combineddistance-tests-toy-conformal-teaser-15-min" id="toc-hands-on-lab-3-combineddistance-tests-toy-conformal-teaser-15-min" class="nav-link" data-scroll-target="#hands-on-lab-3-combineddistance-tests-toy-conformal-teaser-15-min">Hands-On Lab 3: Combined/Distance Tests &amp; Toy Conformal Teaser (~15 min)</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link active" data-scroll-target="#references">References</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/dvukcevic/tutorial-stark-dec2026/blob/main/03_notes_and_lab.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/dvukcevic/tutorial-stark-dec2026/blob/main/references.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -316,7 +402,6 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Part 3: Broader test structures &amp; conformal teaser</h1>
 </div>
 
 
@@ -352,67 +437,20 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="beyond-basic-two-sample-tests" class="level2">
-<h2 class="anchored" data-anchor-id="beyond-basic-two-sample-tests">1. Beyond Basic Two-Sample Tests</h2>
-<ul>
-<li><strong>Nonparametric combinations of tests:</strong> <code>[TODO: Introduce combining multiple test statistics/views when alternatives are complex; point to tests-combo.ipynb]</code></li>
-<li><strong>Distance-based and multi-group perspectives:</strong> <code>[TODO: Connect multi-group / ANOVA-style and distance-based tests; point to permute-distance.ipynb]</code></li>
-</ul>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Matching the Test Statistic to the Alternative
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><code>[TODO: Summarize how choice of test statistic or combination rule shapes power against location vs. scale/shape/multivariate alternatives]</code></p>
-</div>
-</div>
-<hr>
-</section>
-<section id="conformal-prediction-teaser-810-min" class="level2">
-<h2 class="anchored" data-anchor-id="conformal-prediction-teaser-810-min">2. Conformal Prediction Teaser (~8–10 min)</h2>
-<ul>
-<li><strong>Exchangeability as the common thread:</strong> <code>[TODO: Show how exchangeability links permutation/rank reasoning to distribution-free conformal prediction sets]</code></li>
-<li><strong>Where to go next:</strong> <code>[TODO: Add brief pointers to conformal prediction references/notebooks for participants wanting a deeper dive]</code></li>
-</ul>
-<hr>
-</section>
-<section id="hands-on-lab-3-combineddistance-tests-toy-conformal-teaser-15-min" class="level2">
-<h2 class="anchored" data-anchor-id="hands-on-lab-3-combineddistance-tests-toy-conformal-teaser-15-min">Hands-On Lab 3: Combined/Distance Tests &amp; Toy Conformal Teaser (~15 min)</h2>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Your Task
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ol type="1">
-<li>Compare a combined or distance-based permutation test against a simpler test on a non-shift or multi-feature example.</li>
-<li><em>(Optional teaser)</em> Run the short toy conformal prediction snippet and see how rank/nonconformity scores produce a prediction interval.</li>
-</ol>
-</div>
-</div>
-<p><code>[TODO: Insert starter code chunk in R or Python with # TODO: markers for the test comparison and optional conformal teaser]</code></p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Wrap-Up Reflection
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><code>[TODO: Add 1–2 closing questions connecting exchangeability, test design, and confidence/prediction sets in participants' own work]</code></p>
-</div>
-</div>
+<section id="references" class="level1">
+<h1>References</h1>
+<p>Caughey, D., Dafoe, A., Li, X., and Miratrix, L. (2023), “Randomisation Inference Beyond the Sharp Null: Bounded Null Hypotheses and Quantiles of Individual Treatment Effects,” Journal of the Royal Statistical Society, Series B, 85, 1471–149</p>
+<p>Dwass, M. (1957), “Modified Randomization Tests for Nonparamet-ric Hypotheses,” The Annals of Mathematical Statistics, 28, 181–187.</p>
+<p>Fisher, R.A. (1935) The Design of Experiments.</p>
+<p>Glazer and Stark, (2026), “Fast Conservative Monte Carlo Confidence Sets,” Journal of Computational and Graphical Statistics, 35. <a href="https://www.tandfonline.com/doi/full/10.1080/10618600.2025.2526416" class="uri">https://www.tandfonline.com/doi/full/10.1080/10618600.2025.2526416</a></p>
+<p>Ottoboni, K. and P.B. Stark (2018), “Random problems with R,” <a href="https://arxiv.org/abs/1809.06520" class="uri">https://arxiv.org/abs/1809.06520</a></p>
+<p>Pesarin, F., and Salmaso, L. (2010), “Permutation Tests for Complex Data: Theory, Applications and Software,” Chichester, UK: Wiley.</p>
+<p>Pitman, E. (1937), “Signicance Tests Which May Be Applied to Samples from Any Populations,” Supplement to the Journal of the Royal Statistical Society, 4, 119–130.</p>
+<p>Ramdas, A., Barber, R., Candès, E., and Tibshirani, R. (2023), “Permutation Tests Using Arbitrary Permutation Distributions,” Sankhya A, 85,1–22.</p>
+<p>Stark, P., and Ottoboni, K. (2018), “Random Sampling: Practice Makes Imperfect,” arXiv:1810.10985</p>
+<p>Wu, J., and P. Ding (2021). “Randomization Tests for Weak Null Hypotheses in Randomized Experiments,” Journal of the American Statistical Association, 116(536), 1898–1913. <a href="https://doi.org/10.1080/01621459.2020.1750415" class="uri">https://doi.org/10.1080/01621459.2020.1750415</a></p>
+<p><a href="https://github.com/statlab/permute" class="uri">https://github.com/statlab/permute</a></p>
+<p><a href="https://github.com/statlab/cryptorandom" class="uri">https://github.com/statlab/cryptorandom</a></p>
 
 
 </section>
@@ -942,6 +980,15 @@ ul.task-list li input[type="checkbox"] {
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./evalues.html" class="pagination-link" aria-label="E-values (supplementary content)">
+        <span class="nav-page-text">E-values (supplementary content)</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
@@ -950,9 +997,9 @@ ul.task-list li input[type="checkbox"] {
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/dvukcevic/tutorial-stark-dec2026/blob/main/03_notes_and_lab.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/dvukcevic/tutorial-stark-dec2026/blob/main/references.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Content licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+<p>Content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
 </div>
   </div>
 </footer>

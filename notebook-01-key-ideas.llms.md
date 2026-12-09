@@ -1,5 +1,3 @@
-# Part 3: Broader test structures & conformal teaser
-
 Author
 
 Affiliation
@@ -12,35 +10,16 @@ Presented on
 
 10 December 2026
 
-## 1. Beyond Basic Two-Sample Tests
+# Key ideas in this tutorial
 
-- **Nonparametric combinations of tests:** `[TODO: Introduce combining multiple test statistics/views when alternatives are complex; point to tests-combo.ipynb]`
-- **Distance-based and multi-group perspectives:** `[TODO: Connect multi-group / ANOVA-style and distance-based tests; point to permute-distance.ipynb]`
+1.  **Nonparametric tests are often the right tool for applied problems.** Nonparametric tests based on aspects of the null (e.g., group invariance, which yields permutation tests) or how the data were collected (e.g., RCT with known design, which yields randomization tests for some hypotheses) can test the “right” null, while parametric tests are often a poor fit to applied problems. Moreover, the “folk wisdom” that nonparametric tests are less powerful than parametric tests is often wrong.
 
-> **NOTE:**
->
-> `[TODO: Summarize how choice of test statistic or combination rule shapes power against location vs. scale/shape/multivariate alternatives]`
+2.  **Your random number generator might be inadequate.** Don’t take it for granted that the PRNG or sampling algorithm in your programming language or software environment is adequate. Not every PRNG is adequate for every task, and algorithms for random sampling tax PRNGs differently. Popular packages have implemented basic things like generating random integers and random samples poorly.
 
-------------------------------------------------------------------------
+3.  **Monte Carlo tests can be exact or conservative.** Testing procedures based on Monte Carlo methods can be exact or conservative, even though they rely on simulation.
 
-## 2. Conformal Prediction Teaser (~8–10 min)
+4.  **Combining evidence to test intersections.** There are useful ways to combine evidence across tests to test intersection hypotheses. Such methods can be used for a broad variety of things, from combining independent experiments to building multivariate randomization tests from univariate randomization tests, where the methods automatically account for dependence among the components.
 
-- **Exchangeability as the common thread:** `[TODO: Show how exchangeability links permutation/rank reasoning to distribution-free conformal prediction sets]`
-- **Where to go next:** `[TODO: Add brief pointers to conformal prediction references/notebooks for participants wanting a deeper dive]`
-
-------------------------------------------------------------------------
-
-## Hands-On Lab 3: Combined/Distance Tests & Toy Conformal Teaser (~15 min)
-
-> **IMPORTANT:**
->
-> 1.  Compare a combined or distance-based permutation test against a simpler test on a non-shift or multi-feature example.
-> 2.  *(Optional teaser)* Run the short toy conformal prediction snippet and see how rank/nonconformity scores produce a prediction interval.
-
-`[TODO: Insert starter code chunk in R or Python with # TODO: markers for the test comparison and optional conformal teaser]`
-
-> **TIP:**
->
-> `[TODO: Add 1–2 closing questions connecting exchangeability, test design, and confidence/prediction sets in participants' own work]`
+5.  **General approaches to combining tests.** There are useful general approaches for testing hypotheses that can be expressed as invariance under some transformation.
 
 Back to top

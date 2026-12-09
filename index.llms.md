@@ -1,4 +1,4 @@
-*A three-hour tutorial presented by [Philip B. Stark](https://statistics.berkeley.edu/people/philip-b-stark) at [Monash University](https://www.monash.edu/).*
+*A three-hour tutorial presented by [Philip B. Stark](https://statistics.berkeley.edu/people/philip-b-stark) at the [Department of Econometrics & Business Statistics](https://www.monash.edu/business/ebs) at [Monash University](https://www.monash.edu/).*
 
 ## Overview
 
@@ -12,8 +12,7 @@ Topics include:
 - nonparametric combinations of tests,
 - numerical issues and the quality of pseudorandom number generators (PRNGs),
 - permutation confidence sets for a shift parameter in the two-sample problem,
-- permutation confidence sets for the average treatment effect in RCTs with binary treatments and binary outcomes, and
-- a brief discussion of the connection between permutation tests and conformal prediction.
+- permutation confidence sets for the average treatment effect in RCTs with binary treatments and binary outcomes.
 
 The tutorial includes software demos and hands-on coding exercises.
 
@@ -23,35 +22,35 @@ The tutorial includes software demos and hands-on coding exercises.
 
 ## Content
 
-See the [notebook](notebook.llms.md) for a self-contained, interactive version of the tutorial.
+The tutorial is organized into the following sections:
 
-## Setup & prerequisites
+1.  [Key ideas in this tutorial](notebook-01-key-ideas.llms.md)
+2.  [Randomized tests](notebook-02-randomized-tests.llms.md)
+3.  [Motivating example for permutation/randomization tests: an RCT](notebook-03-motivating-example-rct.llms.md)
+4.  [The k-sample problem and RCTs](notebook-04-k-sample-problem-rcts.llms.md)
+5.  [Pseudo-random number generators and pseudorandom sampling](notebook-05-pseudorandom-number-generators.llms.md)
+6.  [Hypothesis tests based on Monte Carlo](notebook-06-monte-carlo-tests.llms.md)
+7.  [Case study: Gender Bias in Student Evaluations of Teaching](notebook-07-gender-bias-case-study.llms.md)
+8.  [Combining tests](notebook-08-combining-tests.llms.md)
+9.  [Nonparametric combination of tests (NPC): combining dependent tests](notebook-09-npc-dependent-tests.llms.md)
+10. [Permutation tests in greater generality](notebook-10-permutation-tests-general.llms.md)
 
-- **Software environment:** `[TODO: Specify R or Python version, key packages, and how participants access notebooks/scripts]`
-
-- **Pre-session check:** `[TODO: Add a quick command or snippet to verify packages and random number generation work smoothly]`
-
-## Further reading
-
-- `[TODO: Add links/citations to papers]`
-- `[TODO: Add links to other online resources]`
+The original version of the content is in the [Monash26.ipynb](https://github.com/pbstark/StatNotes/blob/main/Monash26.ipynb) Jupyter notebook, available in the [StatNotes](https://github.com/pbstark/StatNotes) repository.
 
 ## Licence
 
-[![Creative Commons License](https://licensebuttons.net/l/by-sa/4.0/88x31.png)](http://creativecommons.org/licenses/by-sa/4.0/)\
-This work is licensed under a [Creative Commons Attribution-ShareAlike 4.0 International License](http://creativecommons.org/licenses/by-sa/4.0/).
+[![Creative Commons License](https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png)](http://creativecommons.org/licenses/by-nc-sa/4.0/)\
+This work is licensed under a [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](http://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 ## Acknowledgements
 
-Thanks to… `[TODO: add any info here]`
-
-This website is built with [Quarto](https://quarto.org).
+Many thanks to [Damjan Vukcevic](https://damjan.vukcevic.net/) for feedback on the material, for converting the Jupyter notebook into a Quarto website, and converting the Python examples into R.
 
 Back to top
 
 ## Reuse
 
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Copyright
 

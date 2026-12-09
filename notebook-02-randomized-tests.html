@@ -9,7 +9,7 @@
 <meta name="author" content="Philip B. Stark">
 <meta name="dcterms.date" content="2026-12-10">
 
-<title>Part 2: Monte Carlo computation &amp; reproducibility gotchas – Permutation &amp; Randomisation Tests in Practice</title>
+<title>notebook-02-randomized-tests – Permutation &amp; Randomisation Tests in Practice</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -38,6 +38,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./notebook-03-motivating-example-rct.html" rel="next">
+<link href="./notebook-01-key-ideas.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -50,9 +52,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f48fb05cf36c7d3a21b32e8ede64a95a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e208fba40f2592a9d698092b10760180.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-57da33f64c2521d00309af743de5b9d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-e208fba40f2592a9d698092b10760180.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -111,12 +113,13 @@ window.Quarto = {
 };
 </script>
 
-<meta property="og:title" content="Part 2: Monte Carlo computation &amp; reproducibility gotchas – Permutation &amp; Randomisation Tests in Practice">
+<link rel="stylesheet" href="notebook.css">
+<meta property="og:title" content="Permutation &amp; Randomisation Tests in Practice">
 <meta property="og:description" content="A three-hour tutorial presented by Philip B. Stark at Monash University on 10 December 2026.">
 <meta property="og:site_name" content="Permutation &amp; Randomisation Tests in Practice">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -294,59 +297,146 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Randomisation inference</span>
+    <span class="navbar-title">Permutation &amp; Randomisation Tests in Practice</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-  <span class="navbar-toggler-icon"></span>
-</button>
-          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Overview</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./notebook.html"> 
-<span class="menu-text">Notebook</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./evalues.html"> 
-<span class="menu-text">E-values</span></a>
-  </li>  
-</ul>
-          </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
+        <div class="quarto-navbar-tools tools-end">
     <a href="https://github.com/dvukcevic/tutorial-stark-dec2026" title="" class="quarto-navigation-tool px-1" aria-label="GitHub repository"><i class="bi bi-github"></i></a>
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
+          <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./notebook-01-key-ideas.html">Main content</a></li><li class="breadcrumb-item"><a href="./notebook-02-randomized-tests.html">Randomized tests</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Main content</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-01-key-ideas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Key ideas in this tutorial</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-02-randomized-tests.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Randomized tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-03-motivating-example-rct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Motivating example for permutation/randomization tests: an RCT</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-04-k-sample-problem-rcts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The k-sample problem and RCTs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-05-pseudorandom-number-generators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pseudo-random number generators and pseudorandom sampling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-06-monte-carlo-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hypothesis tests based on Monte Carlo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-07-gender-bias-case-study.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Case study: Gender Bias in Student Evaluations of Teaching</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-08-combining-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Combining tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-09-npc-dependent-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nonparametric combination of tests (NPC)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-10-permutation-tests-general.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Permutation tests in greater generality</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./evalues.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">E-values (supplementary content)</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#from-full-enumeration-to-monte-carlo" id="toc-from-full-enumeration-to-monte-carlo" class="nav-link active" data-scroll-target="#from-full-enumeration-to-monte-carlo">1. From Full Enumeration to Monte Carlo</a></li>
-  <li><a href="#conservative-simulation-p-values" id="toc-conservative-simulation-p-values" class="nav-link" data-scroll-target="#conservative-simulation-p-values">2. Conservative Simulation <span class="math inline">\(P\)</span>-Values</a></li>
-  <li><a href="#practical-prng-sampling-gotchas" id="toc-practical-prng-sampling-gotchas" class="nav-link" data-scroll-target="#practical-prng-sampling-gotchas">3. Practical PRNG &amp; Sampling Gotchas</a></li>
-  <li><a href="#hands-on-lab-2-monte-carlo-p-values-sampling-quirks-15-min" id="toc-hands-on-lab-2-monte-carlo-p-values-sampling-quirks-15-min" class="nav-link" data-scroll-target="#hands-on-lab-2-monte-carlo-p-values-sampling-quirks-15-min">Hands-On Lab 2: Monte Carlo <span class="math inline">\(P\)</span>-Values &amp; Sampling Quirks (~15 min)</a></li>
+  <li><a href="#randomized-tests" id="toc-randomized-tests" class="nav-link active" data-scroll-target="#randomized-tests">Randomized tests</a>
+  <ul>
+  <li><a href="#duality-between-tests-and-confidence-sets" id="toc-duality-between-tests-and-confidence-sets" class="nav-link" data-scroll-target="#duality-between-tests-and-confidence-sets">Duality between tests and confidence sets</a></li>
+  <li><a href="#p-values" id="toc-p-values" class="nav-link" data-scroll-target="#p-values"><span class="math inline">\(P\)</span>-values</a></li>
+  <li><a href="#tests-based-on-a-test-statistic" id="toc-tests-based-on-a-test-statistic" class="nav-link" data-scroll-target="#tests-based-on-a-test-statistic">Tests based on a test statistic</a></li>
+  </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/dvukcevic/tutorial-stark-dec2026/blob/main/02_notes_and_lab.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/dvukcevic/tutorial-stark-dec2026/blob/main/notebook-02-randomized-tests.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./notebook-01-key-ideas.html">Main content</a></li><li class="breadcrumb-item"><a href="./notebook-02-randomized-tests.html">Randomized tests</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Part 2: Monte Carlo computation &amp; reproducibility gotchas</h1>
 </div>
 
 
@@ -382,89 +472,53 @@ window.Quarto = {
 </header>
 
 
-<section id="from-full-enumeration-to-monte-carlo" class="level2">
-<h2 class="anchored" data-anchor-id="from-full-enumeration-to-monte-carlo">1. From Full Enumeration to Monte Carlo</h2>
-<ul>
-<li><strong>Full enumeration, subgroups, and Monte Carlo:</strong> <code>[TODO: Explain when exact enumeration is feasible vs. impractical and how subgroups / Monte Carlo sampling enter]</code></li>
-<li><strong>Taxonomy of Monte Carlo tests:</strong> <code>[TODO: Contrast simulation tests, randomization tests, and permutation tests]</code></li>
-</ul>
-<hr>
+<section id="randomized-tests" class="level1">
+<h1>Randomized tests</h1>
+<p>Family of probability distributions <span class="math inline">\(\{\mathbb{P}_\eta: \eta \in \Theta\}\)</span> on the measurable space <span class="math inline">\(\mathcal{X}\)</span>, indexed by an abstract parameter <span class="math inline">\(\eta \in \Theta\)</span>, with a common dominating measure <span class="math inline">\(\mu\)</span>; <span class="math inline">\(X \sim \mathbb{P}_\theta\)</span> for some <span class="math inline">\(\theta \in \Theta\)</span>.</p>
+<p>Want to use <span class="math inline">\(X\)</span>, and possibly an auxiliary random variable <span class="math inline">\(U\)</span> independent of <span class="math inline">\(X\)</span> (that takes values in the measurable space <span class="math inline">\(\mathcal{U}\)</span>), to make inferences about <span class="math inline">\(\theta\)</span>.</p>
+<p>For each <span class="math inline">\(\eta \in \Theta\)</span>, let <span class="math inline">\(\phi_\eta(x, u): (\mathcal{X},  \mathcal{U}) \rightarrow \{0, 1\}\)</span> be jointly measurable w.r.t. <span class="math inline">\(\mathcal{X}\)</span> and <span class="math inline">\(\mathcal{U}\)</span>.</p>
+<p>Interpret as a test function:</p>
+<p>Reject the hypothesis <span class="math inline">\(\theta = \eta\)</span> when the data are <span class="math inline">\(X=x\)</span> and the auxiliary randomness is <span class="math inline">\(U=u\)</span> iff <span class="math inline">\(\phi_\eta(x, u) = 1\)</span>.</p>
+<p>Resulting test has (conservative) significance level <span class="math inline">\(\alpha\)</span> for the hypothesis <span class="math inline">\(\theta = \eta\)</span> iff <span class="math display">\[\begin{equation}
+    \mathbb{E}_{\eta,U} \phi_\eta (X, U) \le
+    \alpha,
+\end{equation}\]</span> where the expectation <span class="math inline">\(\mathbb{E}_{\eta,U}\)</span> is with respect to the joint distribution of <span class="math inline">\(X\)</span> and <span class="math inline">\(U\)</span>, computed on the assumption that <span class="math inline">\(\theta = \eta\)</span>.</p>
+<p>Simple null: <span class="math inline">\(\theta = \eta \in \Theta\)</span></p>
+<p>Composite null: <span class="math inline">\(\theta \in \Theta_0 \subset \Theta\)</span>.</p>
+<section id="duality-between-tests-and-confidence-sets" class="level2">
+<h2 class="anchored" data-anchor-id="duality-between-tests-and-confidence-sets">Duality between tests and confidence sets</h2>
+<p>The set of all <span class="math inline">\(\eta \in \Theta\)</span> for which the hypothesis <span class="math inline">\(X \sim \mathbb{P}_\eta\)</span> is not rejected at level <span class="math inline">\(\alpha\)</span> is a <span class="math inline">\(1-\alpha\)</span> confidence set for <span class="math inline">\(\theta\)</span>:</p>
+<p><strong>Theorem.</strong> (e.g., Lehmann, 2005, Section 3.5)</p>
+<p>For each <span class="math inline">\(\eta \in \Theta\)</span>, let <span class="math inline">\(\phi_\eta(x, u): (\mathcal{X}, \mathcal{U}) \rightarrow \{0, 1\}\)</span> be the rejection function for a test of the hypothesis <span class="math inline">\(\theta = \eta\)</span> at significance level <span class="math inline">\(\alpha\)</span>.</p>
+<p>Define <span class="math inline">\(S(X, U) := \{ \eta \in \Theta : \phi_\eta(X, U) = 0 \}\)</span>.</p>
+<p>Then if the realized value of the data <span class="math inline">\(X\)</span> is <span class="math inline">\(x\)</span> and the realized value of the auxiliary randomness <span class="math inline">\(U\)</span> is <span class="math inline">\(u\)</span>, <span class="math inline">\(S(x, u)\)</span> is a <span class="math inline">\(1-\alpha\)</span> confidence set for <span class="math inline">\(\theta\)</span>.</p>
+<p><strong>Proof.</strong><br>
+<span class="math display">\[\begin{equation}
+    \Pr_{\theta,U} \{ S(X, U) \ni \theta \} =
+    \Pr_{\theta, U} \{ \phi_\theta(X, U) &lt; 1 \}
+    = 1 - \Pr_{\theta, U} \{ \phi_\theta(X, U) = 1 \}
+    \ge 1-\alpha,
+\end{equation}\]</span> where <span class="math inline">\(\Pr_{\theta,U}\)</span> is the joint distribution of <span class="math inline">\(X\)</span> and <span class="math inline">\(U\)</span>. <span class="math inline">\(\Box\)</span></p>
+<p>Coverage probability follows from the fact that the test of the true null <span class="math inline">\(\eta = \theta\)</span> has level <span class="math inline">\(\alpha\)</span>.</p>
+<p>The tests for other values of <span class="math inline">\(\eta\)</span> play no role. Important computationally because it implies that a confidence set can use a single set of simulations (i.e., a single realization of <span class="math inline">\(U\)</span>) for every <span class="math inline">\(\eta \in \Theta\)</span>.</p>
 </section>
-<section id="conservative-simulation-p-values" class="level2">
-<h2 class="anchored" data-anchor-id="conservative-simulation-p-values">2. Conservative Simulation <span class="math inline">\(P\)</span>-Values</h2>
-<ul>
-<li><strong>Why “plus one adds something”:</strong> <code>[TODO: Explain why (hits + 1) / (reps + 1) gives a valid/conservative level bound rather than treating Monte Carlo solely as an approximation error]</code></li>
-</ul>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Key Takeaway on Replicate Counts
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><code>[TODO: Note how choosing the number of Monte Carlo replicates interacts with significance level alpha and discreteness]</code></p>
-</div>
-</div>
-<hr>
+<section id="p-values" class="level2">
+<h2 class="anchored" data-anchor-id="p-values"><span class="math inline">\(P\)</span>-values</h2>
+<p>A random variable <span class="math inline">\(P_{\Theta_0} = P_{\Theta_0}(X, U)\)</span> is a <span class="math inline">\(P\)</span>-value for the hypothesis <span class="math inline">\(\theta \in \Theta_0\)</span> iff <span class="math display">\[\begin{equation}
+  \forall \eta \in \Theta_0, \;\;\; \Pr_{\eta, U} \{ P_{\Theta_0}(X, U) \le p \} \le p, \;\;\; \forall p \in [0, 1],
+\end{equation}\]</span> where the probability <span class="math inline">\(\Pr_{\eta, U}\)</span> is with respect to the joint distribution <span class="math inline">\(X\)</span> and <span class="math inline">\(U\)</span>, computed on the assumption that <span class="math inline">\(\theta = \eta\)</span>.</p>
+<p>If <span class="math inline">\(P_{\Theta_0}\)</span> is a <span class="math inline">\(P\)</span>-value for <span class="math inline">\(\Theta_0\)</span>, then <span class="math inline">\(\phi_{\Theta_0}(x, u) := \mathbf{1}_{P_{\Theta_0}(x, u) \le \alpha}\)</span> yields a test of the hypothesis <span class="math inline">\(\theta \in \Theta_0\)</span> with significance level <span class="math inline">\(\alpha\)</span>.</p>
 </section>
-<section id="practical-prng-sampling-gotchas" class="level2">
-<h2 class="anchored" data-anchor-id="practical-prng-sampling-gotchas">3. Practical PRNG &amp; Sampling Gotchas</h2>
-<ul>
-<li><strong>State spaces, seeds, and pigeonhole principle:</strong> <code>[TODO: Summarize finite state spaces, seed hygiene, and reproducibility]</code></li>
-<li><strong>Generators and integer/sampling pitfalls:</strong> <code>[TODO: Cover LCG/MT/cryptographic hash overview, integer scaling/masking, R quirks, and shuffling/sampling methods; link to permute-prng.ipynb]</code></li>
-</ul>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Numerical &amp; Reproducibility Traps
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><code>[TODO: Highlight 2–3 concrete coding bugs—such as biased integer mapping or unintended sampling replacement/order effects]</code></p>
-</div>
-</div>
-<hr>
-</section>
-<section id="hands-on-lab-2-monte-carlo-p-values-sampling-quirks-15-min" class="level2">
-<h2 class="anchored" data-anchor-id="hands-on-lab-2-monte-carlo-p-values-sampling-quirks-15-min">Hands-On Lab 2: Monte Carlo <span class="math inline">\(P\)</span>-Values &amp; Sampling Quirks (~15 min)</h2>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Your Task
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ol type="1">
-<li>Implement <span class="math inline">\((\text{hits} + 1) / (\text{reps} + 1)\)</span> for a Monte Carlo test and check how results behave across seeds and replicate counts.</li>
-<li>Inspect the starter snippet for a subtle PRNG or sampling quirk and test how it affects output.</li>
-</ol>
-</div>
-</div>
-<p><code>[TODO: Insert starter code chunk in R or Python with # TODO: markers and a small diagnostic/quirk to explore]</code></p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Check Your Intuition
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><code>[TODO: Add 1–2 reflection questions on why "plus one" matters in finite samples and how to spot sampling bugs early]</code></p>
-</div>
-</div>
+<section id="tests-based-on-a-test-statistic" class="level2">
+<h2 class="anchored" data-anchor-id="tests-based-on-a-test-statistic">Tests based on a test statistic</h2>
+<p><span class="math inline">\(T : (\mathcal{X}, \mathcal{U}) \rightarrow \Re\)</span> for which larger values are considered stronger evidence against the null, i.e., the <span class="math inline">\(P\)</span>-value decreases monotonically with <span class="math inline">\(T\)</span>.</p>
+<p>Reject the null <span class="math inline">\(\theta \in \Theta_0\)</span> when <span class="math inline">\(X=x\)</span> and <span class="math inline">\(U=u\)</span> if <span class="math inline">\(T(x, u) &gt; t\)</span>, a threshold defined so that</p>
+<p><span class="math display">\[
+\forall \eta \in \Theta_0, \;\; \Pr_{\eta, U} \{T(X, U) &gt; t \} \le \alpha.
+\]</span></p>
 
 
+</section>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
@@ -992,6 +1046,18 @@ window.Quarto = {
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./notebook-01-key-ideas.html" class="pagination-link" aria-label="Key ideas in this tutorial">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Key ideas in this tutorial</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./notebook-03-motivating-example-rct.html" class="pagination-link" aria-label="Motivating example for permutation/randomization tests: an RCT">
+        <span class="nav-page-text">Motivating example for permutation/randomization tests: an RCT</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
@@ -1000,9 +1066,9 @@ window.Quarto = {
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/dvukcevic/tutorial-stark-dec2026/blob/main/02_notes_and_lab.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/dvukcevic/tutorial-stark-dec2026/blob/main/notebook-02-randomized-tests.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Content licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+<p>Content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
 </div>
   </div>
 </footer>

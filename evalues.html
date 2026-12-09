@@ -38,6 +38,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./references.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -50,9 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f48fb05cf36c7d3a21b32e8ede64a95a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e208fba40f2592a9d698092b10760180.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-57da33f64c2521d00309af743de5b9d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-e208fba40f2592a9d698092b10760180.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -111,12 +112,13 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="notebook.css">
 <meta property="og:title" content="\(E\)-values and Betting Scores – Permutation &amp; Randomisation Tests in Practice">
 <meta property="og:description" content="A three-hour tutorial presented by Philip B. Stark at Monash University on 10 December 2026.">
 <meta property="og:site_name" content="Permutation &amp; Randomisation Tests in Practice">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -294,39 +296,125 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Randomisation inference</span>
+    <span class="navbar-title">Permutation &amp; Randomisation Tests in Practice</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-  <span class="navbar-toggler-icon"></span>
-</button>
-          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Overview</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./notebook.html"> 
-<span class="menu-text">Notebook</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="./evalues.html" aria-current="page"> 
-<span class="menu-text">E-values</span></a>
-  </li>  
-</ul>
-          </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
+        <div class="quarto-navbar-tools tools-end">
     <a href="https://github.com/dvukcevic/tutorial-stark-dec2026" title="" class="quarto-navigation-tool px-1" aria-label="GitHub repository"><i class="bi bi-github"></i></a>
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
+          <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./evalues.html">E-values (supplementary content)</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Main content</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-01-key-ideas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Key ideas in this tutorial</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-02-randomized-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Randomized tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-03-motivating-example-rct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Motivating example for permutation/randomization tests: an RCT</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-04-k-sample-problem-rcts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The k-sample problem and RCTs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-05-pseudorandom-number-generators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pseudo-random number generators and pseudorandom sampling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-06-monte-carlo-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hypothesis tests based on Monte Carlo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-07-gender-bias-case-study.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Case study: Gender Bias in Student Evaluations of Teaching</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-08-combining-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Combining tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-09-npc-dependent-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nonparametric combination of tests (NPC)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-10-permutation-tests-general.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Permutation tests in greater generality</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./evalues.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">E-values (supplementary content)</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
@@ -343,18 +431,18 @@ window.Quarto = {
   <li><a href="#composite-nulls" id="toc-composite-nulls" class="nav-link" data-scroll-target="#composite-nulls">Composite nulls</a></li>
   <li><a href="#composite-alternatives" id="toc-composite-alternatives" class="nav-link" data-scroll-target="#composite-alternatives">Composite alternatives</a></li>
   <li><a href="#betting-based-testing-protocols-testing" id="toc-betting-based-testing-protocols-testing" class="nav-link" data-scroll-target="#betting-based-testing-protocols-testing">Betting-based testing protocols testing</a>
-  <ul class="collapse">
+  <ul>
   <li><a href="#warranties" id="toc-warranties" class="nav-link" data-scroll-target="#warranties">Warranties</a></li>
   <li><a href="#e-values-formalized" id="toc-e-values-formalized" class="nav-link" data-scroll-target="#e-values-formalized">E-values formalized</a></li>
   <li><a href="#picking-the-bets" id="toc-picking-the-bets" class="nav-link" data-scroll-target="#picking-the-bets">Picking the bets</a></li>
   <li><a href="#converting-between-e-variables-and-p-variables" id="toc-converting-between-e-variables-and-p-variables" class="nav-link" data-scroll-target="#converting-between-e-variables-and-p-variables">Converting between <span class="math inline">\(E\)</span>-variables and <span class="math inline">\(P\)</span>-variables</a>
-  <ul class="collapse">
+  <ul>
   <li><a href="#p-to-e-calibration-function" id="toc-p-to-e-calibration-function" class="nav-link" data-scroll-target="#p-to-e-calibration-function"><span class="math inline">\(P\)</span> to <span class="math inline">\(E\)</span> calibration function</a></li>
   <li><a href="#e-to-p-calibration-function" id="toc-e-to-p-calibration-function" class="nav-link" data-scroll-target="#e-to-p-calibration-function"><span class="math inline">\(E\)</span> to <span class="math inline">\(P\)</span> calibration function</a></li>
   </ul></li>
   <li><a href="#combining-e-values" id="toc-combining-e-values" class="nav-link" data-scroll-target="#combining-e-values">Combining <span class="math inline">\(E\)</span>-values</a></li>
   <li><a href="#testing-multiple-hypotheses-using-e-values" id="toc-testing-multiple-hypotheses-using-e-values" class="nav-link" data-scroll-target="#testing-multiple-hypotheses-using-e-values">Testing multiple hypotheses using <span class="math inline">\(E\)</span>-values</a>
-  <ul class="collapse">
+  <ul>
   <li><a href="#algorithm-1-adjusting-e-values-for-multiplicity" id="toc-algorithm-1-adjusting-e-values-for-multiplicity" class="nav-link" data-scroll-target="#algorithm-1-adjusting-e-values-for-multiplicity">Algorithm 1: adjusting <span class="math inline">\(E\)</span>-values for multiplicity</a></li>
   <li><a href="#algorithm-2-adjusting-sequential-e-values-for-multiplicity" id="toc-algorithm-2-adjusting-sequential-e-values-for-multiplicity" class="nav-link" data-scroll-target="#algorithm-2-adjusting-sequential-e-values-for-multiplicity">Algorithm 2: adjusting sequential <span class="math inline">\(E\)</span>-values for multiplicity</a></li>
   </ul></li>
@@ -445,7 +533,7 @@ window.Quarto = {
 </section>
 <section id="warm-up-2-hypothesis-tests-as-bets" class="level2">
 <h2 class="anchored" data-anchor-id="warm-up-2-hypothesis-tests-as-bets">Warm-up 2: hypothesis tests as bets</h2>
-<p>See <a href="./tests.ipynb">hypothesis testing</a>.</p>
+<p>See <a href="https://github.com/pbstark/StatNotes/blob/main/tests.ipynb">hypothesis testing</a>.</p>
 <p>Core idea: if you can make money betting against the null hypothesis (by making bets that are expected to be break-even of the null hypothesis is true), that’s evidence that the null hypothesis is false.</p>
 <p>In the typical setup for hypothesis testing, we observe data <span class="math inline">\(X \sim \mathbb{P}\)</span>. To test the null hypothesis test <span class="math inline">\(\mathbb{P} = \mathbb{P}_0\)</span>, we choose a function <span class="math inline">\(\phi(\cdot)\)</span> with the property that <span class="math inline">\(\mathbb{P}_{\mathbb{P}_0,U}\phi(X,U) = \alpha\)</span>, where <span class="math inline">\(U\)</span> is an auxilliary uniform random variable independent of <span class="math inline">\(X\)</span>, only needed for randomized tests.</p>
 <p>We reject the hypothesis <span class="math inline">\(\mathbb{P} = \mathbb{P}_0\)</span> if <span class="math inline">\(U \le \phi(X)\)</span>.</p>
@@ -562,7 +650,7 @@ This protocol is for a “number-guessing game.”</p>
 <tr class="header">
 <th style="text-align: left;">Concept</th>
 <th style="text-align: left;">Definition</th>
-<th style="text-align: left;"></th>
+<th style="text-align: left;">Notation</th>
 </tr>
 </thead>
 <tbody>
@@ -774,7 +862,7 @@ For any nonnegative random variable <span class="math inline">\(E\)</span> with 
 </section>
 <section id="combining-e-values" class="level2">
 <h2 class="anchored" data-anchor-id="combining-e-values">Combining <span class="math inline">\(E\)</span>-values</h2>
-<p>Combining <span class="math inline">\(P\)</span>-variables is difficult, because the combination needs to have a distribution that satisfies <span class="math inline">\(\mathbb{P}_0\{P_{\mathrm{combined}} \le x\} \le x\)</span>, $ x $: in general, linear combinations and products of <span class="math inline">\(P\)</span>-values do not satisfy that requirement. (See <a href="./tests-combo.ipynb">combining tests</a>.) Fisher’s combining function is an example that works for independent <span class="math inline">\(P\)</span>-values. Sequentially valid <span class="math inline">\(P\)</span>-values are also in general difficult to construct; the notable exception is <span class="math inline">\(P\)</span>-values based on nonnegative supermartingales–which are examples of <span class="math inline">\(E\)</span>-values.</p>
+<p>Combining <span class="math inline">\(P\)</span>-variables is difficult, because the combination needs to have a distribution that satisfies <span class="math inline">\(\mathbb{P}_0\{P_{\mathrm{combined}} \le x\} \le x\)</span>, $ x $: in general, linear combinations and products of <span class="math inline">\(P\)</span>-values do not satisfy that requirement. (See <a href="https://github.com/pbstark/StatNotes/blob/main/tests-combo.ipynb">combining tests</a>.) Fisher’s combining function is an example that works for independent <span class="math inline">\(P\)</span>-values. Sequentially valid <span class="math inline">\(P\)</span>-values are also in general difficult to construct; the notable exception is <span class="math inline">\(P\)</span>-values based on nonnegative supermartingales–which are examples of <span class="math inline">\(E\)</span>-values.</p>
 <p>In contrast, every convex linear combination of nonnegative random variables that each have expected value 1 is a nonnegative random variable with expected value 1, and a product of independent nonnegative random variables with expected value 1 is a nonnegative random variable with expected value 1. The relative simplicity of combining <span class="math inline">\(E\)</span>-variables may be a good reason to use them in applications that involve testing multiple hypotheses, intersection hypotheses, etc.</p>
 <p><strong>Definition.</strong><br>
 An <span class="math inline">\(E\)</span>-merging function of <span class="math inline">\(K\)</span> <span class="math inline">\(E\)</span>-values is an increasing Borel function <span class="math inline">\(F : [0, \infty]^K \rightarrow [0, \infty]\)</span> such that, for any probability space <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span>, if <span class="math inline">\(\{E_j\}_{j=1}^K\)</span> are <span class="math inline">\(E\)</span>-variables variables on that space, so is <span class="math inline">\(F(E_1, \ldots, E_K)\)</span>.</p>
@@ -1401,6 +1489,15 @@ The product <span class="math inline">\((e_1, \ldots, e_K) \rightarrow \prod_{i=
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./references.html" class="pagination-link" aria-label="References">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">References</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
@@ -1411,7 +1508,7 @@ The product <span class="math inline">\((e_1, \ldots, e_K) \rightarrow \prod_{i=
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/dvukcevic/tutorial-stark-dec2026/blob/main/evalues.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Content licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+<p>Content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
 </div>
   </div>
 </footer>

@@ -9,7 +9,7 @@
 <meta name="author" content="Philip B. Stark">
 <meta name="dcterms.date" content="2026-12-10">
 
-<title>Part 1: Design, nulls &amp; test inversion – Permutation &amp; Randomisation Tests in Practice</title>
+<title>notebook-06-monte-carlo-tests – Permutation &amp; Randomisation Tests in Practice</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -38,6 +38,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./notebook-07-gender-bias-case-study.html" rel="next">
+<link href="./notebook-05-pseudorandom-number-generators.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -50,9 +52,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f48fb05cf36c7d3a21b32e8ede64a95a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e208fba40f2592a9d698092b10760180.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-57da33f64c2521d00309af743de5b9d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-e208fba40f2592a9d698092b10760180.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -111,12 +113,13 @@ window.Quarto = {
 };
 </script>
 
-<meta property="og:title" content="Part 1: Design, nulls &amp; test inversion – Permutation &amp; Randomisation Tests in Practice">
+<link rel="stylesheet" href="notebook.css">
+<meta property="og:title" content="Permutation &amp; Randomisation Tests in Practice">
 <meta property="og:description" content="A three-hour tutorial presented by Philip B. Stark at Monash University on 10 December 2026.">
 <meta property="og:site_name" content="Permutation &amp; Randomisation Tests in Practice">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -294,59 +297,146 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Randomisation inference</span>
+    <span class="navbar-title">Permutation &amp; Randomisation Tests in Practice</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-  <span class="navbar-toggler-icon"></span>
-</button>
-          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Overview</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./notebook.html"> 
-<span class="menu-text">Notebook</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./evalues.html"> 
-<span class="menu-text">E-values</span></a>
-  </li>  
-</ul>
-          </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
+        <div class="quarto-navbar-tools tools-end">
     <a href="https://github.com/dvukcevic/tutorial-stark-dec2026" title="" class="quarto-navigation-tool px-1" aria-label="GitHub repository"><i class="bi bi-github"></i></a>
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
+          <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./notebook-01-key-ideas.html">Main content</a></li><li class="breadcrumb-item"><a href="./notebook-06-monte-carlo-tests.html">Hypothesis tests based on Monte Carlo</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Main content</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-01-key-ideas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Key ideas in this tutorial</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-02-randomized-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Randomized tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-03-motivating-example-rct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Motivating example for permutation/randomization tests: an RCT</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-04-k-sample-problem-rcts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The k-sample problem and RCTs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-05-pseudorandom-number-generators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pseudo-random number generators and pseudorandom sampling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-06-monte-carlo-tests.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Hypothesis tests based on Monte Carlo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-07-gender-bias-case-study.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Case study: Gender Bias in Student Evaluations of Teaching</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-08-combining-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Combining tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-09-npc-dependent-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nonparametric combination of tests (NPC)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-10-permutation-tests-general.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Permutation tests in greater generality</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./evalues.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">E-values (supplementary content)</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#why-permutation-and-randomisation-tests" id="toc-why-permutation-and-randomisation-tests" class="nav-link active" data-scroll-target="#why-permutation-and-randomisation-tests">1. Why Permutation and Randomisation Tests?</a></li>
-  <li><a href="#weak-vs.-strong-nulls" id="toc-weak-vs.-strong-nulls" class="nav-link" data-scroll-target="#weak-vs.-strong-nulls">2. Weak vs.&nbsp;Strong Nulls</a></li>
-  <li><a href="#duality-inverting-tests-into-confidence-sets" id="toc-duality-inverting-tests-into-confidence-sets" class="nav-link" data-scroll-target="#duality-inverting-tests-into-confidence-sets">3. Duality &amp; Inverting Tests into Confidence Sets</a></li>
-  <li><a href="#hands-on-lab-1-two-sample-comparison-grid-inversion-15-min" id="toc-hands-on-lab-1-two-sample-comparison-grid-inversion-15-min" class="nav-link" data-scroll-target="#hands-on-lab-1-two-sample-comparison-grid-inversion-15-min">Hands-On Lab 1: Two-Sample Comparison &amp; Grid Inversion (~15 min)</a></li>
+  <li><a href="#hypothesis-tests-based-on-monte-carlo" id="toc-hypothesis-tests-based-on-monte-carlo" class="nav-link active" data-scroll-target="#hypothesis-tests-based-on-monte-carlo">Hypothesis tests based on Monte Carlo</a>
+  <ul>
+  <li><a href="#simulation-tests" id="toc-simulation-tests" class="nav-link" data-scroll-target="#simulation-tests">Simulation tests</a></li>
+  <li><a href="#random-permutation-tests" id="toc-random-permutation-tests" class="nav-link" data-scroll-target="#random-permutation-tests">Random permutation tests</a></li>
+  <li><a href="#randomization-tests" id="toc-randomization-tests" class="nav-link" data-scroll-target="#randomization-tests">Randomization tests</a></li>
+  </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/dvukcevic/tutorial-stark-dec2026/blob/main/01_notes_and_lab.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/dvukcevic/tutorial-stark-dec2026/blob/main/notebook-06-monte-carlo-tests.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./notebook-01-key-ideas.html">Main content</a></li><li class="breadcrumb-item"><a href="./notebook-06-monte-carlo-tests.html">Hypothesis tests based on Monte Carlo</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Part 1: Design, nulls &amp; test inversion</h1>
 </div>
 
 
@@ -382,90 +472,84 @@ window.Quarto = {
 </header>
 
 
-<section id="why-permutation-and-randomisation-tests" class="level2">
-<h2 class="anchored" data-anchor-id="why-permutation-and-randomisation-tests">1. Why Permutation and Randomisation Tests?</h2>
+<section id="hypothesis-tests-based-on-monte-carlo" class="level1">
+<h1>Hypothesis tests based on Monte Carlo</h1>
+<p>Monte Carlo tests simulate <span class="math inline">\(N\)</span> new data sets <span class="math inline">\(\{Y_j\}_{j=1}^N\)</span> on the assumption that the null hypothesis is true.</p>
+<p>They construct a <span class="math inline">\(P\)</span>-value from the values of the test statistic for the <span class="math inline">\(N+1\)</span> data sets.</p>
+<p>Can think of them as randomized tests in which <span class="math inline">\(U\)</span> represents the Monte Carlo aspect in <span class="math inline">\(\phi(X, U)\)</span>.</p>
+<p>Rough taxonomy:</p>
 <ul>
-<li><strong>Honouring design and null hypotheses:</strong> <code>[TODO: Contrast classical model-based assumptions with design-based / null-based symmetries]</code></li>
-<li><strong>Two-sample pitfalls &amp; teaching evaluations:</strong> <code>[TODO: Outline the teaching evaluation / two-sample examples and why standard t-tests can mislead]</code></li>
+<li>Simulation: generate samples from a known null distribution</li>
+<li>Random permutation: under the null, the distribution of the data is invariant under some group of transformations. Sample transformations.</li>
+<li>Randomization: data arise from assigning units to “treatments” at random. Under the (strong) null, each unit’s outcome would have been the same regardless of which treatment it was assigned.</li>
 </ul>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Classical vs.&nbsp;Permutation Framing
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><code>[TODO: Add a 2–3 bullet summary of what changes when moving from parametric models to permutation/randomisation inference for an audience already comfortable with classical tests]</code></p>
-</div>
-</div>
-<hr>
+<section id="simulation-tests" class="level2">
+<h2 class="anchored" data-anchor-id="simulation-tests">Simulation tests</h2>
+<p><span class="math inline">\(X \sim \mathbb{P} = \mathbb{P}^*\)</span>, a known distribution. Let <span class="math inline">\(\{Y_j\}_{j=1}^N\)</span> be IID <span class="math inline">\(\mathbb{P}^*\)</span>.</p>
+<p>Then the following is a conservative <span class="math inline">\(P\)</span>-value (Barnard, 1963; Birnbaum, 1974; Bolviken, 1996; Foutz, 1980): <span class="math display">\[\begin{equation}
+    P := \frac{1 + \sum_j 1\{T(Y_j) \ge T(X) \}}{1+N}.
+\end{equation}\]</span></p>
+<p>Extends to sampling <span class="math inline">\(\{Y_j\}\)</span> from a known proposal distribution <span class="math inline">\(\mathbb{Q}\)</span> instead of sampling from the null distribution <span class="math inline">\(\mathbb{P}^*\)</span>.</p>
 </section>
-<section id="weak-vs.-strong-nulls" class="level2">
-<h2 class="anchored" data-anchor-id="weak-vs.-strong-nulls">2. Weak vs.&nbsp;Strong Nulls</h2>
-<ul>
-<li><strong>Weak vs.&nbsp;strong nulls in the two-sample problem:</strong> <code>[TODO: Explain the distinction, when they coincide or diverge, and implications for test statistics and interpretation]</code></li>
-</ul>
-<hr>
-</section>
-<section id="duality-inverting-tests-into-confidence-sets" class="level2">
-<h2 class="anchored" data-anchor-id="duality-inverting-tests-into-confidence-sets">3. Duality &amp; Inverting Tests into Confidence Sets</h2>
-<ul>
-<li><strong>Recapping duality:</strong> <code>[TODO: Briefly connect hypothesis tests at level alpha with confidence sets—building on participants' classical background]</code></li>
-<li><strong>Inverting permutation tests:</strong> <code>[TODO: Explain inverting a family of tests over candidate parameters and why non-continuity of P-values requires care]</code></li>
-</ul>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Watch Out for Step-Changes in <span class="math inline">\(P\)</span>-Values
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><code>[TODO: Highlight why discrete/Monte Carlo P-values jump as a parameter varies and how that affects confidence set construction]</code></p>
-</div>
-</div>
-<hr>
-</section>
-<section id="hands-on-lab-1-two-sample-comparison-grid-inversion-15-min" class="level2">
-<h2 class="anchored" data-anchor-id="hands-on-lab-1-two-sample-comparison-grid-inversion-15-min">Hands-On Lab 1: Two-Sample Comparison &amp; Grid Inversion (~15 min)</h2>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Your Task
-</div>
-</div>
-<div class="callout-body-container callout-body">
+<section id="random-permutation-tests" class="level2">
+<h2 class="anchored" data-anchor-id="random-permutation-tests">Random permutation tests</h2>
+<p>Suppose <span class="math inline">\(X \sim \mathbb{P}\)</span> and consider the null hypothesis that <span class="math inline">\(\mathbb{P}\)</span> is invariant under a group <span class="math inline">\(\mathcal{G}\)</span> of transformations on <span class="math inline">\(\mathcal{X}\)</span>, i.e., <span class="math inline">\(\forall g \in \mathcal{G}\)</span>, <span class="math inline">\(X \sim g(X)\)</span>.</p>
+<p>Random permutation tests generate <span class="math inline">\(\{Y_j\}\)</span> by applying randomly selected elements of <span class="math inline">\(\mathcal{G}\)</span> to the original data <span class="math inline">\(X\)</span>. Elements can be selected with or without replacement, with or without weights, from all of <span class="math inline">\(\mathcal{G}\)</span> or from a subgroup of <span class="math inline">\(\mathcal{G}\)</span>; or a randomly selected element of <span class="math inline">\(\mathcal{G}\)</span> can be applied to a fixed subset of <span class="math inline">\(\mathcal{G}\)</span>.</p>
 <ol type="1">
-<li>Compare a two-sample permutation test against a standard two-sample <span class="math inline">\(t\)</span>-test on the sample data below.</li>
-<li>Invert the test across a grid of candidate shift values <span class="math inline">\(\Delta\)</span> to inspect the resulting confidence set.</li>
-<li>Note where the <span class="math inline">\(P\)</span>-value jumps or behaves non-smoothly.</li>
+<li>Let <span class="math inline">\(\{g_j\}_{j=1}^N\)</span> be a subset of <span class="math inline">\(N\)</span> elements of <span class="math inline">\(\mathcal{G}\)</span>, not necessarily a subgroup; <span class="math inline">\(\hat{g}\)</span> drawn uniformly at random from <span class="math inline">\(\mathcal{G}\)</span>; and <span class="math inline">\(Y_j := g_j \hat{g}^{-1}(X)\)</span>.</li>
 </ol>
-</div>
-</div>
-<p><code>[TODO: Insert starter code chunk in R or Python with synthetic/example data and clear # TODO: markers]</code></p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Check Your Intuition
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><code>[TODO: Add 1–2 reflection questions comparing the parametric confidence interval/test with the permutation inversion result]</code></p>
-</div>
-</div>
+<p><span class="math display">\[\begin{equation}
+P := \frac{\sum_{j=1}^N 1\{T(Y_j)) \geq T(X) \}}{N}
+\end{equation}\]</span> is a conservative <span class="math inline">\(P\)</span>-value (Ramdas et al., 2023).</p>
+<ol start="2" type="1">
+<li>Suppose <span class="math inline">\(\mathcal{G}\)</span> is a finite group and <span class="math inline">\(\hat{g}\)</span> is selected at random from <span class="math inline">\(\mathcal{G}\)</span> with probability <span class="math inline">\(p(g)\)</span> of selecting <span class="math inline">\(g \in \mathcal{G}\)</span>; and <span class="math inline">\(Y_j := g_j \hat{g}^{-1}(X)\)</span>.</li>
+</ol>
+<p><span class="math display">\[\begin{equation}
+P :=  \sum_{j=1}^{|\mathcal{G}|} p(g_j) \cdot
+1\{ T(Y_j) \geq T(X) \}
+\end{equation}\]</span> is a conservative <span class="math inline">\(P\)</span>-value (Ramdas et al., 2023).</p>
+<ol start="3" type="1">
+<li>Suppose <span class="math inline">\(\{\hat{g}_i\}_{j=1}^N\)</span> is a uniform random sample (with or without replacement) of size <span class="math inline">\(N\)</span> from <span class="math inline">\(\mathcal{G}\)</span> or a subgroup of <span class="math inline">\(\mathcal{G}\)</span>.</li>
+</ol>
+<p>Define <span class="math inline">\(Y_j := \hat{g}_j(X)\)</span>.</p>
+<p>Then <span class="math display">\[\begin{equation}
+    P := \frac{1 + \sum_{j=1}^N 1\{T(Y_j) \geq T(X)\}}{1 + N}
+\end{equation}\]</span> is a conservative <span class="math inline">\(P\)</span>-value (Dwass, 1957; Davison and Hinkley, 1997; Ramdas et al., 2023).</p>
+<p><strong>Sketch proof.</strong> Here’s a proof that justifies adding 1 to the numerator and denominator. Let <span class="math inline">\(\hat{g}_0 := I\)</span>, the identity transformation, so that <span class="math inline">\(Y_0 = \hat{g}_0(X) = X\)</span>. Then <span class="math display">\[\begin{equation}
+    P := \frac{\sum_{j=0}^N 1\{T(Y_j) \geq T(X)\}}{1 + N}.
+\end{equation}\]</span> The event <span class="math inline">\(P \le p\)</span> is the event that <span class="math inline">\(T(X)\)</span> is larger than all but (at most) <span class="math inline">\((N+1)p\)</span> of the values <span class="math inline">\(\{T(Y_j)\}_{k=0}^N\)</span>.</p>
+<p>Under the null, <span class="math inline">\(T(X)\)</span> is equally likely to be any of the <span class="math inline">\(N+1\)</span> values. What’s the chance it would fall where it is among the sorted values <span class="math inline">\(\{T(Y_j)\}_{j=0}^N\)</span>?</p>
+<p>Let <span class="math inline">\(p' := \lfloor (N+1) p \rfloor /(N+1)\)</span>.</p>
+<p>Then <span class="math inline">\(p' \le p\)</span> and <span class="math inline">\((N+1)p'\)</span> is an integer.</p>
+<p>Sort the values <span class="math inline">\(\{T(Y_j)\}_{j=0}^N\)</span> from largest to smallest, breaking ties arbitrarily.</p>
+<p>Consider the <span class="math inline">\((N+1)p'\)</span>th element of the list.</p>
+<p>If it is strictly greater than the <span class="math inline">\((N+1)p'+1\)</span>st element of the list, then there are <span class="math inline">\((N+1)p'\)</span> elements of <span class="math inline">\(\{Y_j\}\)</span> for which <span class="math inline">\(T(Y_j)\)</span> is strictly greater than all but <span class="math inline">\((N+1)p\)</span> of the values <span class="math inline">\(\{T(Y_j)\}_{j=0}^N\)</span>.</p>
+<p>If the <span class="math inline">\((N+1)p'\)</span>th element of the list is equal to the <span class="math inline">\((N+1)p'+1\)</span> element, then there are <em>fewer</em> than <span class="math inline">\((N+1)p'\)</span> such elements.</p>
+<p>Thus, the chance that a randomly selected element of the multiset <span class="math inline">\(\{T(Y_j)\}_{j=0}^N\)</span> is strictly greater than all but at most <span class="math inline">\((N+1)p'\)</span> of the elements is <span class="math display">\[\begin{equation}
+    \mathbb{P} \{ P \le p \} = \mathbb{P} \{ P \le p' \} \le \frac{(N+1)p'}{N+1} = p' \le p. \Box
+\end{equation}\]</span></p>
+<p><strong>Hence, <span class="math inline">\(P\)</span> is <em>itself</em> a conservative <span class="math inline">\(P\)</span>-value</strong> for a randomized test.</p>
+<p>This argument is also the basis of <em>conformal prediction</em> (more later if time permits).</p>
+</section>
+<section id="randomization-tests" class="level2">
+<h2 class="anchored" data-anchor-id="randomization-tests">Randomization tests</h2>
+<p><span class="math inline">\(N\)</span> units, each assigned to one of <span class="math inline">\(K\)</span> possible treatments, <span class="math inline">\(k=1, \ldots K\)</span>.</p>
+<p>A <em>treatment assignment</em> <span class="math inline">\(\boldsymbol{\sigma}\)</span> assigns a treatment to each unit: maps <span class="math inline">\(\{1, \ldots, n\}\)</span> to <span class="math inline">\(\Sigma \subset \{1, \ldots, K\}^n\)</span>, where <span class="math inline">\(\Sigma\)</span> is the set of treatment assignments the original randomization design might have produced.</p>
+<p>Depending on the design, <span class="math inline">\(\Sigma\)</span> will be a different subset of <span class="math inline">\(\{1, \ldots, K\}^n\)</span>.</p>
+<p>Let <span class="math inline">\(p(\boldsymbol{\sigma})\)</span> be the probability that the original assignment is <span class="math inline">\(\boldsymbol{\sigma}\)</span>, for <span class="math inline">\(\boldsymbol{\sigma} \in \Sigma\)</span>; <span class="math inline">\(p(\boldsymbol{\sigma})\)</span> might depend on covariates. Let <span class="math inline">\(\boldsymbol{\sigma}_0\)</span> denote the actual treatment assignment. The data <span class="math inline">\(X := (W, \boldsymbol{\sigma}_0)\)</span> comprise the (vector of) responses <span class="math inline">\(W\)</span> and the corresponding treatment assignment <span class="math inline">\(\boldsymbol{\sigma}_0\)</span>.</p>
+<ol type="1">
+<li><p>Draw a weighted random sample of <span class="math inline">\(N\)</span> treatment assignments <span class="math inline">\(\boldsymbol{\sigma}_j \in \{1, \ldots, K\}^n\)</span>, <span class="math inline">\(j=1, \ldots, N\)</span>, with or without replacement, with probability <span class="math inline">\(p(\boldsymbol{\sigma})\)</span> of selecting <span class="math inline">\(\boldsymbol{\sigma} \in \Sigma\)</span> in the first draw (adjusting the selection probabilities appropriately in subsequent draws if the sample is drawn without replacement). Let <span class="math inline">\(Y_j := (W, \boldsymbol{\sigma}_j)\)</span>, <span class="math inline">\(j=0, \ldots, N\)</span>. Then <span class="math display">\[\begin{equation}
+P := \frac{\sum_{j=0}^{N} p(\boldsymbol{\sigma}_j) \cdot
+1\{ T(Y_j) \geq T(X) \}}{\sum_{j=0}^N p(\boldsymbol{\sigma}_j)}
+\end{equation}\]</span> is a conservative <span class="math inline">\(P\)</span>-value.</p></li>
+<li><p>Let <span class="math inline">\(Y_j := (W, \boldsymbol{\sigma}_j)\)</span>. Then <span class="math display">\[\begin{equation}
+P := \sum_{j=1}^{|\Sigma|} p(\boldsymbol{\sigma}_j) \cdot
+1\{ T(Y_j) \geq T(X) \}
+\end{equation}\]</span> is a conservative <span class="math inline">\(P\)</span>-value (Hemerik and Goeman, 2021; Kempthorne and Doerfler, 1969; Zhang and Zhao, 2023; Ramdas et al., 2023).</p></li>
+</ol>
 
 
+</section>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
@@ -993,6 +1077,18 @@ window.Quarto = {
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./notebook-05-pseudorandom-number-generators.html" class="pagination-link" aria-label="Pseudo-random number generators and pseudorandom sampling">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Pseudo-random number generators and pseudorandom sampling</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./notebook-07-gender-bias-case-study.html" class="pagination-link" aria-label="Case study: Gender Bias in Student Evaluations of Teaching">
+        <span class="nav-page-text">Case study: Gender Bias in Student Evaluations of Teaching</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
@@ -1001,9 +1097,9 @@ window.Quarto = {
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/dvukcevic/tutorial-stark-dec2026/blob/main/01_notes_and_lab.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/dvukcevic/tutorial-stark-dec2026/blob/main/notebook-06-monte-carlo-tests.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Content licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+<p>Content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
 </div>
   </div>
 </footer>

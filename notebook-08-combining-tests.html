@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Philip B. Stark">
+<meta name="dcterms.date" content="2026-12-10">
+
+<title>notebook-08-combining-tests – Permutation &amp; Randomisation Tests in Practice</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./notebook-09-npc-dependent-tests.html" rel="next">
+<link href="./notebook-07-gender-bias-case-study.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-e208fba40f2592a9d698092b10760180.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-57da33f64c2521d00309af743de5b9d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-e208fba40f2592a9d698092b10760180.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="notebook.css">
+<meta property="og:title" content="Permutation &amp; Randomisation Tests in Practice">
+<meta property="og:site_name" content="Permutation &amp; Randomisation Tests in Practice">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Permutation &amp; Randomisation Tests in Practice</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+    <a href="https://github.com/dvukcevic/tutorial-stark-dec2026" title="" class="quarto-navigation-tool px-1" aria-label="GitHub repository"><i class="bi bi-github"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./notebook-01-key-ideas.html">Main content</a></li><li class="breadcrumb-item"><a href="./notebook-08-combining-tests.html">Combining tests</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Main content</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-01-key-ideas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Key ideas in this tutorial</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-02-randomized-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Randomized tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-03-motivating-example-rct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Motivating example for permutation/randomization tests: an RCT</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-04-k-sample-problem-rcts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The k-sample problem and RCTs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-05-pseudorandom-number-generators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pseudo-random number generators and pseudorandom sampling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-06-monte-carlo-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hypothesis tests based on Monte Carlo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-07-gender-bias-case-study.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Case study: Gender Bias in Student Evaluations of Teaching</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-08-combining-tests.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Combining tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-09-npc-dependent-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nonparametric combination of tests (NPC)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook-10-permutation-tests-general.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Permutation tests in greater generality</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./evalues.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">E-values (supplementary content)</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#combining-tests" id="toc-combining-tests" class="nav-link active" data-scroll-target="#combining-tests">Combining tests</a>
+  <ul>
+  <li><a href="#intersection-union-hypotheses" id="toc-intersection-union-hypotheses" class="nav-link" data-scroll-target="#intersection-union-hypotheses">Intersection-Union Hypotheses</a></li>
+  <li><a href="#combinations-of-experiments-stratifiedblocked-experiments" id="toc-combinations-of-experiments-stratifiedblocked-experiments" class="nav-link" data-scroll-target="#combinations-of-experiments-stratifiedblocked-experiments">Combinations of experiments, stratified/blocked experiments</a></li>
+  <li><a href="#combining-evidence" id="toc-combining-evidence" class="nav-link" data-scroll-target="#combining-evidence">Combining evidence</a></li>
+  <li><a href="#p-value-combining-functions" id="toc-p-value-combining-functions" class="nav-link" data-scroll-target="#p-value-combining-functions"><span class="math inline">\(P\)</span>-value Combining functions</a>
+  <ul>
+  <li><a href="#fishers-combining-function" id="toc-fishers-combining-function" class="nav-link" data-scroll-target="#fishers-combining-function">Fisher’s combining function</a></li>
+  <li><a href="#liptaks-combining-function" id="toc-liptaks-combining-function" class="nav-link" data-scroll-target="#liptaks-combining-function">Liptak’s combining function</a></li>
+  <li><a href="#tippets-combining-function" id="toc-tippets-combining-function" class="nav-link" data-scroll-target="#tippets-combining-function">Tippet’s combining function</a></li>
+  <li><a href="#direct-combination-of-test-statistics" id="toc-direct-combination-of-test-statistics" class="nav-link" data-scroll-target="#direct-combination-of-test-statistics">Direct combination of test statistics</a></li>
+  <li><a href="#combining-e-values" id="toc-combining-e-values" class="nav-link" data-scroll-target="#combining-e-values">Combining <span class="math inline">\(E\)</span>-values</a></li>
+  </ul></li>
+  <li><a href="#fishers-combining-function-for-independent-p-values" id="toc-fishers-combining-function-for-independent-p-values" class="nav-link" data-scroll-target="#fishers-combining-function-for-independent-p-values">Fisher’s combining function for independent <span class="math inline">\(P\)</span>-values</a></li>
+  <li><a href="#when-p-values-have-atoms" id="toc-when-p-values-have-atoms" class="nav-link" data-scroll-target="#when-p-values-have-atoms">When <span class="math inline">\(P\)</span>-values have atoms</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/dvukcevic/tutorial-stark-dec2026/blob/main/notebook-08-combining-tests.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./notebook-01-key-ideas.html">Main content</a></li><li class="breadcrumb-item"><a href="./notebook-08-combining-tests.html">Combining tests</a></li></ol></nav>
+<div class="quarto-title">
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Author</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Philip B. Stark <a href="mailto:stark@stat.berkeley.edu" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> <a href="https://orcid.org/0000-0002-3771-9604" class="quarto-title-author-orcid" aria-label="ORCID profile for Philip B. Stark"> <img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            University of California, Berkeley
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">Presented on</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">10 December 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="combining-tests" class="level1">
+<h1>Combining tests</h1>
+<section id="intersection-union-hypotheses" class="level2">
+<h2 class="anchored" data-anchor-id="intersection-union-hypotheses">Intersection-Union Hypotheses</h2>
+<p>In many situations, a null hypothesis of interest can be represented as the intersection of simpler hypotheses. For instance, the hypothesis that a university does not discriminate in its graduate admissions might be represented as</p>
+<p>(does not discriminate in arts and humanities) <span class="math inline">\(\wedge\)</span> (does not discriminate in sciences) <span class="math inline">\(\wedge\)</span> (does not discriminate in engineering) <span class="math inline">\(\wedge\)</span> (does not discriminate in professional schools).</p>
+<p>In this example, the alternative hypothesis is a <em>union</em>, viz.,</p>
+<p>(discriminates in arts and humanities) <span class="math inline">\(\vee\)</span> (discriminates in sciences) <span class="math inline">\(\vee\)</span> (discriminates in engineering) <span class="math inline">\(\vee\)</span> (discriminates in professional schools).</p>
+<p>Framing a test this way leads to an <em>intersection-union test</em>. The null hypothesis is the intersection</p>
+<p><span class="math display">\[\begin{equation*}
+   H_0 := \wedge_{j=1}^n H_{0j}
+\end{equation*}\]</span></p>
+<p>and the alternative is the union</p>
+<p><span class="math display">\[\begin{equation*}
+   H_1 := \vee_{j=1}^n H_{0j}^c.
+\end{equation*}\]</span></p>
+<p>There can be good reasons for representating a null hypothesis as such an intersection. In the example just mentioned, the applicant pool might be quite different across disciplines, making it hard to judge at the aggregate level whether there is discrimination, while testing within each discipline is more straightforward (that is, <em>Simpson’s Paradox</em> can be an issue).</p>
+<p>Some hypotheses about multivariate distributions can be expressed as the intersection of hypotheses about each dimension separately. For instance, the hypothesis that a <span class="math inline">\(n\)</span>-dimensional distribution has zero mean could be represented as</p>
+<p>(1st component has zero mean) <span class="math inline">\(\wedge\)</span> (2nd component has zero mean) <span class="math inline">\(\wedge\)</span> <span class="math inline">\(\cdots\)</span> <span class="math inline">\(\wedge\)</span> (<span class="math inline">\(n\)</span>th component has zero mean)</p>
+<p>The alternative is again a union:</p>
+<p>(1st component has nonzero mean) <span class="math inline">\(\vee\)</span> (2nd component has nonzero mean) <span class="math inline">\(\vee\)</span> <span class="math inline">\(\cdots\)</span> <span class="math inline">\(\vee\)</span> (<span class="math inline">\(n\)</span>th component has nonzero mean)</p>
+</section>
+<section id="combinations-of-experiments-stratifiedblocked-experiments" class="level2">
+<h2 class="anchored" data-anchor-id="combinations-of-experiments-stratifiedblocked-experiments">Combinations of experiments, stratified/blocked experiments</h2>
+<p>The same kind of issue arises when combining information from different experiments. For instance, imagine testing whether a drug is effective. We might have several randomized, controlled trials in different places, or a large experiment involving a number of centers, each of which performs its own randomization (i.e., the randomization is stratified).</p>
+<p>How can we combine the information from the separate (independent) experiments to test the null hypothesis that the drug is ineffective?</p>
+<p>Again, the overall null hypothesis is “the drug doesn’t help,” which can be written as an intersection of hypotheses</p>
+<p>(drug doesn’t help in experiment 1) <span class="math inline">\(\wedge\)</span> (drug doesn’t help in experiment 2) <span class="math inline">\(\wedge\)</span> <span class="math inline">\(\cdots\)</span> <span class="math inline">\(\wedge\)</span> (drug doesn’t help in experiment <span class="math inline">\(n\)</span>),</p>
+<p>and the alternative can be written as</p>
+<p>(drug helps in experiment 1) <span class="math inline">\(\vee\)</span> (drug helps in experiment 2) <span class="math inline">\(\vee\)</span> <span class="math inline">\(\cdots\)</span> <span class="math inline">\(\vee\)</span> (drug helps in experiment <span class="math inline">\(n\)</span>),</p>
+<p>a union.</p>
+</section>
+<section id="combining-evidence" class="level2">
+<h2 class="anchored" data-anchor-id="combining-evidence">Combining evidence</h2>
+<p>Suppose we have a test of each “partial” null hypothesis <span class="math inline">\(H_{0j}\)</span>. Clearly, if the <span class="math inline">\(P\)</span>-value for one of those tests is sufficiently small, that’s evidence that the overall null <span class="math inline">\(H_0\)</span> is false. (For instance, we could use Bonferroni’s inequality, aka the union bound.)</p>
+<p>But we will not know in advance whether any individual <span class="math inline">\(P\)</span>-value will turn out to be small. Perhaps none of the individual <span class="math inline">\(P\)</span>-values turns out to be small, but many are “not large.” Is there a way to combine <span class="math inline">\(P\)</span>-values across tests to get stronger evidence about <span class="math inline">\(H_0\)</span>? (Our procedure for combining <span class="math inline">\(P\)</span>-values should be specified <em>before</em> we look at the data, or we are committing <em>selective inference</em>, which requires special methods. There are other approaches to combining evidence; in particular, see <a href="./evalues.html">E-values and betting scores</a>.</p>
+</section>
+<section id="p-value-combining-functions" class="level2">
+<h2 class="anchored" data-anchor-id="p-value-combining-functions"><span class="math inline">\(P\)</span>-value Combining functions</h2>
+<p>Let <span class="math inline">\(\lambda\)</span> be a <span class="math inline">\(n\)</span>-vector of statistics such that the distribution of <span class="math inline">\(\lambda_j\)</span> if hypothesis <span class="math inline">\(H_{0j}\)</span> is true is known. We assume that smaller values of <span class="math inline">\(\lambda_j\)</span> are stronger evidence against <span class="math inline">\(H_{0j}\)</span>. For instance, <span class="math inline">\(\lambda_j\)</span> might be the <span class="math inline">\(P\)</span>-value of <span class="math inline">\(H_{0j}\)</span> for some test.</p>
+<p>Consider a function</p>
+<p><span class="math display">\[\begin{equation*}  \phi: [0, 1]^n \rightarrow \Re; \lambda = (\lambda_1, \ldots, \lambda_n) \mapsto \phi(\lambda)
+\end{equation*}\]</span> with the properties:</p>
+<ul>
+<li><p><span class="math inline">\(\phi\)</span> is non-increasing in every argument, i.e., <span class="math inline">\(\phi( \ldots, \lambda_j, \ldots) \ge \phi(( \ldots, \lambda_j', \ldots)\)</span> if <span class="math inline">\(\lambda_j \le \lambda_j'\)</span>, <span class="math inline">\(j = 1, \ldots, n\)</span>.</p></li>
+<li><p><span class="math inline">\(\phi\)</span> attains its maximum if any of its arguments equals 0.</p></li>
+<li><p><span class="math inline">\(\phi\)</span> attains its minimum if all of its arguments equal 1.</p></li>
+<li><p>for all <span class="math inline">\(\alpha &gt; 0\)</span>, there exist finite functions <span class="math inline">\(\phi_-(\alpha)\)</span>, <span class="math inline">\(\phi_+(\alpha)\)</span> such that if every partial null hypothesis <span class="math inline">\(\{H_{0j}\}\)</span> is true, <span class="math display">\[\begin{equation*} \mathbb{P} \{\phi_-(\alpha) \le \phi(\lambda) \le \phi_+(\alpha) \} \ge 1-\alpha\end{equation*}\]</span> and <span class="math inline">\([\phi_-(\alpha), \phi_+(\alpha)] \subset [\phi_-(\alpha'), \phi_+(\alpha')]\)</span> if <span class="math inline">\(\alpha \ge \alpha'\)</span>.</p></li>
+</ul>
+<p>Then we can use <span class="math inline">\(\phi(\lambda)\)</span> as the basis of a test of <span class="math inline">\(H_0 = \wedge_{j=1}^n H_{0j}\)</span>.</p>
+<section id="fishers-combining-function" class="level3">
+<h3 class="anchored" data-anchor-id="fishers-combining-function">Fisher’s combining function</h3>
+<p><span class="math display">\[\begin{equation*}  \phi_F(\lambda) := -2 \sum_{j=1}^n \ln(\lambda_j).\end{equation*}\]</span></p>
+</section>
+<section id="liptaks-combining-function" class="level3">
+<h3 class="anchored" data-anchor-id="liptaks-combining-function">Liptak’s combining function</h3>
+<p><span class="math display">\[\begin{equation*}  \phi_L(\lambda) := \sum_{j=1}^n \Phi^{-1}(1-\lambda_j),\end{equation*}\]</span></p>
+<p>where <span class="math inline">\(\Phi^{-1}\)</span> is the inverse standard normal CDF.</p>
+</section>
+<section id="tippets-combining-function" class="level3">
+<h3 class="anchored" data-anchor-id="tippets-combining-function">Tippet’s combining function</h3>
+<p><span class="math display">\[\begin{equation*}  \phi_T(\lambda) := \max_{j=1}^n (1-\lambda_j).\end{equation*}\]</span></p>
+</section>
+<section id="direct-combination-of-test-statistics" class="level3">
+<h3 class="anchored" data-anchor-id="direct-combination-of-test-statistics">Direct combination of test statistics</h3>
+<p><span class="math display">\[\begin{equation*}  \phi_D := \sum_{j=1}^n f_j(\lambda_j), \end{equation*}\]</span></p>
+<p>where <span class="math inline">\(\{ f_j \}\)</span> are suitable decreasing functions. For instance, if <span class="math inline">\(\lambda_j\)</span> is the <span class="math inline">\(P\)</span>-value for <span class="math inline">\(H_{0j}\)</span> corresponding to some test statistic <span class="math inline">\(T_j\)</span> for which larger values are stronger evidence against <span class="math inline">\(H_{0j}\)</span>, we could use <span class="math inline">\(\phi_D = \sum_j T_j\)</span>.</p>
+</section>
+<section id="combining-e-values" class="level3">
+<h3 class="anchored" data-anchor-id="combining-e-values">Combining <span class="math inline">\(E\)</span>-values</h3>
+<p><span class="math inline">\(E\)</span>-values are generally much easier to combine than <span class="math inline">\(P\)</span>-values, but a combined <span class="math inline">\(E\)</span>-value can be turned into a <span class="math inline">\(P\)</span>-value. See <a href="./evalues.html">E-values and betting scores</a>.</p>
+</section>
+</section>
+<section id="fishers-combining-function-for-independent-p-values" class="level2">
+<h2 class="anchored" data-anchor-id="fishers-combining-function-for-independent-p-values">Fisher’s combining function for independent <span class="math inline">\(P\)</span>-values</h2>
+<p>Suppose <span class="math inline">\(H_0\)</span> is true, that <span class="math inline">\(\lambda_j\)</span> is the <span class="math inline">\(P\)</span>-value of <span class="math inline">\(H_{0j}\)</span> for some pre-specified test, that the distribution of <span class="math inline">\(\lambda_j\)</span> is continuous under <span class="math inline">\(H_{0j}\)</span>, and that <span class="math inline">\(\{ \lambda_j \}\)</span> are independent if <span class="math inline">\(H_0\)</span> is true.</p>
+<p>Then, if <span class="math inline">\(H_0\)</span> is true, <span class="math inline">\(\{ \lambda_j \}\)</span> are IID <span class="math inline">\(U[0,1]\)</span>.</p>
+<p>Under <span class="math inline">\(H_{0j}\)</span>, the distribution of <span class="math inline">\(-\ln \lambda_j\)</span> is exponential(1):</p>
+<p><span class="math display">\[\begin{equation*}
+   \mathbb{P} \{ -\ln \lambda_j \le x \} = \mathbb{P} \{ \ln \lambda_j \ge -x \} = \mathbb{P} \{ \lambda_j \ge e^{-x} \} = 1 - e^{-x}.
+\end{equation*}\]</span></p>
+<p>The distribution of 2 times an exponential is <span class="math inline">\(\chi_2^2\)</span>: the pdf of a chi-square with <span class="math inline">\(k\)</span> degrees of freedom is</p>
+<p><span class="math display">\[\begin{equation*}
+   \frac{1}{2^{k/2}\Gamma(k/2)} x^{k/2-1} e^{-x/2}.
+\end{equation*}\]</span></p>
+<p>For <span class="math inline">\(k=2\)</span>, this simplifies to <span class="math inline">\(e^{-x/2}/2\)</span>, the exponential density scaled by a factor of 2.</p>
+<p>Thus, under <span class="math inline">\(H_0\)</span>, <span class="math inline">\(\phi_F(\lambda)\)</span> is the sum of <span class="math inline">\(n\)</span> independent <span class="math inline">\(\chi_2^2\)</span> random variables. The distribution of a sum of independent chi-square random variables is a chi-square random variable with degrees of freedom equal to the sum of the degrees of freedom of the variables that were added.</p>
+<p>Hence, under <span class="math inline">\(H_0\)</span>,</p>
+<p><span class="math display">\[\begin{equation*}
+  \phi_F(\lambda) \sim \chi_{2n}^2,
+\end{equation*}\]</span></p>
+<p>the chi-square distribution with <span class="math inline">\(2n\)</span> degrees of freedom.</p>
+<p>Let <span class="math inline">\(\chi_{k}^2(\alpha)\)</span> denote the <span class="math inline">\(1-\alpha\)</span> quantile of the chi-square distribution with <span class="math inline">\(k\)</span> degrees of freedom. If we reject <span class="math inline">\(H_0\)</span> when</p>
+<p><span class="math display">\[\begin{equation*}
+   \phi_F(\lambda) \ge \chi_{2n}^2(\alpha),
+\end{equation*}\]</span></p>
+<p>that yields a significance level <span class="math inline">\(\alpha\)</span> test of <span class="math inline">\(H_0\)</span>.</p>
+<p>The slider below compares a simulated null distribution of Fisher’s combining function with its theoretical <span class="math inline">\(\chi^2_{2n}\)</span> density. The plot is generated in the browser, so it remains interactive on a static website. Blue bars show the simulation; the red curve is the theoretical density.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" data-startfrom="165" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 164;"><span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>viewof n <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">1</span><span class="op">,</span> <span class="dv">200</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Number of tests (n)"</span>})</span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a>reps <span class="op">=</span> <span class="dv">10000</span></span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>fisherNullValues <span class="op">=</span> {</span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> values <span class="op">=</span> <span class="kw">new</span> <span class="bu">Array</span>(reps)</span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> reps<span class="op">;</span> i<span class="op">++</span>) {</span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> statistic <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (<span class="kw">let</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> n<span class="op">;</span> j<span class="op">++</span>) statistic <span class="op">+=</span> <span class="op">-</span><span class="dv">2</span> <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">log</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">random</span>())</span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>    values[i] <span class="op">=</span> {statistic}</span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> values</span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a>fisherPdf <span class="op">=</span> (x<span class="op">,</span> shape) <span class="kw">=&gt;</span> {</span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (x <span class="op">===</span> <span class="dv">0</span>) <span class="cf">return</span> shape <span class="op">===</span> <span class="dv">1</span> <span class="op">?</span> <span class="fl">0.5</span> <span class="op">:</span> <span class="dv">0</span></span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> logGamma <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> shape<span class="op">;</span> i<span class="op">++</span>) logGamma <span class="op">+=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">log</span>(i)</span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">exp</span>((shape <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">log</span>(x) <span class="op">-</span> x <span class="op">/</span> <span class="dv">2</span> <span class="op">-</span> shape <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">log</span>(<span class="dv">2</span>) <span class="op">-</span> logGamma)</span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a>fisherMax <span class="op">=</span> fisherNullValues<span class="op">.</span><span class="fu">reduce</span>((max<span class="op">,</span> value) <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(max<span class="op">,</span> value<span class="op">.</span><span class="at">statistic</span>)<span class="op">,</span> <span class="dv">0</span>)</span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a>fisherHistogram <span class="op">=</span> {</span>
+<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> binCount <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">floor</span>(reps <span class="op">/</span> <span class="dv">40</span>)<span class="op">,</span> <span class="dv">5</span>)</span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> binWidth <span class="op">=</span> fisherMax <span class="op">/</span> binCount</span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> counts <span class="op">=</span> <span class="kw">new</span> <span class="bu">Array</span>(binCount)<span class="op">.</span><span class="fu">fill</span>(<span class="dv">0</span>)</span>
+<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">const</span> value <span class="kw">of</span> fisherNullValues) {</span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> bin <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">floor</span>(value<span class="op">.</span><span class="at">statistic</span> <span class="op">/</span> binWidth)<span class="op">,</span> binCount <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a>    counts[bin]<span class="op">++</span></span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> counts<span class="op">.</span><span class="fu">map</span>((count<span class="op">,</span> i) <span class="kw">=&gt;</span> ({</span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a>    <span class="dt">x0</span><span class="op">:</span> i <span class="op">*</span> binWidth<span class="op">,</span></span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a>    <span class="dt">x1</span><span class="op">:</span> (i <span class="op">+</span> <span class="dv">1</span>) <span class="op">*</span> binWidth<span class="op">,</span></span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a>    <span class="dt">density</span><span class="op">:</span> count <span class="op">/</span> (reps <span class="op">*</span> binWidth)</span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a>  }))</span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a>fisherTheory <span class="op">=</span> <span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span> <span class="dv">301</span>}<span class="op">,</span> (_<span class="op">,</span> i) <span class="kw">=&gt;</span> {</span>
+<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> statistic <span class="op">=</span> fisherMax <span class="op">*</span> i <span class="op">/</span> <span class="dv">300</span></span>
+<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> {statistic<span class="op">,</span> <span class="dt">density</span><span class="op">:</span> <span class="fu">fisherPdf</span>(statistic<span class="op">,</span> n)}</span>
+<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span><span class="op">:</span> <span class="vs">`Fisher's combining function under the null (n = </span><span class="sc">${</span>n<span class="sc">}</span><span class="vs">)`</span><span class="op">,</span></span>
+<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Fisher statistic"</span>}<span class="op">,</span></span>
+<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Density"</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">rectY</span>(fisherHistogram<span class="op">,</span> {<span class="dt">x1</span><span class="op">:</span> <span class="st">"x0"</span><span class="op">,</span> <span class="dt">x2</span><span class="op">:</span> <span class="st">"x1"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"density"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#5b8db8"</span>})<span class="op">,</span></span>
+<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">line</span>(fisherTheory<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"statistic"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"density"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#c23b3b"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span>})</span>
+<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-8" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="when-p-values-have-atoms" class="level2">
+<h2 class="anchored" data-anchor-id="when-p-values-have-atoms">When <span class="math inline">\(P\)</span>-values have atoms</h2>
+<p>A real random variable <span class="math inline">\(X\)</span> is first-order stochastically larger than a real random variable <span class="math inline">\(Y\)</span> if for all <span class="math inline">\(x \in \Re\)</span>,</p>
+<p><span class="math display">\[\begin{equation*}
+   \mathbb{P} \{ X \ge x \} \ge \mathbb{P} \{ Y \ge x \},
+\end{equation*}\]</span> with strict inequality for some <span class="math inline">\(x \in \Re\)</span>.</p>
+<p>Suppose <span class="math inline">\(\{\lambda_j \}\)</span> for <span class="math inline">\(\{ H_{0j}\}\)</span> satisfy</p>
+<p><span class="math display">\[\begin{equation*}
+   \mathbb{P} \{ \lambda_j \le p  || H_{0j} \} \le p.
+\end{equation*}\]</span></p>
+<p>This takes into account the possibility that <span class="math inline">\(\lambda_j\)</span> does not have a continuous distribution under <span class="math inline">\(H_{0j}\)</span>, ensuring that <span class="math inline">\(\lambda_j\)</span> is still a <em>conservative</em> <span class="math inline">\(P\)</span>-value.</p>
+<p>Since <span class="math inline">\(\ln\)</span> is monotone, it follows that for all <span class="math inline">\(x \in \Re\)</span></p>
+<p><span class="math display">\[\begin{equation*}
+   \mathbb{P} \{ -2 \ln \lambda_j \ge x \} \le \mathbb{P} \{ -2 \ln U \ge x \}.
+\end{equation*}\]</span></p>
+<p>That is, if <span class="math inline">\(\lambda_j\)</span> does not have a continuous distribution, the a <span class="math inline">\(\chi_2^2\)</span> variable is stochastically larger than the distribution of <span class="math inline">\(-2\ln \lambda_j\)</span>.</p>
+<p>It turns out that <span class="math inline">\(X\)</span> is stochastically larger than <span class="math inline">\(Y\)</span> if and only if there is some probability space on which there exist two random variables, <span class="math inline">\(\tilde{X}\)</span> and <span class="math inline">\(\tilde{Y}\)</span> such that <span class="math inline">\(\tilde{X} \sim X\)</span>, <span class="math inline">\(\tilde{Y} \sim Y\)</span>, and <span class="math inline">\(\mathbb{P} \{\tilde{X} \ge \tilde{Y} \} = 1\)</span>. (See, e.g., Grimmett and Stirzaker,<em>Probability and Random Processes</em>, 3rd edition, Theorem 4.12.3.)</p>
+<p>Let <span class="math inline">\(\{X_j\}_{j=1}^n\)</span> be IID <span class="math inline">\(\chi_2^2\)</span> random variables, and let <span class="math inline">\(Y_j := - 2 \ln \lambda_j\)</span>, <span class="math inline">\(j=1, \ldots, n\)</span>.</p>
+<p>Then there is some probability space for which we can define <span class="math inline">\(\{\tilde{Y_j}\}\)</span> and <span class="math inline">\(\{\tilde{X_j}\}\)</span> such that</p>
+<ul>
+<li><p><span class="math inline">\((\tilde{Y_j})\)</span> has the same joint distribution as <span class="math inline">\((Y_j)\)</span></p></li>
+<li><p><span class="math inline">\((\tilde{X_j})\)</span> has the same joint distribution as <span class="math inline">\((X_j)\)</span></p></li>
+<li><p><span class="math inline">\(\tilde{X_j} \ge \tilde{Y_j}\)</span> for all <span class="math inline">\(j\)</span> with probability one.</p></li>
+</ul>
+<p>Then</p>
+<ul>
+<li><p><span class="math inline">\(\sum_j \tilde{Y_j}\)</span> has the same distribution as <span class="math inline">\(\sum_j Y_j = -2 \sum_j \ln \lambda_j\)</span>,</p></li>
+<li><p><span class="math inline">\(\sum_j \tilde{X_j}\)</span> has the same distribution as <span class="math inline">\(\sum_j X_j\)</span> (namely, chi-square with <span class="math inline">\(2n\)</span> degrees of freedom),</p></li>
+<li><p><span class="math inline">\(\sum_j \tilde X_j  \ge \sum_j \tilde{Y_j}\)</span>.</p></li>
+</ul>
+<p>That is,</p>
+<p><span class="math display">\[\begin{equation*}
+  \mathbb{P} \left \{-2 \sum_j \ln \lambda_j \ge \chi_{2n}^2(\alpha) \right \} \le \alpha.
+\end{equation*}\]</span></p>
+<p>Thus, we still get a conservative hypothesis test if one or more of the <span class="math inline">\(p\)</span>-values for the partial tests have atoms under their respective null hypotheses <span class="math inline">\(\{H_{0j}\}\)</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Exercise
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Using the code you wrote before for testing whether the female instructor’s “overall” ratings are blind to the name she used, test the same hypothesis for the male instructor, also using 1,000 pseudorandom reallocations.</p>
+<p>Because the randomizations involved are independent for the two instructors (students are shuffled within each instructor’s sections independently across the instructors), we can use Fisher’s combining function to get a <span class="math inline">\(P\)</span>-value for the intersection hypothesis that both instructors’ ratings are blind to the name that they used.</p>
+<p>Find a <span class="math inline">\(P\)</span>-value for that intersection hypothesis using Fisher’s combining function.</p>
+</div>
+</div>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBuID0gSW5wdXRzLnJhbmdlKFsxLCAyMDBdLCB7dmFsdWU6IDUsIHN0ZXA6IDEsIGxhYmVsOiBcIk51bWJlciBvZiB0ZXN0cyAobilcIn0pXG5cbnJlcHMgPSAxMDAwMFxuXG5maXNoZXJOdWxsVmFsdWVzID0ge1xuICBjb25zdCB2YWx1ZXMgPSBuZXcgQXJyYXkocmVwcylcbiAgZm9yIChsZXQgaSA9IDA7IGkgPCByZXBzOyBpKyspIHtcbiAgICBsZXQgc3RhdGlzdGljID0gMFxuICAgIGZvciAobGV0IGogPSAwOyBqIDwgbjsgaisrKSBzdGF0aXN0aWMgKz0gLTIgKiBNYXRoLmxvZyhNYXRoLnJhbmRvbSgpKVxuICAgIHZhbHVlc1tpXSA9IHtzdGF0aXN0aWN9XG4gIH1cbiAgcmV0dXJuIHZhbHVlc1xufVxuXG5maXNoZXJQZGYgPSAoeCwgc2hhcGUpID0+IHtcbiAgaWYgKHggPT09IDApIHJldHVybiBzaGFwZSA9PT0gMSA/IDAuNSA6IDBcbiAgbGV0IGxvZ0dhbW1hID0gMFxuICBmb3IgKGxldCBpID0gMTsgaSA8IHNoYXBlOyBpKyspIGxvZ0dhbW1hICs9IE1hdGgubG9nKGkpXG4gIHJldHVybiBNYXRoLmV4cCgoc2hhcGUgLSAxKSAqIE1hdGgubG9nKHgpIC0geCAvIDIgLSBzaGFwZSAqIE1hdGgubG9nKDIpIC0gbG9nR2FtbWEpXG59XG5cbmZpc2hlck1heCA9IGZpc2hlck51bGxWYWx1ZXMucmVkdWNlKChtYXgsIHZhbHVlKSA9PiBNYXRoLm1heChtYXgsIHZhbHVlLnN0YXRpc3RpYyksIDApXG5cbmZpc2hlckhpc3RvZ3JhbSA9IHtcbiAgY29uc3QgYmluQ291bnQgPSBNYXRoLm1heChNYXRoLmZsb29yKHJlcHMgLyA0MCksIDUpXG4gIGNvbnN0IGJpbldpZHRoID0gZmlzaGVyTWF4IC8gYmluQ291bnRcbiAgY29uc3QgY291bnRzID0gbmV3IEFycmF5KGJpbkNvdW50KS5maWxsKDApXG4gIGZvciAoY29uc3QgdmFsdWUgb2YgZmlzaGVyTnVsbFZhbHVlcykge1xuICAgIGNvbnN0IGJpbiA9IE1hdGgubWluKE1hdGguZmxvb3IodmFsdWUuc3RhdGlzdGljIC8gYmluV2lkdGgpLCBiaW5Db3VudCAtIDEpXG4gICAgY291bnRzW2Jpbl0rK1xuICB9XG4gIHJldHVybiBjb3VudHMubWFwKChjb3VudCwgaSkgPT4gKHtcbiAgICB4MDogaSAqIGJpbldpZHRoLFxuICAgIHgxOiAoaSArIDEpICogYmluV2lkdGgsXG4gICAgZGVuc2l0eTogY291bnQgLyAocmVwcyAqIGJpbldpZHRoKVxuICB9KSlcbn1cblxuZmlzaGVyVGhlb3J5ID0gQXJyYXkuZnJvbSh7bGVuZ3RoOiAzMDF9LCAoXywgaSkgPT4ge1xuICBjb25zdCBzdGF0aXN0aWMgPSBmaXNoZXJNYXggKiBpIC8gMzAwXG4gIHJldHVybiB7c3RhdGlzdGljLCBkZW5zaXR5OiBmaXNoZXJQZGYoc3RhdGlzdGljLCBuKX1cbn0pXG5cblBsb3QucGxvdCh7XG4gIHRpdGxlOiBgRmlzaGVyJ3MgY29tYmluaW5nIGZ1bmN0aW9uIHVuZGVyIHRoZSBudWxsIChuID0gJHtufSlgLFxuICB4OiB7bGFiZWw6IFwiRmlzaGVyIHN0YXRpc3RpY1wifSxcbiAgeToge2xhYmVsOiBcIkRlbnNpdHlcIiwgZ3JpZDogdHJ1ZX0sXG4gIG1hcmtzOiBbXG4gICAgUGxvdC5yZWN0WShmaXNoZXJIaXN0b2dyYW0sIHt4MTogXCJ4MFwiLCB4MjogXCJ4MVwiLCB5OiBcImRlbnNpdHlcIiwgZmlsbDogXCIjNWI4ZGI4XCJ9KSxcbiAgICBQbG90LmxpbmUoZmlzaGVyVGhlb3J5LCB7eDogXCJzdGF0aXN0aWNcIiwgeTogXCJkZW5zaXR5XCIsIHN0cm9rZTogXCIjYzIzYjNiXCIsIHN0cm9rZVdpZHRoOiAyfSlcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbicpIn1dfQ==
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/dvukcevic\.github\.io\/tutorial-stark-dec2026");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./notebook-07-gender-bias-case-study.html" class="pagination-link" aria-label="Case study: Gender Bias in Student Evaluations of Teaching">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Case study: Gender Bias in Student Evaluations of Teaching</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./notebook-09-npc-dependent-tests.html" class="pagination-link" aria-label="Nonparametric combination of tests (NPC)">
+        <span class="nav-page-text">Nonparametric combination of tests (NPC)</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Built with <a href="https://quarto.org/">Quarto</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/dvukcevic/tutorial-stark-dec2026/blob/main/notebook-08-combining-tests.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>Content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

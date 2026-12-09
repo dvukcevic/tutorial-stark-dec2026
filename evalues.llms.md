@@ -70,7 +70,7 @@ If you end up making a lot of money, that is evidence that the predictor was wro
 
 ## Warm-up 2: hypothesis tests as bets
 
-See [hypothesis testing](./tests.ipynb).
+See [hypothesis testing](https://github.com/pbstark/StatNotes/blob/main/tests.ipynb).
 
 Core idea: if you can make money betting against the null hypothesis (by making bets that are expected to be break-even of the null hypothesis is true), that’s evidence that the null hypothesis is false.
 
@@ -193,7 +193,7 @@ It’s possible that the Skeptic could get arbitrarily rich, with $K_j \rightarr
 
 **Notation:** (See Table 1.1 of Shafer & Vovk, 2019)
 
-| Concept | Definition |  |
+| Concept | Definition | Notation |
 |:---|:---|:---|
 | situation | sequence of moves by Reality | $s= y_1 \cdots y_j$ |
 | situation space | set of all situations | $\mathbb{S}$ |
@@ -382,7 +382,7 @@ For any nonnegative random variable $E$ with expected value $1$ and any $x \in [
 
 ## Combining $E$-values
 
-Combining $P$-variables is difficult, because the combination needs to have a distribution that satisfies $\mathbb{P}_0\{P_{\mathrm{combined}} \le x\} \le x$, \$ x \$: in general, linear combinations and products of $P$-values do not satisfy that requirement. (See [combining tests](./tests-combo.ipynb).) Fisher’s combining function is an example that works for independent $P$-values. Sequentially valid $P$-values are also in general difficult to construct; the notable exception is $P$-values based on nonnegative supermartingales–which are examples of $E$-values.
+Combining $P$-variables is difficult, because the combination needs to have a distribution that satisfies $\mathbb{P}_0\{P_{\mathrm{combined}} \le x\} \le x$, \$ x \$: in general, linear combinations and products of $P$-values do not satisfy that requirement. (See [combining tests](https://github.com/pbstark/StatNotes/blob/main/tests-combo.ipynb).) Fisher’s combining function is an example that works for independent $P$-values. Sequentially valid $P$-values are also in general difficult to construct; the notable exception is $P$-values based on nonnegative supermartingales–which are examples of $E$-values.
 
 In contrast, every convex linear combination of nonnegative random variables that each have expected value 1 is a nonnegative random variable with expected value 1, and a product of independent nonnegative random variables with expected value 1 is a nonnegative random variable with expected value 1. The relative simplicity of combining $E$-variables may be a good reason to use them in applications that involve testing multiple hypotheses, intersection hypotheses, etc.
 

@@ -4,13 +4,16 @@
 
 ## Pages
 
-- [| Workshop on Randomization and Permutation Inference
-| Department of Econometrics and Business Statistics
-| Monash School of Business
-| Monash University
-](https://dvukcevic.github.io/tutorial-stark-dec2026/notebook.llms.md)
+- [references](https://dvukcevic.github.io/tutorial-stark-dec2026/references.llms.md)
+- [notebook-09-npc-dependent-tests](https://dvukcevic.github.io/tutorial-stark-dec2026/notebook-09-npc-dependent-tests.llms.md)
+- [notebook-07-gender-bias-case-study](https://dvukcevic.github.io/tutorial-stark-dec2026/notebook-07-gender-bias-case-study.llms.md)
+- [notebook-05-pseudorandom-number-generators](https://dvukcevic.github.io/tutorial-stark-dec2026/notebook-05-pseudorandom-number-generators.llms.md)
+- [notebook-03-motivating-example-rct](https://dvukcevic.github.io/tutorial-stark-dec2026/notebook-03-motivating-example-rct.llms.md)
+- [notebook-01-key-ideas](https://dvukcevic.github.io/tutorial-stark-dec2026/notebook-01-key-ideas.llms.md)
 - [$E$-values and Betting Scores](https://dvukcevic.github.io/tutorial-stark-dec2026/evalues.llms.md)
-- [Part 2: Monte Carlo computation & reproducibility gotchas](https://dvukcevic.github.io/tutorial-stark-dec2026/02_notes_and_lab.llms.md)
-- [Part 1: Design, nulls & test inversion](https://dvukcevic.github.io/tutorial-stark-dec2026/01_notes_and_lab.llms.md)
-- [Part 3: Broader test structures & conformal teaser](https://dvukcevic.github.io/tutorial-stark-dec2026/03_notes_and_lab.llms.md)
 - [Permutation & Randomisation Tests in Practice](https://dvukcevic.github.io/tutorial-stark-dec2026/index.llms.md)
+- [notebook-02-randomized-tests](https://dvukcevic.github.io/tutorial-stark-dec2026/notebook-02-randomized-tests.llms.md)
+- [notebook-04-k-sample-problem-rcts](https://dvukcevic.github.io/tutorial-stark-dec2026/notebook-04-k-sample-problem-rcts.llms.md)
+- [notebook-06-monte-carlo-tests](https://dvukcevic.github.io/tutorial-stark-dec2026/notebook-06-monte-carlo-tests.llms.md)
+- [notebook-08-combining-tests](https://dvukcevic.github.io/tutorial-stark-dec2026/notebook-08-combining-tests.llms.md)
+- [notebook-10-permutation-tests-general](https://dvukcevic.github.io/tutorial-stark-dec2026/notebook-10-permutation-tests-general.llms.md)

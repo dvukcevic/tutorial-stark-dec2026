@@ -81,6 +81,9 @@ The tutorial is organized into the following sections:
 #. [Nonparametric combination of tests (NPC): combining dependent tests](notebook-09-npc-dependent-tests.qmd)
 #. [Permutation tests in greater generality](notebook-10-permutation-tests-general.qmd)
 
+The original version of the content is in the [Monash26.ipynb](https://github.com/pbstark/StatNotes/blob/main/Monash26.ipynb) Jupyter notebook, available in the [StatNotes](https://github.com/pbstark/StatNotes) repository.
+
+
 ## Licence
 
 [![Creative Commons License][cc-img]][cc]  

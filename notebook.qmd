@@ -826,7 +826,10 @@ If $w=32$, then for $m>2^{32}=4.24e9$, some values will have probability 0. Unti
 
 From version 3.5.x and earlier
 
-```
+```{c}
+/*| eval: false
+*/
+
 if (dn > INT_MAX || k > INT_MAX) {
 	    PROTECT(y = allocVector(REALSXP, k));
 	    if (replace) {
@@ -864,7 +867,10 @@ if (dn > INT_MAX || k > INT_MAX) {
  		}
  	}
 ```
-```
+```{c}
+/*| eval: false
+*/
+
 /* Our PRNGs have at most 32 bit of precision, and all have at least 25 */
 
 static R_INLINE double ru()
@@ -875,24 +881,32 @@ static R_INLINE double ru()
 ```
 
 Here is a numerical example in R 3.5.1 (h/t [Duncan Murdoch](https://stat.ethz.ch/pipermail/r-devel/2018-September/076827.html)):
+```{r}
+#| eval: false
+#| code-fold: false
 
- > m <- (2/5)*2^32  
- > x <- sample(m, 1000000, replace = TRUE)  
- > table(x %% 2)  
- >     0      1  
- > 399850 600150
+m <- (2/5)*2^32
+x <- sample(m, 1000000, replace = TRUE)
+table(x %% 2)
+     0      1
+399850 600150
+```
  
 See Ottoboni and Stark, [Random Problems with R](https://arxiv.org/abs/1809.06520) and
 Stark and Ottoboni, [Simple Random Sampling: Practice makes imperfect](https://arxiv.org/abs/1810.10985).
 
 R changed how it generates random integers starting with version 3.6.
 Here's corresponding output for R version 4.0:
+```{r}
+#| eval: false
+#| code-fold: false
 
- > m <- (2/5)*2^32  
- > x <- sample(m, 1000000, replace = TRUE)  
- > table(x %% 2)  
- >     0      1  
- > 499958 500042  
+m <- (2/5)*2^32
+x <- sample(m, 1000000, replace = TRUE)
+table(x %% 2)
+     0      1
+499958 500042
+```
 
 ### More accurate method" bit masking
 

@@ -50,8 +50,8 @@ Attribution-NonCommercial-ShareAlike 4.0 International License][cc].
 
 ## Acknowledgements
 
-I am grateful to [Damjan Vukcevic][damjan] for feedback on the material,
-for converting it into a Quarto website, and converting the Python examples
-into R.
+Many thanks to [Damjan Vukcevic][damjan] for feedback on the material,
+for converting the Jupyter notebook into a Quarto website,
+and converting the Python examples into R.
 
 [damjan]: https://damjan.vukcevic.net/

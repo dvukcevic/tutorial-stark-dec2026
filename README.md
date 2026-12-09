@@ -1,9 +1,12 @@
 # Permutation & randomisation tests in practice
 
-A three-hour tutorial presented by [Philip B. Stark][philip] at
-[Monash University][monash] on 10 December 2026.
+A three-hour tutorial presented on 10 December 2026 by
+[Philip B. Stark][philip] at the
+[Department of Econometrics & Business Statistics][ebs] at
+[Monash University][monash].
 
 [philip]: https://statistics.berkeley.edu/people/philip-b-stark
+[ebs]: https://www.monash.edu/business/ebs
 [monash]: https://www.monash.edu/
 
 
@@ -29,9 +32,7 @@ Topics include:
 - numerical issues and the quality of pseudorandom number generators (PRNGs),
 - permutation confidence sets for a shift parameter in the two-sample problem,
 - permutation confidence sets for the average treatment effect in RCTs with
-  binary treatments and binary outcomes, and
-- a brief discussion of the connection between permutation tests and conformal
-  prediction.
+  binary treatments and binary outcomes.
 
 The tutorial includes software demos and hands-on coding exercises. No
 prior experience with randomisation testing is required.
@@ -49,4 +50,8 @@ International License][cc].
 
 ## Acknowledgements
 
-Thanks to... `[TODO: add any info here]`
+I am grateful to [Damjan Vukcevic][damjan] for feedback on the material,
+for converting it into a Quarto website, and converting the Python examples
+into R.
+
+[damjan]: https://damjan.vukcevic.net/

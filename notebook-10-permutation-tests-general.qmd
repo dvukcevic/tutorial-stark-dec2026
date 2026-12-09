@@ -336,29 +336,3 @@ We  reject the null hypothesis
 that the components of $\mathbb{P}$ are independent (at approximate significance level $\alpha$) if
 $T(X)$ exceeds the $1-\alpha$ quantile of the simulated distribution of $T(X^*)$.
 
-## References
-
-Caughey, D., Dafoe, A., Li, X., and Miratrix, L. (2023), “Randomisation Inference Beyond the Sharp Null: Bounded Null Hypotheses and Quantiles of Individual Treatment Effects,” Journal of the Royal Statistical Society, Series B, 85, 1471–149
-
-Dwass, M. (1957), “Modified Randomization Tests for Nonparamet-ric Hypotheses,” The Annals of Mathematical Statistics, 28, 181–187.
-
-Fisher, R.A. (1935) The Design of Experiments.
-
-Glazer and Stark, (2026), "Fast Conservative Monte Carlo Confidence Sets," Journal of Computational and Graphical Statistics, 35. <https://www.tandfonline.com/doi/full/10.1080/10618600.2025.2526416>
-
-Ottoboni, K. and P.B. Stark (2018), "Random problems with R," <https://arxiv.org/abs/1809.06520>
-
-Pesarin, F., and Salmaso, L. (2010), "Permutation Tests for Complex Data: Theory, Applications and Software," Chichester, UK: Wiley. 
-
-Pitman, E. (1937), "Signicance Tests Which May Be Applied to Samples from Any Populations," Supplement to the Journal of the Royal Statistical Society, 4, 119–130.
-
-Ramdas, A., Barber, R., Candès, E., and Tibshirani, R. (2023), "Permutation Tests Using Arbitrary Permutation Distributions," Sankhya A, 85,1–22. 
-
-Stark, P., and Ottoboni, K. (2018), "Random Sampling: Practice Makes Imperfect," arXiv:1810.10985
-
-Wu, J., and P. Ding (2021). "Randomization Tests for Weak Null Hypotheses in Randomized Experiments," Journal of the American Statistical Association, 116(536), 1898–1913. <https://doi.org/10.1080/01621459.2020.1750415>
-
-<https://github.com/statlab/permute>
-
-<https://github.com/statlab/cryptorandom>
-

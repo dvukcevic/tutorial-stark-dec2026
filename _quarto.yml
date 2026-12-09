@@ -13,7 +13,6 @@ website:
   llms-txt: true
   navbar:
     search: true
-    title: "Randomisation inference"
     tools:
       - icon: github
         href: https://github.com/dvukcevic/tutorial-stark-dec2026
@@ -24,10 +23,8 @@ website:
       - href: index.qmd
         text: Home
       - text: "---"
-      - section: Notebook
+      - section: Main content
         contents:
-          - href: notebook.qmd
-            text: Workshop overview
           - href: notebook-01-key-ideas.qmd
             text: Key ideas in this workshop
           - href: notebook-02-randomized-tests.qmd
@@ -49,8 +46,10 @@ website:
           - href: notebook-10-permutation-tests-general.qmd
             text: Permutation tests in greater generality
       - text: "---"
+      - href: references.qmd
+        text: References
       - href: evalues.qmd
-        text: E-values
+        text: E-values (supplementary content)
   page-navigation: true
   back-to-top-navigation: true
   page-footer:
@@ -76,10 +75,12 @@ format:
       light: cosmo
       dark: darkly
     toc: true
+    toc-depth: 6
     code-fold: true
     #code-tools: true
     #highlight-style: github
     df-print: paged
+    css: notebook.css
 
 execute:
   enabled: true

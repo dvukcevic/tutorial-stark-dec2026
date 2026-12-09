@@ -11,6 +11,16 @@ copyright:
 license: "CC BY-SA"
 
 citation: true
+
+format:
+  html:
+    include-in-header:
+      text: |
+        <style>
+          .navbar-brand .navbar-title {
+            display: none;
+          }
+        </style>
 ---
 
 *A three-hour tutorial presented by [Philip B. Stark][philip] at
@@ -59,28 +69,18 @@ No prior experience with randomisation testing is required.
 
 ## Content
 
-See the [notebook](notebook.qmd) for a self-contained, interactive version of the tutorial.
+The tutorial is organized into the following sections:
 
-<!--
-1. [Design, nulls & test inversion](01_notes_and_lab.qmd)
-2. [Monte Carlo computation & reproducibility gotchas](02_notes_and_lab.qmd)
-3. [Broader test structures & conformal teaser](03_notes_and_lab.qmd)
- -->
-
-## Setup & prerequisites
-
-- **Software environment:**
-`[TODO: Specify R or Python version, key packages, and how participants access notebooks/scripts]`
-
-- **Pre-session check:**
-`[TODO: Add a quick command or snippet to verify packages and random number generation work smoothly]`
-
-
-## Further reading
-
-- `[TODO: Add links/citations to papers]`
-- `[TODO: Add links to other online resources]`
-
+#. [Key ideas in this workshop](notebook-01-key-ideas.qmd)
+#. [Randomized tests](notebook-02-randomized-tests.qmd)
+#. [Motivating example for permutation/randomization tests: an RCT](notebook-03-motivating-example-rct.qmd)
+#. [The k-sample problem and RCTs](notebook-04-k-sample-problem-rcts.qmd)
+#. [Pseudo-random number generators and pseudorandom sampling](notebook-05-pseudorandom-number-generators.qmd)
+#. [Hypothesis tests based on Monte Carlo](notebook-06-monte-carlo-tests.qmd)
+#. [Case study: Gender Bias in Student Evaluations of Teaching](notebook-07-gender-bias-case-study.qmd)
+#. [Combining tests](notebook-08-combining-tests.qmd)
+#. [Nonparametric combination of tests (NPC): combining dependent tests](notebook-09-npc-dependent-tests.qmd)
+#. [Permutation tests in greater generality](notebook-10-permutation-tests-general.qmd)
 
 ## Licence
 

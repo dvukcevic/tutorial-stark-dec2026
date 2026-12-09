@@ -392,11 +392,13 @@ You can design a test statistic to be sensitive to any change that
 interests you, then use the randomization distribution to get a $P$-value
 (and simulation to obtain a $P$-value) under the strong null.
 
+::: {.callout-tip}
 ## Exercise
 
 Give examples of test statistics that are sensitive to a general effect--effects that change location, variability, or any other aspect of the responses.
 
 Can you think of other null hypotheses that let you find the randomization distribution of any test statistic?
+:::
 
 # The $k$-sample problem and RCTs 
 
@@ -1009,6 +1011,7 @@ MATLAB | MT | | floor + PIKK |
 + Consider the size of the problem: are your PRNG and sampling algorithm adequate?
 + Avoid "tests of representativeness" and procedures that reject some samples. They alter the distribution of the sample.
 
+::: {.callout-tip}
 ### Exercise
 
 Consider allocating $N$ items at random uniformly to $K$ groups of sizes $n_k$, $k=1, \ldots, K$. 
@@ -1027,6 +1030,7 @@ random sample of size $n_2$ from $N-n_1$ items, etc.
     + Could a PRNG with a 64-bit state space in principle generate all possible allocations?
 + Let $N=5000$, $K=2$, and $n_1 = n_2 = 2500$.
     + Could MT in principle select a permutation uniformly from $N!$? If MT were used with PIKK, it in principle generate all allocations? If MT were used with algorithm R, could it? 
+:::
 
 # Hypothesis tests based on Monte Carlo
 
@@ -1341,6 +1345,7 @@ ratings[ratings$group == 3, "overall", drop = FALSE]
 
 :::
 
+::: {.callout-tip}
 ## Exercise
 
 Implement a randomization test for the null hypothesis that
@@ -1359,6 +1364,7 @@ Hint: the ratings for "overall" when she used the female identity are (in the pa
 and the ratings for "overall" when she used the male identity are
 
 `ratings[ratings.group==5][['overall']]`
+:::
 
 # Combining tests
 
@@ -1641,6 +1647,7 @@ That is,
 Thus, we still get a conservative hypothesis test if one or more of the $p$-values for the
 partial tests have atoms under their respective null hypotheses $\{H_{0j}\}$.
 
+::: {.callout-tip}
 ## Exercise
 
 Using the code you wrote before for testing whether the female instructor's "overall" ratings
@@ -1653,6 +1660,7 @@ Fisher's combining function to get a $P$-value for the intersection hypothesis t
 both instructors' ratings are blind to the name that they used. 
 
 Find a $P$-value for that intersection hypothesis using Fisher's combining function.
+:::
 
 # Nonparametric combination of tests (NPC): combining dependent tests
 
@@ -1724,6 +1732,7 @@ that assigns one number to each random reallocation of the multivariate data.
 Also see [the permute Python package](http://statlab.github.io/permute/), and in particular,
 [the npc function](https://github.com/statlab/permute/blob/main/permute/npc.py).
 
+::: {.callout-tip}
 ## Exercise
 
 + Write code that follows the process above to find a combined $P$-value for the hypothesis that, for a single TA,
@@ -1746,6 +1755,7 @@ Here are some ways NPC can be used:
 + Construct union-intersection tests
 + Construct multi-aspect tests from univariate tests, e.g., combining a test for a difference in means with a test for a difference in variances
 + Testing for non-inferiority ("bioequivalence")
+:::
 
 # Permutation tests in greater generality 
 

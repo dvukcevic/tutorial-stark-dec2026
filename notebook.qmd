@@ -185,13 +185,13 @@ Gives $2^{11} = 2,048$ equally likely possibilities:
 
 |  | Pair 1 | Pair 2 | Pair 3 | Pair 4 | Pair 5 | Pair 6 | Pair 7 | Pair 8 | Pair 9 | Pair 10 | Pair 11 |
 |:-----------|:------:|:------:|:------:|:------:|:------:|:------:|:------:|:------:|:------:|:-------:|:-------:|
-| Sign-adjusted difference | $\pm 32$ | $\pm 33$ | $\pm 16$ | $\pm 6$ | $\pm 21$ | $\pm 17$ | $\pm 64$ | $\pm 7$ | $\pm 89$ | $\pm 2$ | $\pm 11$ |
+| Difference | $\pm 32$ | $\pm 33$ | $\pm 16$ | $\pm 6$ | $\pm 21$ | $\pm 17$ | $\pm 64$ | $\pm 7$ | $\pm 89$ | $\pm 2$ | $\pm 11$ |
 
 For example, just as likely to observe original differences as
 
 |  | Pair 1 | Pair 2 | Pair 3 | Pair 4 | Pair 5 | Pair 6 | Pair 7 | Pair 8 | Pair 9 | Pair 10 | Pair 11 |
 |:-----------|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|--------:|--------:|
-| Sign-reversed difference | -32 | -33 | -16 | -6 | -21 | -17 | -64 | -7 | -89 | -2 | -11 |
+| Difference | -32 | -33 | -16 | -6 | -21 | -17 | -64 | -7 | -89 | -2 | -11 |
 
 
 ## Weak null hypothesis
@@ -340,7 +340,7 @@ def simT(z: np.ndarray, iter: int, rng: np.random.Generator) -> float:
     return np.mean([1] + [ (tsf(z*(2*rng.integers(0, 2, size=len(z))-1)) >= ts) for i in range(iter)])
     
 P = simT(diffr, iter, np.random.default_rng(seed=202611211))
-print(f'{P=:.6f}')
+print(f'{P = :.6f}')
 ```
 
 ## R
@@ -362,7 +362,7 @@ cat(sprintf("P = %.6f\n", P))
 
 ## Other tests: sign test, Wilcoxon signed-rank test
 
-### Sign test:
+### Sign test
 Count pairs where treated rat has heavier cortex, i.e., where
 difference is positive.
 
@@ -891,7 +891,7 @@ table(x %% 2)
      0      1
 399850 600150
 ```
- 
+
 See Ottoboni and Stark, [Random Problems with R](https://arxiv.org/abs/1809.06520) and
 Stark and Ottoboni, [Simple Random Sampling: Practice makes imperfect](https://arxiv.org/abs/1810.10985).
 
@@ -921,9 +921,9 @@ A better way to generate a (pseudo-)random integer on $\{1, \ldots m\}$ from a (
 This is how random integers are generated in numpy by `numpy.random.randint()`.
 However (at the time I wrote this), `numpy.random.choice()` does something else that's biased: it finds the closest integer to $mX$.
 
-In `R`, one would generally use the function `sample(1:m, k, replace=FALSE)` to draw pseudo-random
+In R, one would generally use the function `sample(1:m, k, replace = FALSE)` to draw pseudo-random
 integers. 
-Before version 3.6, `sample()` used a variant of the faulty `1 + floor(m*X)` approach.
+Before version 3.6, `sample()` used a variant of the faulty `1 + floor(m * X)` approach.
 
 Of course, the quality of the pseudorandom bits that these methods use is crucial even if they use bit masking. 
 
@@ -1289,15 +1289,16 @@ We will base a number of exercises on this experiment.
 
 Here is a summary:
 
-Group:
-* 3 (12 students) - TA identified as male, true TA gender female 
-* 4 (11 students) - TA identified as male, true TA gender male
-* 5 (11 students, 8 responders) - TA identified as female, true TA gender female
-* 6 (13 students, 12 responders) - TA identified as female, true TA gender male
-  
-tagender - 1 if TA is actually male, 0 if actually female   
+`group`:
 
-taidgender - 1 if TA is identified as male, 0 if identified as female 
+* 3 (12 students) -- TA identified as male, true TA gender female 
+* 4 (11 students) -- TA identified as male, true TA gender male
+* 5 (11 students, 8 responders) -- TA identified as female, true TA gender female
+* 6 (13 students, 12 responders) -- TA identified as female, true TA gender male
+  
+`tagender` -- 1 if TA is actually male, 0 if actually female   
+
+`taidgender` -- 1 if TA is identified as male, 0 if identified as female 
 
 ::: {.panel-tabset}
 

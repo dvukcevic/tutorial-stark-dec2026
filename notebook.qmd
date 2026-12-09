@@ -2103,10 +2103,9 @@ Dwass, M. (1957), “Modified Randomization Tests for Nonparamet-ric Hypotheses,
 
 Fisher, R.A. (1935) The Design of Experiments.
 
-Glazer and Stark, (2026), "Fast Conservative Monte Carlo Confidence Sets," Journal of Computational and Graphical Statistics,
-35. https://www.tandfonline.com/doi/full/10.1080/10618600.2025.2526416
+Glazer and Stark, (2026), "Fast Conservative Monte Carlo Confidence Sets," Journal of Computational and Graphical Statistics, 35. <https://www.tandfonline.com/doi/full/10.1080/10618600.2025.2526416>
 
-Ottoboni, K. and P.B. Stark (2018), "Random problems with R," https://arxiv.org/abs/1809.06520
+Ottoboni, K. and P.B. Stark (2018), "Random problems with R," <https://arxiv.org/abs/1809.06520>
 
 Pesarin, F., and Salmaso, L. (2010), "Permutation Tests for Complex Data: Theory, Applications and Software," Chichester, UK: Wiley. 
 
@@ -2116,9 +2115,9 @@ Ramdas, A., Barber, R., Candès, E., and Tibshirani, R. (2023), "Permutation Tes
 
 Stark, P., and Ottoboni, K. (2018), "Random Sampling: Practice Makes Imperfect," arXiv:1810.10985
 
-Wu, J., and P. Ding (2021). "Randomization Tests for Weak Null Hypotheses in Randomized Experiments," Journal of the American Statistical Association, 116(536), 1898–1913. https://doi.org/10.1080/01621459.2020.1750415
+Wu, J., and P. Ding (2021). "Randomization Tests for Weak Null Hypotheses in Randomized Experiments," Journal of the American Statistical Association, 116(536), 1898–1913. <https://doi.org/10.1080/01621459.2020.1750415>
 
-https://github.com/statlab/permute
+<https://github.com/statlab/permute>
 
-https://github.com/statlab/cryptorandom
+<https://github.com/statlab/cryptorandom>
 

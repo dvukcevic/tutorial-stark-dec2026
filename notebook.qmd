@@ -908,7 +908,7 @@ table(x %% 2)
 499958 500042
 ```
 
-### More accurate method" bit masking
+### More accurate method: bit masking
 
 A better way to generate a (pseudo-)random integer on $\{1, \ldots m\}$ from a (pseudo-random) $w$-bit integer in practice is as follows:
 
@@ -1121,7 +1121,7 @@ is a conservative $P$-value
 
 **Sketch proof.**
 Here's a proof that justifies adding 1 to the numerator and denominator.
-Let $\hat{g}_0 := I$, the identity transformation, so that $Y_0 = g_0(X) = X$.
+Let $\hat{g}_0 := I$, the identity transformation, so that $Y_0 = \hat{g}_0(X) = X$.
 Then
 \begin{equation}
     P := \frac{\sum_{j=0}^N 1\{T(Y_j) \geq T(X)\}}{1 + N}.

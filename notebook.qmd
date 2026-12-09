@@ -12,7 +12,7 @@ format:
     css: notebook.css
 execute:
   enabled: true
-jupyter: python3
+  engine: knitr
 ---
 
 
@@ -215,6 +215,10 @@ On average across pairs, treatment makes no difference.
 Assumptions of the randomization test (except non-interference) are true by design: That's how treatment
 was assigned. Whether the non-interference assumption is good is a subject matter question.
 
+::: {.panel-tabset}
+
+## Python
+
 ```{python}
 # boilerplate
 import math
@@ -228,8 +232,20 @@ treat = np.array([689, 656, 668, 660, 679, 663, 664, 647, 694, 633, 653])
 control = np.array([657, 623, 652, 654, 658, 646, 600, 640, 605, 635, 642])
 diffr = treat - control
 
-print(f'P={sp.stats.ttest_1samp(diffr, 0.0).pvalue:.5f}')  # two-sided one-sample t-test
+print(f'P = {sp.stats.ttest_1samp(diffr, 0.0).pvalue:.5f}')  # two-sided one-sample t-test
 ```
+
+## R
+
+```{r}
+treat <- c(689, 656, 668, 660, 679, 663, 664, 647, 694, 633, 653)
+control <- c(657, 623, 652, 654, 658, 646, 600, 640, 605, 635, 642)
+diffr <- treat - control
+
+cat(sprintf("P = %.5f\n", t.test(diffr, mu = 0)$p.value))  # two-sided one-sample t-test
+```
+
+:::
 
 ## Student $t$-test calculations
 
@@ -479,7 +495,6 @@ Period is ($2^{29}$); all outputs are odd integers.
 Triples of values from RANDU fall on 15 planes in 3-dimensional space, as shown below.
 
 ```{python}
-%matplotlib inline
 import math
 import numpy as np
 import scipy as sp

@@ -118,7 +118,7 @@ This is the same asymmetry involved in hypothesis tests: a large $P$-value is no
 
 ## Warm-up 2: hypothesis tests as bets
 
-See [hypothesis testing](./tests.ipynb).
+See [hypothesis testing](https://github.com/pbstark/StatNotes/blob/main/tests.ipynb).
 
 Core idea: if you can make money betting against the null hypothesis (by making bets
 that are expected to be break-even of the null hypothesis is true), that's evidence that the
@@ -627,7 +627,7 @@ Then $\mathbb{P} \{f(E) \le f(x) \} = 1$, but $f(x) < 1$, so $f(E)$ is not a $P$
 
 Combining $P$-variables is difficult, because the combination needs to have a distribution that
 satisfies $\mathbb{P}_0\{P_{\mathrm{combined}} \le x\} \le x$, $ \forall x \in [0, 1]$: in general, linear combinations and products of $P$-values do not satisfy that requirement.
-(See [combining tests](./tests-combo.ipynb).)
+(See [combining tests](https://github.com/pbstark/StatNotes/blob/main/tests-combo.ipynb).)
 Fisher's combining function is an example that works for independent $P$-values.
 Sequentially valid $P$-values are also in general difficult to construct; the notable exception is
 $P$-values based on nonnegative supermartingales--which are examples of $E$-values.

@@ -300,7 +300,7 @@ But to prevent Skeptic from becoming infinitely rich, Forecaster and Reality mig
 
 **Notation:** (See Table 1.1 of Shafer & Vovk, 2019)  
 
-Concept          |   Definition | <div style="width:400px">Notation</div>   |
+Concept          |   Definition | Notation   |
 :----------------|:---------------------|:-------------------------------------- |
 situation        | sequence of moves by Reality | $s= y_1 \cdots y_j$ |
 situation space  | set of all situations        | $\mathbb{S}$ |

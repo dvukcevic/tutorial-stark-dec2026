@@ -276,6 +276,10 @@ would yield $P = 2/2048 =  0.00098$.)
 
 Let's enumerate the 2048 possibilities and the corresponding $t$ statistics.
 
+::: {.panel-tabset}
+
+## Python
+
 ```{python}
 from itertools import product
 tsf = lambda x: (np.mean(x)/(np.std(x, ddof=1)/math.sqrt(len(x))))
@@ -286,6 +290,22 @@ for signs in product([-1,1], repeat=len(diffr)):
             else 0
 print(f'P-value {hits}/{2**len(diffr)} = {hits/2**len(diffr):.6f}')   
 ```
+
+## R
+
+```{r}
+tsf <- function(x) mean(x) / (sd(x) / sqrt(length(x)))
+observed_t <- tsf(diffr)
+signs <- expand.grid(rep(list(c(-1, 1)), length(diffr)))
+permuted_t <- apply(signs, 1, function(s) tsf(s * diffr))
+hits <- sum(permuted_t >= observed_t)
+cat(sprintf("P-value %d/%d = %.6f\n",
+            hits,
+            2^length(diffr),
+            hits / 2^length(diffr)))
+```
+
+:::
 
 If there were many more pairs, it would be impractical to enumerate all possible sign combinations, but 
 we can still find a Monte Carlo $P$-value:
@@ -298,6 +318,10 @@ we can still find a Monte Carlo $P$-value:
 \end{equation*}
 
 Will explain later why 1 is added to the numerator and denominator.
+
+::: {.panel-tabset}
+
+## Python
 
 ```{python}
 iter = 100000 
@@ -313,6 +337,23 @@ def simT(z: np.ndarray, iter: int, rng: np.random.Generator) -> float:
 P = simT(diffr, iter, np.random.default_rng(seed=202611211))
 print(f'{P=:.6f}')
 ```
+
+## R
+
+```{r}
+iter <- 100000
+set.seed(202611211)
+observed_t <- tsf(diffr)
+randomized_t <- replicate(iter, {
+  signs <- sample(c(-1, 1), length(diffr), replace = TRUE)
+  permuted <- signs * diffr
+  tsf(permuted)
+})
+P <- (1 + sum(randomized_t >= observed_t)) / (1 + iter)
+cat(sprintf("P = %.6f\n", P))
+```
+
+:::
 
 ## Other tests: sign test, Wilcoxon signed-rank test
 
@@ -494,6 +535,10 @@ Period is ($2^{29}$); all outputs are odd integers.
 
 Triples of values from RANDU fall on 15 planes in 3-dimensional space, as shown below.
 
+::: {.panel-tabset}
+
+## Python
+
 ```{python}
 import math
 import numpy as np
@@ -506,6 +551,18 @@ from random import Random
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
 ```
+
+## R
+
+```{r}
+# The following example uses base R only.
+```
+
+:::
+
+::: {.panel-tabset}
+
+## Python
 
 ```{python}
 #| tags: []
@@ -546,6 +603,58 @@ class lcgRandom: # defaults to RANDU: BEWARE!
         
 ```
 
+## R
+
+```{r}
+# LCG; defaults to RANDU, a particularly bad choice
+lcgRandom <- function(seed = 1234567890, A = 0, B = 65539, M = 2^31) {
+  generator <- new.env(parent = emptyenv())
+  generator$state <- seed
+  generator$A <- A
+  generator$B <- B
+  generator$M <- M
+  nextRandom <- function() {
+    generator$state <- (generator$A + generator$B * generator$state) %%
+      generator$M
+    generator$state / generator$M
+  }
+  random <- function(size = NULL) {
+    if (is.null(size)) return(nextRandom())
+    values <- vapply(seq_len(prod(size)), function(i) nextRandom(), numeric(1))
+    if (length(size) == 1) return(array(values, dim = size))
+    aperm(array(values, dim = rev(size)), rev(seq_along(size)))
+  }
+  randint <- function(low = 0, high = NULL, size = NULL) {
+    if (is.null(high)) {
+      high <- low
+      low <- 0
+    }
+    if (is.null(size)) {
+      return(low + floor(nextRandom() * (high - low)))
+    }
+    low + floor(random(size) * (high - low))
+  }
+  getState <- function() {
+    list(state = generator$state, A = generator$A,
+         B = generator$B, M = generator$M)
+  }
+  setState <- function(seed = 1234567890, A = 0, B = 65539, M = 2^31) {
+    generator$state <- seed
+    generator$A <- A
+    generator$B <- B
+    generator$M <- M
+  }
+  list(getState = getState, setState = setState, nextRandom = nextRandom,
+       random = random, randint = randint)
+}
+```
+
+:::
+
+::: {.panel-tabset}
+
+## Python
+
 ```{python}
 #| tags: []
 # generate triples using RANDU
@@ -553,6 +662,20 @@ reps = int(10**5)
 randu = lcgRandom(12345)
 xs = np.transpose(randu.random(size=(reps,3)))
 ```
+
+## R
+
+```{r}
+reps <- as.integer(10^5)
+randu <- lcgRandom(12345)
+xs <- t(randu$random(c(reps, 3)))
+```
+
+:::
+
+::: {.panel-tabset}
+
+## Python
 
 ```{python}
 # plot the triples as points in R^3
@@ -566,6 +689,19 @@ ax.view_init(-100,110)
 
 plt.show()
 ```
+
+## R
+
+```{r}
+# Base-R oblique projection of the 3D triples onto a 2D plotting plane.
+x_projected <- xs[1, ] + 0.5 * xs[3, ]
+y_projected <- xs[2, ] + 0.5 * xs[3, ]
+plot(x_projected, y_projected, pch = 16, cex = 0.25,
+     xlab = "Projected x", ylab = "Projected y",
+     main = "RANDU triples (oblique 3D projection)")
+```
+
+:::
 
 ## Mersenne Twister (MT)  Matsumoto & Nishimura (1997)
 
@@ -807,6 +943,10 @@ sequentially and either enter the reservoir then or are never revisited.
 + naive version requires generating at most $n-k$ random numbers
 + closely related to Fisher-Yates-Knuth-Durstenfeld shuffle
 
+::: {.panel-tabset}
+
+## Python
+
 ```{python}
 def R(n: int, k: int, gen=np.random) -> set:  # Waterman's algorithm R
     S = np.arange(1, k+1)  # fill the reservoir
@@ -814,10 +954,30 @@ def R(n: int, k: int, gen=np.random) -> set:  # Waterman's algorithm R
         i = gen.randint(1,t+1)
         if i <= k:
             S[i-1] = t
-    return set(S)
+    return set(S.tolist())
 
 R(100,5)
 ```
+
+## R
+
+```{r}
+R <- function(n, k) {
+  S <- seq_len(k)
+  if (k < n) {
+    for (t in seq.int(k + 1, n)) {
+      i <- sample.int(t, 1)
+      if (i <= k)
+        S[i] <- t
+    }
+  }
+  sort(S)
+}
+
+R(100, 5)
+```
+
+:::
 
 ## Algorithm Z, Vitter (1985)
 
@@ -1116,6 +1276,10 @@ tagender - 1 if TA is actually male, 0 if actually female
 
 taidgender - 1 if TA is identified as male, 0 if identified as female 
 
+::: {.panel-tabset}
+
+## Python
+
 ```{python}
 # the full MacNell et al. data set
 
@@ -1126,13 +1290,56 @@ categories = ratings.columns.values.tolist()[1:15]
 print(ratings.describe())
 ```
 
+## R
+
+```{r}
+# the full MacNell et al. data set
+ratings <- read.csv("data/Macnell-RatingsData.csv")
+categories <- names(ratings)[2:15]
+numeric_ratings <- ratings[vapply(ratings, is.numeric, logical(1))]
+sapply(numeric_ratings, function(x) {
+  c(count = sum(!is.na(x)),
+    mean = mean(x, na.rm = TRUE),
+    sd   =   sd(x, na.rm = TRUE),
+    min  =  min(x, na.rm = TRUE),
+    quantile(x, c(0.25, 0.5, 0.75), na.rm = TRUE),
+    max  =  max(x, na.rm = TRUE))
+})
+```
+
+:::
+
+::: {.panel-tabset}
+
+## Python
+
 ```{python}
 ratings.head()
 ```
 
+## R
+
+```{r}
+head(ratings)
+```
+
+:::
+
+::: {.panel-tabset}
+
+## Python
+
 ```{python}
 ratings[ratings.group==3][['overall']]
 ```
+
+## R
+
+```{r}
+ratings[ratings$group == 3, "overall", drop = FALSE]
+```
+
+:::
 
 ## Exercise
 

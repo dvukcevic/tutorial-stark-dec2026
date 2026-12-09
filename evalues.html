@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Philip B. Stark">
+<meta name="dcterms.date" content="2026-12-10">
+
+<title>E-values and Betting Scores – Permutation &amp; Randomisation Tests in Practice</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-f48fb05cf36c7d3a21b32e8ede64a95a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="\(E\)-values and Betting Scores – Permutation &amp; Randomisation Tests in Practice">
+<meta property="og:description" content="A three-hour tutorial presented by Philip B. Stark at Monash University on 10 December 2026.">
+<meta property="og:site_name" content="Permutation &amp; Randomisation Tests in Practice">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Randomisation inference</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./notebook.html"> 
+<span class="menu-text">Notebook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./evalues.html" aria-current="page"> 
+<span class="menu-text">E-values</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/dvukcevic/tutorial-stark-dec2026" title="" class="quarto-navigation-tool px-1" aria-label="GitHub repository"><i class="bi bi-github"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#notation" id="toc-notation" class="nav-link active" data-scroll-target="#notation">Notation</a></li>
+  <li><a href="#warm-up-1-betting-as-evidence" id="toc-warm-up-1-betting-as-evidence" class="nav-link" data-scroll-target="#warm-up-1-betting-as-evidence">Warm-up 1: betting as evidence</a></li>
+  <li><a href="#warm-up-2-hypothesis-tests-as-bets" id="toc-warm-up-2-hypothesis-tests-as-bets" class="nav-link" data-scroll-target="#warm-up-2-hypothesis-tests-as-bets">Warm-up 2: hypothesis tests as bets</a></li>
+  <li><a href="#betting-scores-for-simple-nulls-are-likelihood-ratios-and-vice-versa" id="toc-betting-scores-for-simple-nulls-are-likelihood-ratios-and-vice-versa" class="nav-link" data-scroll-target="#betting-scores-for-simple-nulls-are-likelihood-ratios-and-vice-versa">Betting scores for simple nulls are likelihood ratios, and vice versa</a></li>
+  <li><a href="#picking-the-bet-why-maximize-the-expected-log-payoff-rather-than-the-expected-payoff" id="toc-picking-the-bet-why-maximize-the-expected-log-payoff-rather-than-the-expected-payoff" class="nav-link" data-scroll-target="#picking-the-bet-why-maximize-the-expected-log-payoff-rather-than-the-expected-payoff">Picking the bet: why maximize the expected log payoff (rather than the expected payoff)?</a></li>
+  <li><a href="#the-neyman-pearson-lemma-and-the-optimality-of-all-or-nothing-bets" id="toc-the-neyman-pearson-lemma-and-the-optimality-of-all-or-nothing-bets" class="nav-link" data-scroll-target="#the-neyman-pearson-lemma-and-the-optimality-of-all-or-nothing-bets">The Neyman-Pearson Lemma and the optimality of all-or-nothing bets</a></li>
+  <li><a href="#implied-targets" id="toc-implied-targets" class="nav-link" data-scroll-target="#implied-targets">Implied targets</a></li>
+  <li><a href="#composite-nulls" id="toc-composite-nulls" class="nav-link" data-scroll-target="#composite-nulls">Composite nulls</a></li>
+  <li><a href="#composite-alternatives" id="toc-composite-alternatives" class="nav-link" data-scroll-target="#composite-alternatives">Composite alternatives</a></li>
+  <li><a href="#betting-based-testing-protocols-testing" id="toc-betting-based-testing-protocols-testing" class="nav-link" data-scroll-target="#betting-based-testing-protocols-testing">Betting-based testing protocols testing</a>
+  <ul class="collapse">
+  <li><a href="#warranties" id="toc-warranties" class="nav-link" data-scroll-target="#warranties">Warranties</a></li>
+  <li><a href="#e-values-formalized" id="toc-e-values-formalized" class="nav-link" data-scroll-target="#e-values-formalized">E-values formalized</a></li>
+  <li><a href="#picking-the-bets" id="toc-picking-the-bets" class="nav-link" data-scroll-target="#picking-the-bets">Picking the bets</a></li>
+  <li><a href="#converting-between-e-variables-and-p-variables" id="toc-converting-between-e-variables-and-p-variables" class="nav-link" data-scroll-target="#converting-between-e-variables-and-p-variables">Converting between <span class="math inline">\(E\)</span>-variables and <span class="math inline">\(P\)</span>-variables</a>
+  <ul class="collapse">
+  <li><a href="#p-to-e-calibration-function" id="toc-p-to-e-calibration-function" class="nav-link" data-scroll-target="#p-to-e-calibration-function"><span class="math inline">\(P\)</span> to <span class="math inline">\(E\)</span> calibration function</a></li>
+  <li><a href="#e-to-p-calibration-function" id="toc-e-to-p-calibration-function" class="nav-link" data-scroll-target="#e-to-p-calibration-function"><span class="math inline">\(E\)</span> to <span class="math inline">\(P\)</span> calibration function</a></li>
+  </ul></li>
+  <li><a href="#combining-e-values" id="toc-combining-e-values" class="nav-link" data-scroll-target="#combining-e-values">Combining <span class="math inline">\(E\)</span>-values</a></li>
+  <li><a href="#testing-multiple-hypotheses-using-e-values" id="toc-testing-multiple-hypotheses-using-e-values" class="nav-link" data-scroll-target="#testing-multiple-hypotheses-using-e-values">Testing multiple hypotheses using <span class="math inline">\(E\)</span>-values</a>
+  <ul class="collapse">
+  <li><a href="#algorithm-1-adjusting-e-values-for-multiplicity" id="toc-algorithm-1-adjusting-e-values-for-multiplicity" class="nav-link" data-scroll-target="#algorithm-1-adjusting-e-values-for-multiplicity">Algorithm 1: adjusting <span class="math inline">\(E\)</span>-values for multiplicity</a></li>
+  <li><a href="#algorithm-2-adjusting-sequential-e-values-for-multiplicity" id="toc-algorithm-2-adjusting-sequential-e-values-for-multiplicity" class="nav-link" data-scroll-target="#algorithm-2-adjusting-sequential-e-values-for-multiplicity">Algorithm 2: adjusting sequential <span class="math inline">\(E\)</span>-values for multiplicity</a></li>
+  </ul></li>
+  <li><a href="#controlling-the-false-discovery-rate-fdr-with-p-values-and-e-values" id="toc-controlling-the-false-discovery-rate-fdr-with-p-values-and-e-values" class="nav-link" data-scroll-target="#controlling-the-false-discovery-rate-fdr-with-p-values-and-e-values">Controlling the false discovery rate (FDR) with <span class="math inline">\(P\)</span>-values and <span class="math inline">\(E\)</span>-values</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/dvukcevic/tutorial-stark-dec2026/blob/main/evalues.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="math inline">\(E\)</span>-values and Betting Scores</h1>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Author</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Philip B. Stark <a href="mailto:stark@stat.berkeley.edu" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> <a href="https://orcid.org/0000-0002-3771-9604" class="quarto-title-author-orcid" aria-label="ORCID profile for Philip B. Stark"> <img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            University of California, Berkeley
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">Presented on</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">10 December 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Core references:</p>
+<ul>
+<li><p>Grünwald, P., R. de Heide, and W. Koolen, 2023. Safe Testing. https://arxiv.org/abs/1906.07801</p></li>
+<li><p>Shafer, G., 2021. Testing by betting: A strategy for statistical and scientific communication, <em>Journal of the Royal Statistical Society Series A: Statistics in Society</em>, <em>184</em>, 407–431, https://doi.org/10.1111/rssa.12647</p></li>
+<li><p>Vovk, V., and R. Wang, 2021. E-values: Calibration, combination and applications, <em>Ann. Statist. 49</em> (3) 1736-1754. https://doi.org/10.1214/20-AOS2020</p></li>
+<li><p>Lecture notes by V. Vovk. https://www.isibang.ac.in/~statmath/pcm2020/talk1.pdf, https://www.isibang.ac.in/~statmath/pcm2020/talk2.pdf</p></li>
+<li><p>Wang, R., and A. Ramdas, 2021. False discovery rate control with e-values, https://arxiv.org/pdf/2009.02824.pdf</p></li>
+</ul>
+<p><span class="math inline">\(E\)</span>-values are a way of quantifying evidence about a statistical hypothesis. They are closely related to <span class="math inline">\(P\)</span>-values, but more general in many ways, and possibly easier to understand. They have a frequentist interpretation, but they are often easier to construct than <span class="math inline">\(P\)</span>-values, and they make it much easier to account for sequential testing and multiple testing than <span class="math inline">\(P\)</span>-values do.</p>
+<p>In particular (paraphrasing Shafer, 2021, and Grünwald et al., 2023):</p>
+<ul>
+<li><p>An <span class="math inline">\(E\)</span>-value is the observed value of a nonnegative random variable whose expected value under the null is 1: <span class="math inline">\(\mathbb{E}_0 E = 1\)</span>. In contrast, a <span class="math inline">\(P\)</span>-value is the observed value of a nonnegative random variable whose probability distribution under the null is dominated by the uniform distribution: <span class="math inline">\(\mathbb{P}_0 \{P \le x\} \le x\)</span>, <span class="math inline">\(\forall x \in [0, 1]\)</span>. It is generally a much more straightforward to construct <span class="math inline">\(E\)</span>-values than <span class="math inline">\(P\)</span>-values.</p></li>
+<li><p><span class="math inline">\(E\)</span>-values are like the returns on a bet. Most people know it’s possible to win a lot of money by “getting lucky” and winning a bet with long odds, or by identifying bets where the payoff odds don’t reflect the chance odds. Fewer people understand <span class="math inline">\(P\)</span>-values. It’s common to think that a small <span class="math inline">\(P\)</span>-value means the alternative is true or that the probability that the null is true is small–two common misconceptions.</p></li>
+<li><p>Any particular bet implies an alternative hypothesis. The betting score is the likelihood of the alternative divided by the likelihood of the null. Likelihood ratios have intuitive appeal.</p></li>
+<li><p>Power calculations require a fixed significance level, not a <span class="math inline">\(P\)</span>-value, so there’s no direct analog of power for <span class="math inline">\(P\)</span>-values. In contrast, a bet also implies a target: a value for the betting score that might be expected if the alternative hypothesis is true.</p></li>
+<li><p>Betting strategies can be “informed” by almost everything, provided the bets are “predictable” from the data available before the bet is made. Betting scores can include arbitrarily complex strategies to “win” that use all currently available data to inform the next bet, including prior probability distributions, hunches about what’s really going on, changing sets of covariates, and more–all while rigorously maintaining the <span class="math inline">\(E\)</span>-value property, and hence, frequentist validity. The decision of what experiment to perform next (or whether to perform another experiment) can be based on anything. In contrast, the validity of <span class="math inline">\(P\)</span>-values generally requires pre-specifying the entire analysis. Betting scores thus may correspond better to how Science is conducted: a single hypothesis might be tested many times, and each experiment (including its design, what is measured, and the test used) might be informed by previous experiments–and the alternative may evolve from new information in other fields, intuition, elicited expert opinion, etc.</p></li>
+<li><p>Betting scores can often be combined by multiplication, which corresponds to “reinvesting” the winnings in future bets. Betting scores can always be combined using averages (with or without weights). In contrast, combining <span class="math inline">\(P\)</span>-values to get a valid <span class="math inline">\(P\)</span>-value is much more subtle.</p></li>
+<li><p>There is a tendency to treat <span class="math inline">\(P\)</span>-values as if they did not depend on models and methods, only on the data. This may contribute to the mistake of treating a large <span class="math inline">\(P\)</span>-value as evidence that the null is true. In contrast, most people understand that there’s more than one betting strategy in any particular game, so the fact that an <span class="math inline">\(E\)</span>-value depends on the strategy might be easier to remember, and users might be less prone to interpreting a small <span class="math inline">\(E\)</span>-value as evidence that the null is true, rather than simply that a particular way of betting against the null did not multiply the initial stake by a large factor.</p></li>
+</ul>
+<section id="notation" class="level2">
+<h2 class="anchored" data-anchor-id="notation">Notation</h2>
+<p>In this chapter, we will use the notation <span class="math inline">\(\mathbb{P}(\cdot) := \mathbb{E}_\mathbb{P} (\cdot)\)</span> to denote expectation with respect to the distribution <span class="math inline">\(\mathbb{P}\)</span>. The expected value of the indicator function of a measurable set <span class="math inline">\(A\)</span> is the probability of <span class="math inline">\(A\)</span>; in some sense, this notation generalizes from <span class="math inline">\(\mathbb{E}_\mathbb{P} (1_A) = \mathbb{P}(A)\)</span> to the expectation of other functions.</p>
+<p>Any distributions that appear in the same expression will be assumed to have a single dominating measure <span class="math inline">\(\mu\)</span>, so we can talk about densities with respect to <span class="math inline">\(\mu\)</span>. The density of <span class="math inline">\(\mathbb{P}\)</span> with respect to <span class="math inline">\(\mu\)</span> will be denoted <span class="math inline">\(f_\mathbb{P}\)</span>, so that <span class="math inline">\(d\mathbb{P}(\omega) = f_\mathbb{P}(\omega) d\mu(\omega)\)</span>.</p>
+<p>Let <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span> be a probability space. Let <span class="math inline">\(\mathcal{I}\)</span> be a totally ordered set with order relation <span class="math inline">\(\le\)</span>. Suppose that for all <span class="math inline">\(i \in \mathcal{I}\)</span>, <span class="math inline">\(\mathcal{F}_i\)</span> is a sub-sigma-algebra of <span class="math inline">\(\mathcal{F}\)</span>, and that if <span class="math inline">\(i &lt; j\)</span>, <span class="math inline">\(\mathcal{F}_i \subset \mathcal{F}_j\)</span>. Then <span class="math inline">\(\mathbb{F} := \{\mathcal{F}_i\}_{i \in \mathcal{I}}\)</span> is a <em>filtration</em> and <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{F}, \mathbb{P})\)</span> is a <em>filtered probability space</em>.</p>
+<p>Filtrations arise naturally in studying stochastic processes. Let <span class="math inline">\(\sigma(X)\)</span> be the sigma-algebra generated by the random variable <span class="math inline">\(X\)</span> (the smallest sigma-algebra for which <span class="math inline">\(X\)</span> is measurable, i.e., the smallest sigma algebra that contains the pre-image <span class="math inline">\(X^{-1}(B)\)</span> of every Borel subset <span class="math inline">\(B \subset \mathcal{B}\)</span>), and let <span class="math inline">\(\sigma(X_j : j \le i) := \sigma(\cup_{j \le i} \sigma(X_j))\)</span>. As the process evolves, a richer and richer set of events becomes measurable. Let <span class="math inline">\((X_i)_{i \in \mathbb{N}}\)</span> be a stochastic process on the probability space <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span>, and define <span class="math inline">\(\mathcal{F}_i := \sigma(X_j : j \le i)\)</span>. Then <span class="math inline">\(\mathbb{F} := \{\mathcal{F}_i\}_{i \in \mathcal{I}}\)</span> is a filtration.</p>
+</section>
+<section id="warm-up-1-betting-as-evidence" class="level2">
+<h2 class="anchored" data-anchor-id="warm-up-1-betting-as-evidence">Warm-up 1: betting as evidence</h2>
+<p>A <em>predictor</em> or <em>forecaster</em> claims that <span class="math inline">\(Y\)</span> is a random variable with probability distribution <span class="math inline">\(\mathbb{P}_0\)</span>. The value <span class="math inline">\(y\)</span> of <span class="math inline">\(Y\)</span> will be revealed (to the predictor and you) later. The predictor backs up the claim by offering to sell you any payoff <span class="math inline">\(S(y)\)</span> for the price <span class="math inline">\(\mathbb{E}_0 S(Y) =: \mathbb{P}_0 S(Y)\)</span>, the expected value of <span class="math inline">\(S(Y)\)</span> (before it is observed), computed on the assumption that the predictor is right–that <span class="math inline">\(Y\)</span> is indeed a random variable and has distribution <span class="math inline">\(\mathbb{P}_0\)</span>. The payoff is required to be nonnegative, so that all you risk is what you bet: the expected value of <span class="math inline">\(S\)</span> on the assumption that <span class="math inline">\(Y \sim \mathbb{P}_0\)</span>.</p>
+<p>If you buy the bet <span class="math inline">\(S\)</span>, your payoff is <span class="math inline">\(S(y)\)</span> if <span class="math inline">\(Y=y\)</span>, and your <em>betting score</em> is <span class="math inline">\(S(y)/\mathbb{P}_0 S(Y)\)</span>, the amount by which you multiplied your initial stake. Without loss of generality, we may assume that <span class="math inline">\(\mathbb{P}_0 S(Y) = 1\)</span> and allow you to buy any multiple of the bet <span class="math inline">\(S\)</span> you can afford; then your (eventual) betting score is <span class="math inline">\(S(y)\)</span>. You don’t have to bet your whole fortune, but if you withhold a fraction <span class="math inline">\(\beta\)</span> of your current fortune and bet the remaining fraction <span class="math inline">\(1-\beta\)</span> on <span class="math inline">\(S\)</span>, that is equivalent to betting your whole fortune on <span class="math inline">\(S' = \beta + (1-\beta)S\)</span>, which also has expected value 1 under the null since <span class="math inline">\(\mathbb{P}_0 S = 1\)</span>. That is, betting only a fraction of your current fortune its just another bet that is expected to break even under the predictor’s hypothesis, so without loss of generality, we can assume that you bet your entire fortune on some <span class="math inline">\(S\)</span>.</p>
+<p>It isn’t necessary that <em>you</em> believe <span class="math inline">\(Y\)</span> is really a random variable: you can still bet if you think the predictor’s claim is wrong, that is, if you think you can make money betting on some <span class="math inline">\(S\)</span> with <span class="math inline">\(\mathbb{P}_0 S(Y) = 1\)</span>.</p>
+<p>Now suppose there is a series of trials, <span class="math inline">\((Y_j)\)</span>, which might or might not be random; and if they are random, they might or might not be independent. The predictor is allowed to make a series of predictions, say <span class="math inline">\(\mathbb{P}_{0j}\)</span> for <span class="math inline">\(j = 1, \ldots\)</span>. The predictor need not make a prediction for every trial, and the prediction for the <span class="math inline">\(j\)</span>th trial, <span class="math inline">\(\mathbb{P}_{0j}\)</span>, might depend on the outcome of previous trials, <span class="math inline">\(\{Y_i \}_{i&lt;j}\)</span>. (This is much closer to how science is conducted than the assumption that trials are independent and involve the same parameters.) Shafer (2021) writes:</p>
+<blockquote class="blockquote">
+<p>The probabilistic predictions that can be associated with a scientific hypothesis usually go beyond a single comprehensive probability distribution. In some cases, a scientist may begin with a joint probability distribution P for a sequence of variables <span class="math inline">\(Y_1 , \ldots, Y_N\)</span> and formulate a plan for successive experiments that will allow her to observe them. But the scientific enterprise is usually more opportunistic. A scientist might perform an experiment that produces <span class="math inline">\(Y_1\)</span>’s value <span class="math inline">\(y_1\)</span> and then decide whether it is worthwhile to perform the further experiment that would produce <span class="math inline">\(Y_2\)</span>’s value <span class="math inline">\(y_2\)</span>. Perhaps no one even thought about <span class="math inline">\(Y_2\)</span> at the outset. One scientist or team tests the hypothesis using <span class="math inline">\(Y_1\)</span>, and then, perhaps because the result is promising but not conclusive, some other scientist or team comes up with the idea of further testing the hypothesis with a second variable <span class="math inline">\(Y_2\)</span> from a hitherto uncontemplated new experiment or database.</p>
+</blockquote>
+<p>Suppose you start with \$1, and you are allowed to bet on any or all of the predictions: before the <span class="math inline">\(j\)</span>th trial the predictor offers the prediction <span class="math inline">\(Y_j \sim \mathbb{P}_{j0}\)</span>, which can depend on previous trials. You are allowed to buy any nonnegative <span class="math inline">\(S(Y_j)\)</span> for the price <span class="math inline">\(\mathbb{P}_{j0} S(Y_j)\)</span>, which is assumed to be \$1. Your fortune after the first bet is settled is <span class="math inline">\(S_1(y_1)\)</span>. The predictor now offers to sell you any <span class="math inline">\(S_2(Y_2)\)</span> for its expected value under the null <span class="math inline">\(Y_2 \sim \mathbb{P}_{02}\)</span>, again assumed to be \$1. If you bet your current fortune to by a multiple of <span class="math inline">\(S_2(Y_2)\)</span>, then your fortune when the second bet settles is <span class="math inline">\(S_1(y_1)S_2(y_2)\)</span>, etc.: betting scores on successive bets multiply to give your current fortune.</p>
+<p>If you end up making a lot of money, that is evidence that the predictor was wrong–or that you were very lucky. If you don’t end up making a lot of money, maybe the predictor was right–or maybe you chose bad bets (you didn’t bet on the right alternative). Regardless, it is not evidence that the predictor was right. This is the same asymmetry involved in hypothesis tests: a large <span class="math inline">\(P\)</span>-value is not evidence that the null is true.</p>
+</section>
+<section id="warm-up-2-hypothesis-tests-as-bets" class="level2">
+<h2 class="anchored" data-anchor-id="warm-up-2-hypothesis-tests-as-bets">Warm-up 2: hypothesis tests as bets</h2>
+<p>See <a href="./tests.ipynb">hypothesis testing</a>.</p>
+<p>Core idea: if you can make money betting against the null hypothesis (by making bets that are expected to be break-even of the null hypothesis is true), that’s evidence that the null hypothesis is false.</p>
+<p>In the typical setup for hypothesis testing, we observe data <span class="math inline">\(X \sim \mathbb{P}\)</span>. To test the null hypothesis test <span class="math inline">\(\mathbb{P} = \mathbb{P}_0\)</span>, we choose a function <span class="math inline">\(\phi(\cdot)\)</span> with the property that <span class="math inline">\(\mathbb{P}_{\mathbb{P}_0,U}\phi(X,U) = \alpha\)</span>, where <span class="math inline">\(U\)</span> is an auxilliary uniform random variable independent of <span class="math inline">\(X\)</span>, only needed for randomized tests.</p>
+<p>We reject the hypothesis <span class="math inline">\(\mathbb{P} = \mathbb{P}_0\)</span> if <span class="math inline">\(U \le \phi(X)\)</span>.</p>
+<p>We can think of <span class="math inline">\(\phi(X)\)</span> as an “all-or-nothing” bet that pays <span class="math inline">\(1/\alpha\)</span> times the stake (which we will take to be \$1) if <span class="math inline">\(U \le \phi(X)\)</span>, and pays 0 otherwise. If the null is true, the expected value of such a bet is \$1. That is, <span class="math inline">\(X\)</span> plays the role of <span class="math inline">\(Y\)</span>, above, and <span class="math inline">\(S(Y)\)</span> is <span class="math inline">\(1/\alpha\)</span> if <span class="math inline">\(U \le \phi(Y)\)</span> and zero otherwise.</p>
+<p>Two scenarios: + bet once in a while, don’t reinvest your winnings + bet whenever you want, reinvest your winnings</p>
+<p>The first is like <span class="math inline">\(P\)</span>-values and standard tests of significance: all-or-nothing bets, with no “combining evidence” across experiments. The second leads to betting scores and <span class="math inline">\(E\)</span>-values.</p>
+<p>Multiple testing: suppose a hypothesis is tested 20 times at significance level 5%, producing one “significant” result. From a testing perspective, we have to adjust for multiplicity to understand how strong the evidence is that the null is false, and that adjustment requires knowing the dependence among the experiments. From an <span class="math inline">\(E\)</span>-value perspective, the betting score is 1: \$20 was wagered, and \$20 was won.</p>
+</section>
+<section id="betting-scores-for-simple-nulls-are-likelihood-ratios-and-vice-versa" class="level2">
+<h2 class="anchored" data-anchor-id="betting-scores-for-simple-nulls-are-likelihood-ratios-and-vice-versa">Betting scores for simple nulls are likelihood ratios, and vice versa</h2>
+<p>Suppose we have a nonnegative random variable <span class="math inline">\(S(Y)\)</span> with expected value <span class="math inline">\(1\)</span> under the null <span class="math inline">\(Y \sim \mathbb{P}_0\)</span>, i.e., <span class="math inline">\(\int S(y) d\mathbb{P}_0(y) = 1\)</span>. Thus the measure <span class="math inline">\(\mathbb{Q}\)</span> defined by <span class="math inline">\(d\mathbb{Q}(y) := S(y) d\mathbb{P}_0(y)\)</span> is also a probability measure: <span class="math inline">\(\mathbb{Q}(y) \ge 0\)</span> and <span class="math inline">\(\int d\mathbb{Q}(y) = 1\)</span>. Hence, <span class="math inline">\(S(y) = f_\mathbb{Q}(y)/f_{\mathbb{P}_0}(y)\)</span> is the likelihood ratio of <span class="math inline">\(\mathbb{Q}\)</span> to <span class="math inline">\(\mathbb{P}_0\)</span>. The distribution <span class="math inline">\(\mathbb{Q}\)</span> is called <em>the alternative implied by <span class="math inline">\(S\)</span></em>.</p>
+<p>Conversely, suppose <span class="math inline">\(\mathbb{Q}\)</span> is a probability distribution for <span class="math inline">\(Y\)</span>. Then <span class="math inline">\(S(Y) := f_\mathbb{Q}(Y)/f_{\mathbb{P}_0}(Y)\)</span> is a betting score, since it is nonnegative and <span class="math display">\[\begin{eqnarray}
+\mathbb{P}_0 (f_\mathbb{Q}(Y)/f_{\mathbb{P}_0}(Y)) &amp;=&amp; \int (f_\mathbb{Q}(y)/f_{\mathbb{P}_0}(y)) d\mathbb{P}_0(y) \\
+&amp;=&amp; \int (f_\mathbb{Q}(y)/f_{\mathbb{P}_0}(y)) f_{\mathbb{P}_0}(y) d\mu(y) \\
+&amp;=&amp; \int f_\mathbb{Q}(y) d\mu(y) \\
+&amp;=&amp; \int d\mathbb{Q}(y) \\
+&amp;=&amp; 1.
+\end{eqnarray}\]</span></p>
+<p>As mentioned above, the betting formulation makes sense even if <span class="math inline">\(Y\)</span> isn’t a random variable. But suppose I think <span class="math inline">\(Y \sim \mathbb{Q} \ne \mathbb{P}_0\)</span>. What payoff function <span class="math inline">\(S\)</span> should I bet on?</p>
+<p>If the goal is to grow my capital at the fastest rate (the Kelly criterion), I want to maximize <span class="math display">\[\begin{equation}
+\mathbb{Q} \ln S = \mathbb{Q} \ln \left( f_\mathbb{R}(Y)/f_{\mathbb{P}_0}(Y) \right)
+\end{equation}\]</span> for some measure <span class="math inline">\(\mathbb{R}\)</span>. Gibbs’ inequality says that <span class="math display">\[\begin{equation}
+\mathbb{Q} \ln \left ( f_\mathbb{Q}(Y)/f_{\mathbb{P}_0}(Y) \right ) \ge \mathbb{Q} \ln \left ( f_\mathbb{R}(Y)/f_{\mathbb{P}_0}(Y) \right )
+\end{equation}\]</span> for any distribution <span class="math inline">\(\mathbb{R}\)</span> for <span class="math inline">\(Y\)</span> (dominated by <span class="math inline">\(\mu\)</span>).</p>
+<p>Thus the optimal payoff function to bet on is <span class="math inline">\(S(Y) = f_\mathbb{Q}(Y)/f_{\mathbb{P}_0}(Y)\)</span>.</p>
+<p>(The Kullback-Leibler (KL) Divergence between a distribution <span class="math inline">\(\mathbb{Q}\)</span> and a distribution or subdistribution <span class="math inline">\(\mathbb{P}\)</span> that have densities <span class="math inline">\(f_{\mathbb{Q}}\)</span> and <span class="math inline">\(f_{\mathbb{P}}\)</span> with respect to a common dominating measure is <span class="math display">\[\begin{equation}
+D(\mathbb{Q}||\mathbb{P}) := \mathbb{Q}[\ln(f_{\mathbb{Q}}/f_{\mathbb{P}})].
+\end{equation}\]</span> Gibb’s inequality is an inequality on the KL divergence.)</p>
+</section>
+<section id="picking-the-bet-why-maximize-the-expected-log-payoff-rather-than-the-expected-payoff" class="level2">
+<h2 class="anchored" data-anchor-id="picking-the-bet-why-maximize-the-expected-log-payoff-rather-than-the-expected-payoff">Picking the bet: why maximize the expected log payoff (rather than the expected payoff)?</h2>
+<p>This is connected to the idea of repeated betting, rather than one-shot bets. As noted previously, if you maximize the expected return on a single bet, you risk going broke. Maximizing the expected return on a single bet puts all your money on the single outcome with the highest probability.</p>
+</section>
+<section id="the-neyman-pearson-lemma-and-the-optimality-of-all-or-nothing-bets" class="level2">
+<h2 class="anchored" data-anchor-id="the-neyman-pearson-lemma-and-the-optimality-of-all-or-nothing-bets">The Neyman-Pearson Lemma and the optimality of all-or-nothing bets</h2>
+<p>Neyman and Pearson propose maximizing <em>power</em>: among all tests of <span class="math inline">\(\mathbb{P}_0\)</span> with level <span class="math inline">\(\alpha\)</span>, find the test with greatest power against some alternative <span class="math inline">\(\mathbb{Q}\)</span>.</p>
+<p>The Neyman-Pearson lemma says that the optimal randomized test <span class="math inline">\(\phi(x,u)\)</span> equals 1 for all <span class="math inline">\(x\)</span> with <span class="math inline">\(f_\mathbb{Q}(x)/f_{\mathbb{P}_0}(x) &gt; c\)</span> for some <span class="math inline">\(c\)</span> and is randomized on the set <span class="math inline">\(f_\mathbb{Q}(x)/f_{\mathbb{P}_0}(x) = c\)</span> to make its level exactly <span class="math inline">\(\alpha\)</span>. For instance, let <span class="math inline">\(I_c\)</span> denote the subset of <span class="math inline">\(\mathcal{X}\)</span> for which <span class="math inline">\(f_\mathbb{Q}(x)/f_{\mathbb{P}_0}(x) &gt; c\)</span> and <span class="math inline">\(P_c\)</span> denote the subset of <span class="math inline">\(\mathcal{X}\)</span> for which <span class="math inline">\(f_\mathbb{Q}(x)/f_{\mathbb{P}_0}(x) = c\)</span>. Then <span class="math inline">\(c = \sup\{b \in \Re^+ : \mathbb{P}_0 I_b \le \alpha \}\)</span>. Define <span class="math display">\[\begin{equation}
+u^* := \frac{\alpha-\mathbb{P}_0 I_c}{\mathbb{P}_0 P_c}.
+\end{equation}\]</span> Then the test function <span class="math display">\[\begin{equation}
+\phi(x, u) := \left \{ \begin{array}{ll}
+       1, &amp; x \in I_c, u \in [0, 1] \\
+       1,  &amp; x \in P_c, u \in [u^*, 1] \\
+       0, &amp; \mbox{ otherwise }
+       \end{array}
+       \right .
+\end{equation}\]</span> gives a most powerful test of <span class="math inline">\(\mathbb{P}_0\)</span> against the alternative <span class="math inline">\(\mathbb{Q}\)</span>. If <span class="math inline">\(\mathbb{P}_0 I_c = \alpha\)</span>, it is non-randomized, and it is the unique most powerful test.</p>
+<p>Among all “all-or-nothing” bets, the Neyman-Pearson test maximizes <span class="math inline">\(\mathbb{Q} (S(Y) \ge 1/\alpha)\)</span>.</p>
+</section>
+<section id="implied-targets" class="level2">
+<h2 class="anchored" data-anchor-id="implied-targets">Implied targets</h2>
+<p>If you bet on <span class="math inline">\(S\)</span>, implicitly you are suggesting that <span class="math inline">\(Y \sim \mathbb{Q}\)</span>, where <span class="math inline">\(f_\mathbb{Q}(y) := S(y) f_{\mathbb{P}_0}(y)\)</span>. Implicitly, you expect <span class="math display">\[\begin{eqnarray}
+\mathbb{Q} [\ln S(Y)] &amp;=&amp; \int \ln S(y) d\mathbb{Q}(y) \\
+&amp;=&amp;  \int \ln S(y) S(y) d\mathbb{P}_0(y) \\
+&amp;=&amp; \mathbb{P}_0 [S(Y) \ln S(Y)].
+\end{eqnarray}\]</span> The <em>implied target</em> is the expected rate of growth in your wealth if the alternative <span class="math inline">\(\mathbb{Q}\)</span> for which your bet <span class="math inline">\(S\)</span> is optimal is in fact true.</p>
+</section>
+<section id="composite-nulls" class="level2">
+<h2 class="anchored" data-anchor-id="composite-nulls">Composite nulls</h2>
+<p>Suppose that the forecaster claims that <span class="math inline">\(Y \sim \mathbb{P}\)</span> for some (otherwise unspecified) <span class="math inline">\(\mathbb{P} \in \mathcal{P}_0\)</span>, i.e., the null hypothesis is composite, rather than simple. We can test such a hypothesis using betting by using nonnegative payoffs <span class="math inline">\(S(Y)\)</span> that have expected value no greater than 1 for any <span class="math inline">\(\mathbb{P} \in \mathcal{P}_0\)</span>. That is, the forecaster offers to sell any <span class="math inline">\(S\)</span> such that <span class="math inline">\(\sup_{\mathbb{P} \in \mathcal{P}_0} \mathbb{P}S(Y) \le 1\)</span> for \$1.</p>
+</section>
+<section id="composite-alternatives" class="level2">
+<h2 class="anchored" data-anchor-id="composite-alternatives">Composite alternatives</h2>
+<p>The bets <span class="math inline">\(S\)</span> can be chosen in countless ways, including maximizing the expected growth rate for weighted mixtures of alternatives or maximizing the minimum growth rate over a set of alternatives.</p>
+</section>
+<section id="betting-based-testing-protocols-testing" class="level1">
+<h1>Betting-based testing protocols testing</h1>
+<p>Suppose a statistical model gives a probability distribution <span class="math inline">\(\mathbb{P}_0\)</span> for data <span class="math inline">\(Y\)</span></p>
+<p>The <em>Forecaster</em> proposes a probability distribution for a future observation. The statistician is the <em>Skeptic</em>, who is testing the Forecaster. <em>Reality</em> reveals the value of variables.</p>
+<p><strong>Protocol for a single experiment or prediction:</strong></p>
+<ul>
+<li>Forecaster claims <span class="math inline">\(Y \sim \mathbb{P}_0\)</span></li>
+<li>Skeptic selects a random variable <span class="math inline">\(S \ge 0\)</span> such that <span class="math inline">\(\mathbb{P}_0 S(Y) = 1\)</span>.<br>
+</li>
+<li>Reality announces <span class="math inline">\(y\)</span></li>
+<li><span class="math inline">\(K \leftarrow S(y)\)</span> is the Skeptic’s winnings.</li>
+</ul>
+<p><span class="math inline">\(\mathbb{P}_0 (K \ge 1/\alpha) \le \alpha\)</span> for all <span class="math inline">\(\alpha \in (0, 1]\)</span>, by Markov’s inequality.</p>
+<p><strong>Protocol for a sequence of experiments or predictions, with side information:</strong><br>
+This protocol is for testing whether a forecaster is any good. The forecaster and the skeptic have access to extra information: at step <span class="math inline">\(i\)</span>, Reality reveals a value <span class="math inline">\(x_i\)</span> (think of it as an independent variable).</p>
+<ul>
+<li><span class="math inline">\(K_0 := 1\)</span> (Skeptic’s initial bankroll is \$1)</li>
+<li>For <span class="math inline">\(j = 1, \ldots\)</span>:
+<ul>
+<li>Reality announces <span class="math inline">\(x_j\)</span>, the independent variable</li>
+<li>Forecaster selects <span class="math inline">\(\mathbb{P}_{0j}\)</span> and claims <span class="math inline">\(Y_j \sim \mathbb{P}_{0j}\)</span></li>
+<li>Skeptic selects <span class="math inline">\(S_j\)</span> such that <span class="math inline">\(\mathbb{P}_{0j} (S_j) = K_{j-1}\)</span></li>
+<li>Reality announces <span class="math inline">\(y_j\)</span></li>
+<li><span class="math inline">\(K_j \leftarrow S_j(y_j)\)</span></li>
+</ul></li>
+</ul>
+<p>At each step, this process generates a value that would be a martingale if every <span class="math inline">\(Y_j\)</span> had the distribution <span class="math inline">\(\mathbb{P}_{0j}\)</span> conditional on previous values <span class="math inline">\(Y_i\)</span>, <span class="math inline">\(i &lt; j\)</span>. Thus Ville’s inequality applies, and if the forecaster’s forecasts (nulls) were correct, <span class="math inline">\(\mathbb{P} \{ \exists j \in \mathbb{N} : K_j \ge 1/\alpha \} \le \alpha\)</span>.</p>
+<p><strong>Protocol for an abstract bounded strategy game:</strong> (see Shafer &amp; Vovk, 2019)<br>
+This protocol is for a “number-guessing game.”</p>
+<ul>
+<li>Skeptic announces <span class="math inline">\(K_0\)</span> (initial bankroll)</li>
+<li>For <span class="math inline">\(j = 1, \ldots,\)</span>:
+<ul>
+<li>Forecaster announces <span class="math inline">\(m_j \in [-1, 1]\)</span> (a prediction)</li>
+<li>Skeptic announces <span class="math inline">\(M_j \in \Re\)</span> (the bet, which can be positive or negative)</li>
+<li>Reality announces <span class="math inline">\(y_j \in [-1, 1]\)</span></li>
+<li><span class="math inline">\(K_j \leftarrow K_{j-1} + M_j(y_j - m_j)\)</span></li>
+</ul></li>
+</ul>
+<p>In the protocol above, there’s no loss in generality in setting <span class="math inline">\(m_j=0\)</span> (since reality can always announce <span class="math inline">\(y_j' = y_j-m_j\)</span> and everything else stays the same), and no increase in generality in replacing <span class="math inline">\([-1, 1]\)</span> by <span class="math inline">\([-C, C]\)</span> (by rescaling). We will take <span class="math inline">\(m_j = 0\)</span> in the following discussion, in essence, removing Forecaster from the protocol.</p>
+<p>It’s possible that the Skeptic could get arbitrarily rich, with <span class="math inline">\(K_j \rightarrow \infty\)</span>. But Reality can always prevent that by setting <span class="math inline">\(y_j = m_j\)</span> (or <span class="math inline">\(y_j = 0\)</span> in the special case). So Skeptic can’t guarantee they will get rich. But to prevent Skeptic from becoming infinitely rich, Forecaster and Reality might have to behave in a particular way.</p>
+<p><strong>Notation:</strong> (See Table 1.1 of Shafer &amp; Vovk, 2019)</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Concept</th>
+<th style="text-align: left;">Definition</th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">situation</td>
+<td style="text-align: left;">sequence of moves by Reality</td>
+<td style="text-align: left;"><span class="math inline">\(s= y_1 \cdots y_j\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">situation space</td>
+<td style="text-align: left;">set of all situations</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb{S}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">initial situation</td>
+<td style="text-align: left;">empty sequence</td>
+<td style="text-align: left;"><span class="math inline">\(\Box\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">path</td>
+<td style="text-align: left;">complete sequence of moves by Reality</td>
+<td style="text-align: left;"><span class="math inline">\(\omega = y_1y_2 \cdots\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(j\)</span>th element of a path</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(\omega_j\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">prefix of a path</td>
+<td style="text-align: left;">first <span class="math inline">\(j\)</span> elements of the path</td>
+<td style="text-align: left;"><span class="math inline">\(\omega^j = \omega_1 \omega_2 \cdots \omega_j\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sample space</td>
+<td style="text-align: left;">set of all paths</td>
+<td style="text-align: left;"><span class="math inline">\(\Omega\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">process</td>
+<td style="text-align: left;">real-valued function on <span class="math inline">\(\mathbb{S}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(S: \Omega \rightarrow \mathbb{R}^\infty\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(j\)</span>th term in the process <span class="math inline">\(S\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(S_j : \omega \in \Omega \mapsto S(\omega^j) \in \mathbb{R}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">predictable process</td>
+<td style="text-align: left;">function <span class="math inline">\(T\)</span> on <span class="math inline">\(\mathbb{S} \setminus \{\Box\}\)</span> for which <span class="math inline">\(T_j\)</span> depends only on <span class="math inline">\(\omega^{j-1}\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">event</td>
+<td style="text-align: left;">subset of sample space</td>
+<td style="text-align: left;"><span class="math inline">\(A \subset \Omega\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">variable</td>
+<td style="text-align: left;">function on the sample space</td>
+<td style="text-align: left;"><span class="math inline">\(X: \Omega \rightarrow \mathbb{R}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">strategy for Skeptic</td>
+<td style="text-align: left;">initial stake and predictable process of “moves”</td>
+<td style="text-align: left;"><span class="math inline">\(\psi = (\psi^\mathrm{stake}, \psi^M)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">capital process for strategy <span class="math inline">\(\psi\)</span></td>
+<td style="text-align: left;">sequence of fortunes that result from playing strategy <span class="math inline">\(\psi\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(K^\psi\)</span>, where <span class="math inline">\(K_0^\psi := \psi^\mathrm{stake}\)</span>; <span class="math inline">\(K_j^\psi := K_{j-1}^\psi + \psi_j^My_j\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>In the next-to-last definition, <span class="math inline">\(\psi^\mathrm{stake}\)</span> is the initial stake <span class="math inline">\(K_0\)</span> for the strategy and <span class="math inline">\(\psi^M(\omega^j)\)</span> is the move <span class="math inline">\(M_j\)</span> the strategy <span class="math inline">\(\psi\)</span> makes in situation <span class="math inline">\(\omega^{j-1}\)</span>.</p>
+<p>The set of strategies comprises a vector space: for any real number <span class="math inline">\(\beta\)</span>, if <span class="math inline">\(\psi = (\psi^\mathrm{stake}, \psi^M)\)</span> is a strategy, so is <span class="math display">\[\begin{equation}
+\beta \psi := (\beta \psi^\mathrm{stake}, \beta\psi^M),
+\end{equation}\]</span> and if <span class="math inline">\(\psi^1\)</span> and <span class="math inline">\(\psi^2\)</span> are strategies, so is <span class="math display">\[\begin{equation}
+\psi^1 + \psi^2 := (\psi^{1,\mathrm{stake}}+\psi^{2,\mathrm{stake}}, \psi^{1,M} + \psi^{2,M}).
+\end{equation}\]</span></p>
+<p>Suppose <span class="math inline">\(\beta \in [0, 1]\)</span> and the strategies <span class="math inline">\(\psi^1\)</span> and <span class="math inline">\(\psi^2\)</span> have the same initial stake <span class="math inline">\(K_0\)</span>. Then the convex combination of strategies <span class="math display">\[\begin{equation}
+\beta \psi^1 + (1-\beta) \psi^2
+\end{equation}\]</span> amounts to splitting the initial stake across the two strategies (<span class="math inline">\(\beta K_0\)</span> for the first and <span class="math inline">\((1-\beta)K_0\)</span> for the second), and playing them in parallel. The capital process for the combination is <span class="math display">\[\begin{equation}
+K^{\beta \psi_1 + (1-\beta) \psi_2} = \beta K^{\psi_1} + (1-\beta) K^{\psi_2}.
+\end{equation}\]</span></p>
+<p>Suppose that <span class="math inline">\(\beta_i \ge 0\)</span>, <span class="math inline">\(i \in \mathbb{N}\)</span> with <span class="math inline">\(\sum_{i \in \mathbb{N}} \beta_i = 1\)</span>; that the strategies <span class="math inline">\(\psi^i\)</span>, <span class="math inline">\(i \in \mathbb{N}\)</span> have the same initial capital <span class="math inline">\(K_0\)</span>; and that the sums <span class="math inline">\(\sum_i \beta_i \psi^{i,M}(s)\)</span> converge for every <span class="math inline">\(s \in \mathbb{S} \setminus \{\Box\}\)</span>, then <span class="math display">\[\begin{equation}
+\sum_i \beta_i K^{\psi^i}
+\end{equation}\]</span> converges and is the capital process of the strategy <span class="math inline">\(\sum_i \beta_i \psi^i\)</span>. That amounts to splitting the initial capital across countably many accounts and playing the corresponding strategy with each such account.</p>
+<p><strong>Definition:</strong><br>
+If Skeptic has a strategy <span class="math inline">\(\psi\)</span> that guarantees that <span class="math inline">\(K_j^\psi \ge 0\)</span> for all <span class="math inline">\(j\)</span> and either <span class="math inline">\(\lim_{j \rightarrow \infty} K_j^\psi = \infty\)</span><br>
+or some event <span class="math inline">\(A\)</span> occurs, then Skeptic can <em>force <span class="math inline">\(A\)</span></em>. In the language of probability, we would say that <span class="math inline">\(A\)</span> is <em>almost sure</em>.</p>
+<p>If Skeptic has a strategy <span class="math inline">\(\psi\)</span> that forces <span class="math inline">\(A\)</span>, Skeptic has a strategy that forces <span class="math inline">\(A\)</span> and starts with <span class="math inline">\(K_0 = 1\)</span>. If Skeptic has a strategy <span class="math inline">\(\psi\)</span> that forces <span class="math inline">\(A\)</span>, Skeptic has a strategy that forces <span class="math inline">\(A\)</span> and ensures <span class="math inline">\(K_j \ge c\)</span> for any <span class="math inline">\(c \in (-\infty, K_0)\)</span>.</p>
+<p><strong>Definition:</strong><br>
+If Skeptic has a strategy <span class="math inline">\(\psi\)</span> that guarantees that <span class="math inline">\(K_j^\psi \ge 0\)</span> for all <span class="math inline">\(j\)</span> and either <span class="math inline">\(\sup_{j \rightarrow \infty} K_j^\psi = \infty\)</span><br>
+or some event <span class="math inline">\(A\)</span> occurs, then Skeptic can <em>weakly force <span class="math inline">\(A\)</span></em>.</p>
+<p><strong>Lemma:</strong> (Shaver &amp; Vovk, Lemma 1.5)<br>
+If Skeptic can weakly force <span class="math inline">\(A\)</span> in the protocol above, Skeptic can force <span class="math inline">\(A\)</span> in that protocol.</p>
+<p><em>Proof</em>: Suppose Skeptic can weakly force <span class="math inline">\(A\)</span> using the strategy <span class="math inline">\(\psi\)</span>. Define the strategy <span class="math inline">\(\psi'\)</span> as follows:</p>
+<ul>
+<li>Play <span class="math inline">\(\psi\)</span> starting from <span class="math inline">\(K_0 := K_0^\psi\)</span> until <span class="math inline">\(K_j \ge K_0+1\)</span> (or forever if that never happens). Let <span class="math inline">\(m\)</span> be the smallest <span class="math inline">\(j\)</span> s.t. <span class="math inline">\(K_j \ge K_1+1\)</span>. Starting at round <span class="math inline">\(m+1\)</span>, play the strategy <span class="math display">\[\begin{equation}
+M_j := \frac{K_m-1}{K_m} \psi_j^M.
+\end{equation}\]</span> That amounts to setting aside one unit of capital that will never be lost in future play.</li>
+<li>Continue until <span class="math inline">\(K_j \ge K_m+1\)</span>, then set aside another unit of capital by scaling down the moves <span class="math inline">\(\psi_j^M\)</span> further.</li>
+<li>Keep repeating that process</li>
+</ul>
+<p>The resulting strategy has a nonnegative capital process. If <span class="math inline">\(\omega \notin A\)</span>, the original strategy <span class="math inline">\(\psi\)</span> had a supremum of <span class="math inline">\(\infty\)</span>, so this modified strategy would set aside a unit of capital infinitely many times: its capital would tend to infinity. Thus it forces <span class="math inline">\(A\)</span>.</p>
+<p><strong>Lemma:</strong> (Shafer &amp; Vovk, Lemma 1.6)<br>
+If Skeptic can weakly force each of the events <span class="math inline">\(A_1, A_2, \ldots\)</span> in the previous protocol, then Skeptic can weakly force <span class="math inline">\(\cap_i A_i\)</span> in that protocol.</p>
+<p><em>Proof:</em><br>
+Suppose strategy <span class="math inline">\(\psi^k\)</span> weakly forces <span class="math inline">\(A_k\)</span> and (wlog) starts with initial capital <span class="math inline">\(K_0 = 1\)</span>. Since the strategy guarantees <span class="math inline">\(K_j^{\psi^k} \ge 0\)</span> for all <span class="math inline">\(j\)</span>, <span class="math inline">\(M_j \le K_{j-1}\)</span>; thus <span class="math display">\[\begin{equation}
+K_j^{\psi^k} \le 2K_{j-1}^{\psi^k},
+\end{equation}\]</span> and hence <span class="math inline">\(K_j^{\psi^k} \le 2^j\)</span> and <span class="math inline">\(|\psi_j^{k,M}| \le 2^j\)</span> for all <span class="math inline">\(k\)</span> and all <span class="math inline">\(j\)</span>. Now define <span class="math display">\[\begin{equation}
+\psi := \sum_{k \in \mathbb{N}} 2^{-k} \psi^k.
+\end{equation}\]</span> The sums implicit in that sum all converge: the convex combination makes sense mathematically. Since <span class="math inline">\(\psi^k\)</span> weakly forces <span class="math inline">\(A_k\)</span>, <span class="math inline">\(\psi\)</span> weakly forces <span class="math inline">\(A_k\)</span>, starting with initial capital <span class="math inline">\(2^{-k}\)</span>. The strategy <span class="math inline">\(\psi\)</span> thus forces <span class="math inline">\(\cap_k A_k\)</span>.</p>
+<p><strong>Lemma:</strong> (Shafer &amp; Vovk, Lemma 1.7)<br>
+Suppose <span class="math inline">\(\kappa &gt; 0\)</span>. In the protocol above, Skeptic can weakly force <span class="math display">\[\begin{equation}
+{\lim \sup}_{j \rightarrow \infty} \bar{y}_j \le \kappa
+\end{equation}\]</span> and <span class="math display">\[\begin{equation}
+{\lim \inf}_{j \rightarrow \infty} \bar{y}_j \ge -\kappa.
+\end{equation}\]</span></p>
+<p><em>Proof:</em><br>
+Assume wlog that <span class="math inline">\(\kappa \le 1/2\)</span>. Let <span class="math inline">\(\psi\)</span> have <span class="math inline">\(K_0 := 1\)</span> and <span class="math inline">\(M_j := \kappa K_{j-1}\)</span>. Then <span class="math inline">\(K_0^\psi = 1\)</span> and <span class="math display">\[\begin{equation}
+K_j^\psi = \prod_{i=1}^j (1 + \kappa y_i).
+\end{equation}\]</span> Suppose <span class="math inline">\(\omega\)</span> has <span class="math inline">\(\sup_j K_j^\psi(\omega) = C_\omega &lt; \infty\)</span>. Then <span class="math display">\[\begin{equation}
+\sum_{i=1}^j \ln (1+\kappa y_i) \le \ln C_\omega, \;\; \forall j.
+\end{equation}\]</span> Now <span class="math inline">\(\ln(1+t) \ge t - t^2\)</span> for <span class="math inline">\(t \ge -1/2\)</span>, so for all <span class="math inline">\(j\)</span>, <span class="math display">\[\begin{equation}
+\kappa \sum_{i=1}^j y_i - \kappa^2 \sum_{i=1}^j y_i^2 \le \ln C_\omega.
+\end{equation}\]</span> But <span class="math inline">\(\sum_{i=1}^j y_i^2 \le j\)</span>, so <span class="math display">\[\begin{equation}
+\kappa \sum_{i=1}^j y_i - \kappa^2 j \le \ln C_\omega,
+\end{equation}\]</span> i.e., <span class="math display">\[\begin{equation}
+\bar{y}_j \le \frac{\ln C_\omega}{\kappa j} + \kappa,
+\end{equation}\]</span> so the lim sup holds for that <span class="math inline">\(\omega\)</span>. The same argument, mutatis mutandi, shows that the lim inf holds too.</p>
+<p><strong>Proposition:</strong> (Shafer &amp; Vovk, Proposition 1.2)<br>
+Skeptic can force <span class="math inline">\(\lim_{j \rightarrow \infty} \bar{y}_j = 0\)</span>.</p>
+<p><em>Proof:</em><br>
+Skeptic can weakly force <span class="math inline">\(\lim \sup \le \kappa\)</span> and <span class="math inline">\(\lim \inf \ge -\kappa\)</span> for <span class="math inline">\(\kappa = 2^{-k}\)</span>, <span class="math inline">\(k = 1, \ldots\)</span>. Hence Skeptic can weakly force the intersection. Hence Skeptic can force the intersection.</p>
+<p>These ideas can be used to prove important theorems in probability (e.g., the weak law or large numbers) without mentioning or defining probability. The basic equivalence is that the occurrence of an event with probability zero corresponds to the Skeptic winning an unbounded amount of money.</p>
+<section id="warranties" class="level3">
+<h3 class="anchored" data-anchor-id="warranties">Warranties</h3>
+<p>A <em>warranty</em> is a claim that a set of hypotheses contains the truth, analogous to a confidence set. A <em><span class="math inline">\(1/\alpha\)</span></em> warranty corresponds to a <span class="math inline">\(1-\alpha\)</span> confidence set: the set of parameters for which the betting score is not greater than <span class="math inline">\(1/\alpha\)</span>. The Skeptic’s bet against any of the hypotheses (i.e., parameters) in the warranty set would not have turned \<span class="math inline">\(1 into as much as \\\)</span><span class="math inline">\(1/\alpha\)</span>, but the Skeptic would have won at least \$<span class="math inline">\(1/\alpha\)</span> betting against any hypothesis not in the <span class="math inline">\(1/\alpha\)</span>-warranty set. Warranty sets are automatically nested: the <span class="math inline">\(1/\alpha\)</span>-warranty set contains the <span class="math inline">\(1/\alpha'\)</span>-warranty set if <span class="math inline">\(\alpha \ge \alpha'\)</span> for any given betting scheme.</p>
+</section>
+<section id="e-values-formalized" class="level2">
+<h2 class="anchored" data-anchor-id="e-values-formalized">E-values formalized</h2>
+<p><strong>Definition.</strong><br>
+Let <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span> be a probability space, and let <span class="math inline">\(E\)</span> be a random variable <span class="math inline">\(E: \Omega \rightarrow [0, \infty]\)</span> such that <span class="math inline">\(\mathbb{P}(E) := \int_{\Omega} E(\omega) d\mathbb{P}(\omega) \le 1\)</span>. (Note that <span class="math inline">\(E\)</span> may take the value <span class="math inline">\(\infty\)</span>, which corresponds to the strongest possible evidence that the data do not come from <span class="math inline">\(\mathbb{P}\)</span>.) Then <strong><span class="math inline">\(E\)</span> is an <span class="math inline">\(E\)</span>-variable for <span class="math inline">\(\mathbb{P}\)</span>.</strong></p>
+<p>Let <span class="math inline">\(\mathcal{P}\)</span> be a collection of probability distributions on the measurable space <span class="math inline">\((\Omega, \mathcal{F})\)</span>, and let <span class="math inline">\(E\)</span> be a random variable <span class="math inline">\(E: \Omega \rightarrow [0, \infty]\)</span> such that for all <span class="math inline">\(\mathbb{P} \in \mathcal{P}\)</span>, <span class="math inline">\(\mathbb{P}(E) \le 1\)</span>. Then <strong><span class="math inline">\(E\)</span> is an <span class="math inline">\(E\)</span>-variable for <span class="math inline">\(\mathcal{P}\)</span>.</strong></p>
+<p>The set of all <span class="math inline">\(E\)</span>-variables for a collection <span class="math inline">\(\mathcal{P}\)</span> of probability distributions is <span class="math inline">\(\mathcal{E}(\mathcal{P})\)</span>.</p>
+<p>The observed value of an <span class="math inline">\(E\)</span>-variable is an <span class="math inline">\(E\)</span>-value (or <span class="math inline">\(e\)</span>-value).</p>
+<p><strong>Definition.</strong><br>
+Suppose <span class="math inline">\(\Omega\)</span> is a sample space, <span class="math inline">\(\mathcal{F}\)</span> is a sigma-algebra on <span class="math inline">\(\Omega\)</span>, and <span class="math inline">\(\mathbb{F}\)</span> is a filtration on <span class="math inline">\(\mathcal{F}\)</span> indexed by <span class="math inline">\(\mathbb{N}\)</span>. Let <span class="math inline">\(\mathcal{P}_0\)</span> be a collection of distributions such that for each <span class="math inline">\(\mathbb{P} \in \mathcal{P}_0\)</span>, <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{F}, \mathbb{P})\)</span> is a filtered probability space. The nonnegative random variable <span class="math inline">\(E_j\)</span> is a <span class="math inline">\(\mathcal{F}_{j-1}\)</span>-conditional <span class="math inline">\(E\)</span>-variable (for the null hypothesis <span class="math inline">\(\mathcal{P}_0\)</span>) if it is <span class="math inline">\(\mathcal{F}_j\)</span>-measurable and <span class="math display">\[\begin{equation}
+\forall \mathbb{P} \in \mathcal{P}_0, \;\; \mathbb{P} \left ( \mathbb{E}_\mathbb{P} (E_j | \mathcal{F}_{j-1}) \le 1 \right ) = 1.
+\end{equation}\]</span> If for every <span class="math inline">\(j \in \mathbb{N}\)</span>, <span class="math inline">\(E_j\)</span> is a <span class="math inline">\(\mathcal{F}_{j-1}\)</span>-conditional <span class="math inline">\(E\)</span>-variable for <span class="math inline">\(\mathcal{P}_0\)</span>, <span class="math inline">\(\{E_j\}_{j \in \mathbb{N}}\)</span> is a <em>conditional <span class="math inline">\(E\)</span>-variable collection relative to <span class="math inline">\(\mathbb{F} = \{\mathcal{F}_j\}_{j \in \mathbb{N}}\)</span> for <span class="math inline">\(\mathcal{P}_0\)</span></em>, or an <em><span class="math inline">\(E\)</span>-process for <span class="math inline">\(\mathcal{P}_0\)</span></em>.</p>
+<p>The running product of an <span class="math inline">\(E\)</span>-process for <span class="math inline">\(\mathcal{P}_0\)</span> is a test supermartingale for <span class="math inline">\(\mathcal{P}_0\)</span>: define <span class="math inline">\(E^j := \prod_{i=1}^j E_j\)</span>. Then for every <span class="math inline">\(\mathbb{P} \in \mathcal{P}_0\)</span>, <span class="math inline">\((E^j)_{j \in \mathbb{N}}\)</span> is a nonnegative supermartingale starting at 1.</p>
+<p>Conversely, suppose <span class="math inline">\((T_i)_{i \in \mathbb{N}}\)</span> is a test supermartingale for every <span class="math inline">\(\mathbb{P} \in \mathcal{P}_0\)</span>. Then <span class="math inline">\((T_i)_{i \in \mathbb{N}}\)</span> is an <span class="math inline">\(E\)</span>-process for <span class="math inline">\(\mathcal{P}_0\)</span>. (Ramdas et al., 2021) Hence, for any stopping time <span class="math inline">\(\tau\)</span>, <span class="math inline">\(T_\tau\)</span> is an <span class="math inline">\(E\)</span>-value for <span class="math inline">\(\mathcal{P}_0\)</span>. (This allows us to use Ville’s inequality to turn <span class="math inline">\(E\)</span>-processes into sequentially valid <span class="math inline">\(P\)</span>-values.)</p>
+<p><strong>Definition.</strong><br>
+Let <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span> be a probability space, and let <span class="math inline">\(P\)</span> be a random variable <span class="math inline">\(P: \Omega \rightarrow [0, 1]\)</span> such that <span class="math inline">\(\forall p \in [0, 1]\)</span>, <span class="math inline">\(\mathbb{P}(P \le p) \le p\)</span>. Then <strong><span class="math inline">\(P\)</span> is a P-variable for <span class="math inline">\(\mathbb{P}\)</span>.</strong></p>
+<p>Let <span class="math inline">\(\mathcal{P}\)</span> be a collection of probability distributions on the measurable space <span class="math inline">\((\Omega, \mathcal{F})\)</span>, and let <span class="math inline">\(P\)</span> be a random variable <span class="math inline">\(P: \Omega \rightarrow [0, 1]\)</span> such that for all <span class="math inline">\(\mathbb{P} \in \mathcal{P}\)</span>, <span class="math inline">\(\forall p \in [0, 1]\)</span>, <span class="math inline">\(\mathbb{P}(P \le p) \le p\)</span>. Then <strong><span class="math inline">\(P\)</span> is a P-variable for <span class="math inline">\(\mathcal{P}\)</span>.</strong></p>
+<p>The set of all <span class="math inline">\(P\)</span>-variables for a collection <span class="math inline">\(\mathcal{P}\)</span> of probability distributions is <span class="math inline">\(\mathcal{P}(\mathcal{P})\)</span>.</p>
+<p>The observed value of a <span class="math inline">\(P\)</span>-variable is a <span class="math inline">\(P\)</span>-value.</p>
+</section>
+<section id="picking-the-bets" class="level2">
+<h2 class="anchored" data-anchor-id="picking-the-bets">Picking the bets</h2>
+<p>The <em>GRO (growth rate optimal) criterion</em> for testing the null <span class="math inline">\(\mathcal{P}_0\)</span> against a simple alternative <span class="math inline">\(\mathbb{Q}\)</span> is <span class="math display">\[\begin{equation}
+\mathrm{GRO}(\mathbb{Q}) := \sup_{E \in \mathcal{E}(\mathcal{P}_0)} \mathbb{Q} \ln E
+\end{equation}\]</span> Grünwald et al.&nbsp;(2023) show this is equal to <span class="math inline">\(D(\mathbb{Q} || \mathbb{P}_0^*)\)</span> for a particular essentially unique subdistribution <span class="math inline">\(\mathbb{P}_0^*\)</span>.</p>
+<p>The <em>GROW (growth rate optimal in the worst case) criterion</em> for testing the composite null <span class="math inline">\(\mathcal{P}_0\)</span> against the composite alternative <span class="math inline">\(\mathcal{Q}\)</span> is <span class="math display">\[\begin{equation}
+\mathrm{GROW}(\mathcal{Q}) := \sup_{E \in \mathcal{E}(\mathcal{P}_0)} \inf_{\mathbb{Q} \in \mathcal{Q}}
+\mathbb{Q} \ln E.
+\end{equation}\]</span></p>
+<p>The <em>REGROW (relative growth rate in the worst case) criterion</em> requires a bit of math and definitions to set up, but the idea is first to imagine that, if <span class="math inline">\(\mathcal{Q}\)</span> is true, we know <em>which</em> <span class="math inline">\(\mathbb{Q} \in \mathcal{Q}\)</span> is true, so we could pick <span class="math inline">\(E \in \mathcal{E}(\mathcal{P}_0)\)</span> to maximize <span class="math inline">\(\mathbb{Q} \ln E\)</span>. Then we consider picking <span class="math inline">\(E\)</span> so that no matter which <span class="math inline">\(\mathbb{Q} \in \mathcal{Q}\)</span> is true, the expected growth rate would be near that optimum. This is analogous to <em>regret</em> in the context of decision theory.</p>
+</section>
+<section id="converting-between-e-variables-and-p-variables" class="level2">
+<h2 class="anchored" data-anchor-id="converting-between-e-variables-and-p-variables">Converting between <span class="math inline">\(E\)</span>-variables and <span class="math inline">\(P\)</span>-variables</h2>
+<p>Because an <span class="math inline">\(E\)</span>-variable is nonnegative and has expected value 1 under the null, the chance that it exceeds <span class="math inline">\(1/\alpha\)</span> is at most <span class="math inline">\(\alpha\)</span> if the null is true. Thus it’s easy to convert an <span class="math inline">\(E\)</span>-value into a <span class="math inline">\(P\)</span>-value. But it isn’t as easy to convert an <span class="math inline">\(P\)</span>-variable into an <span class="math inline">\(E\)</span>-variable, because all an <span class="math inline">\(E\)</span>-variable has to satisfy is nonnegativity and unit expectation, while a <span class="math inline">\(P\)</span>-variable has to have <span class="math inline">\(\mathbb{P} (P \le p) \le p\)</span> for all <span class="math inline">\(p \in [0, 1]\)</span>. There are transformations that force that inequality, but there is no clear choice among them.</p>
+<section id="p-to-e-calibration-function" class="level3">
+<h3 class="anchored" data-anchor-id="p-to-e-calibration-function"><span class="math inline">\(P\)</span> to <span class="math inline">\(E\)</span> calibration function</h3>
+<p>Suppose <span class="math inline">\(f : [0, 1] \rightarrow [0, \infty]\)</span> is a (<span class="math inline">\(P\)</span>-to-<span class="math inline">\(E\)</span>) calibrator if, for any probability space <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span> and any <span class="math inline">\(P\)</span>-variable <span class="math inline">\(P \in  \mathcal{P}_\mathbb{P}\)</span>, <span class="math inline">\(f(P) \in \mathcal{E}(\mathcal{P})\)</span>.</p>
+<p>A calibrator <span class="math inline">\(f\)</span> <em>dominates</em> a calibrator <span class="math inline">\(g\)</span> if <span class="math inline">\(f \ge g\)</span>; <span class="math inline">\(f\)</span> <em>strictly dominates</em> <span class="math inline">\(g\)</span> if <span class="math inline">\(f \ge g\)</span> and <span class="math inline">\(f \ne g\)</span>. A calibrator is <em>admissible</em> if it is not strictly dominated by any other calibrator.</p>
+<p>The following proposition (Vovk &amp; Wang, 2021 Proposition 2.2) says that a calibrator is a nonnegative decreasing function on <span class="math inline">\([0, 1]\)</span> whose integral is at most 1.</p>
+<p><strong>Proposition.</strong><br>
+A decreasing function <span class="math inline">\(f : [0, 1] \rightarrow [0, \infty]\)</span> is a calibrator if and only if <span class="math inline">\(\int_0^1 fdp \le 1\)</span>. It is admissible if and only if it is upper semicontinuous, <span class="math inline">\(f(0) = \infty\)</span>, and <span class="math inline">\(\int_0^1 fdp = 1\)</span>.</p>
+<p>Examples.</p>
+<p><span class="math display">\[\begin{equation}
+f^\kappa(p) := \kappa p^{\kappa−1}, \;\; \kappa \in (0, 1).
+\end{equation}\]</span></p>
+<p><span class="math display">\[\begin{equation}
+f(p) := \int_0^1 \kappa p^{\kappa-1} d\kappa = \frac{1 + p - p\ln p}{p (\ln p)^2}.
+\end{equation}\]</span></p>
+</section>
+<section id="e-to-p-calibration-function" class="level3">
+<h3 class="anchored" data-anchor-id="e-to-p-calibration-function"><span class="math inline">\(E\)</span> to <span class="math inline">\(P\)</span> calibration function</h3>
+<p>An <span class="math inline">\(E\)</span>-to-<span class="math inline">\(P\)</span> calibrator transforms <span class="math inline">\(E\)</span>-variables to <span class="math inline">\(P\)</span>-variables. A decreasing function <span class="math inline">\(f : [0, \infty] \rightarrow [0, 1]\)</span> is an <span class="math inline">\(E\)</span>-to-<span class="math inline">\(P\)</span> calibrator if, for any probability space <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span> and any <span class="math inline">\(E\)</span>-variable <span class="math inline">\(E\)</span> <span class="math inline">\(f(E)\)</span> is a <span class="math inline">\(P\)</span>-variable for <span class="math inline">\(\mathbb{P}\)</span>. There is a clear “best” <span class="math inline">\(E\)</span>-to-<span class="math inline">\(P\)</span> calibrator: <span class="math inline">\(\min(1, 1/x)\)</span>.</p>
+<p><strong>Proposition:</strong> Vovk &amp; Wang (2020)<br>
+The function <span class="math inline">\(f : [0, \infty] \rightarrow [0, 1]\)</span>, <span class="math inline">\(f(x) := \min(1, 1/x)\)</span> is an <span class="math inline">\(E\)</span>-to<span class="math inline">\(P\)</span> calibrator. It dominates every other <span class="math inline">\(E\)</span>-to-<span class="math inline">\(P\)</span> calibrator, so it is the only admissible <span class="math inline">\(E\)</span>-to-<span class="math inline">\(P\)</span> calibrator.</p>
+<p><em>Proof:</em><br>
+For any nonnegative random variable <span class="math inline">\(E\)</span> with expected value <span class="math inline">\(1\)</span> and any <span class="math inline">\(x \in [0, 1]\)</span>, <span class="math display">\[\begin{eqnarray}
+\mathbb{P}\{f(E) \le x \} &amp;=&amp; \mathbb{P}\{E \ge 1/x \} \\
+&amp;\le &amp; \frac{1/x}{ \mathbb{P}E} \mbox{ (by Markov's inequality)}\\
+&amp;=&amp; 1/x \mbox{ (since } \mathbb{P}E \le 1 \mbox{ )}
+\end{eqnarray}\]</span> To show <span class="math inline">\(\min(1, 1/x)\)</span> is admissible, let <span class="math inline">\(f\)</span> be any other <span class="math inline">\(E\)</span>-to-<span class="math inline">\(P\)</span>-calibrator, and suppose there is some <span class="math inline">\(x \in [0, \infty]\)</span> for which <span class="math inline">\(f(x) &lt; \min(1, 1/x)\)</span>.</p>
+<ul>
+<li><p>Suppose <span class="math inline">\(f(x) &lt; \min(1, 1/x) = 1/x\)</span> for some particular <span class="math inline">\(x &gt; 1\)</span>. Define an <span class="math inline">\(E\)</span>-variable <span class="math inline">\(E\)</span> that has two possible values, 0 and <span class="math inline">\(1/x\)</span>, with <span class="math inline">\(\mathbb{P} \{E = 0 \} = 1-1/x\)</span> and <span class="math inline">\(\mathbb{P} \{E = x \} = 1/x\)</span>. Then Then <span class="math display">\[\begin{equation}
+\mathbb{P} \{f(E) \le f(x)\} = \mathbb{P} \{f(E) = f(x)\} = 1/x &gt; f(x),
+\end{equation}\]</span> so <span class="math inline">\(f(E)\)</span> is not a <span class="math inline">\(P\)</span>-variable.</p></li>
+<li><p>Suppose <span class="math inline">\(f(x) &lt; \min(1, 1/x) = 1\)</span> for some particular <span class="math inline">\(x \in [0, 1]\)</span>. Define an <span class="math inline">\(E\)</span>-variable <span class="math inline">\(E\)</span> with <span class="math inline">\(\mathbb{P}\{ E = x \} = 1\)</span>. Then <span class="math inline">\(\mathbb{P} \{f(E) \le f(x) \} = 1\)</span>, but <span class="math inline">\(f(x) &lt; 1\)</span>, so <span class="math inline">\(f(E)\)</span> is not a <span class="math inline">\(P\)</span>-variable.</p></li>
+</ul>
+</section>
+</section>
+<section id="combining-e-values" class="level2">
+<h2 class="anchored" data-anchor-id="combining-e-values">Combining <span class="math inline">\(E\)</span>-values</h2>
+<p>Combining <span class="math inline">\(P\)</span>-variables is difficult, because the combination needs to have a distribution that satisfies <span class="math inline">\(\mathbb{P}_0\{P_{\mathrm{combined}} \le x\} \le x\)</span>, $ x $: in general, linear combinations and products of <span class="math inline">\(P\)</span>-values do not satisfy that requirement. (See <a href="./tests-combo.ipynb">combining tests</a>.) Fisher’s combining function is an example that works for independent <span class="math inline">\(P\)</span>-values. Sequentially valid <span class="math inline">\(P\)</span>-values are also in general difficult to construct; the notable exception is <span class="math inline">\(P\)</span>-values based on nonnegative supermartingales–which are examples of <span class="math inline">\(E\)</span>-values.</p>
+<p>In contrast, every convex linear combination of nonnegative random variables that each have expected value 1 is a nonnegative random variable with expected value 1, and a product of independent nonnegative random variables with expected value 1 is a nonnegative random variable with expected value 1. The relative simplicity of combining <span class="math inline">\(E\)</span>-variables may be a good reason to use them in applications that involve testing multiple hypotheses, intersection hypotheses, etc.</p>
+<p><strong>Definition.</strong><br>
+An <span class="math inline">\(E\)</span>-merging function of <span class="math inline">\(K\)</span> <span class="math inline">\(E\)</span>-values is an increasing Borel function <span class="math inline">\(F : [0, \infty]^K \rightarrow [0, \infty]\)</span> such that, for any probability space <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span>, if <span class="math inline">\(\{E_j\}_{j=1}^K\)</span> are <span class="math inline">\(E\)</span>-variables variables on that space, so is <span class="math inline">\(F(E_1, \ldots, E_K)\)</span>.</p>
+<p>An <span class="math inline">\(E\)</span>-merging function <span class="math inline">\(F\)</span> is <em>symmetric</em> if it is invariant under permutations of its arguments, i.e., if <span class="math inline">\(F(E_1, \ldots, E_K) = F(E_{\pi_1}, \ldots, E_{\pi_K})\)</span> for every permutation <span class="math inline">\(\pi\)</span> of <span class="math inline">\(\{1, \ldots, K\}\)</span>.</p>
+<p><strong>Definition.</strong><br>
+An <span class="math inline">\(E\)</span>-merging function <span class="math inline">\(F\)</span> <em>essentially dominates</em> an <span class="math inline">\(E\)</span>-merging function <span class="math inline">\(G\)</span> if, for all <span class="math inline">\(e \in [0, \infty)^K\)</span>, <span class="math display">\[\begin{equation}
+G(e) &gt; 1 \;\; \Rightarrow \;\; F(e) \ge G(e).
+\end{equation}\]</span> That is, whenever the <span class="math inline">\(E\)</span>-values merged by <span class="math inline">\(G\)</span> gives evidence against the null, the same <span class="math inline">\(E\)</span>-values merged by <span class="math inline">\(F\)</span> gives stronger evidence against the null.</p>
+<p><strong>Proposition.</strong> (Vovk &amp; Wang)<br>
+The arithmetic mean <span class="math inline">\(M_K(e_1, \ldots, e_K) := \frac{1}{K}\sum_{i=1}^K e_i\)</span> essentially dominates all other symmetric <span class="math inline">\(E\)</span>-merging functions.</p>
+<p><strong>Definition.</strong><br>
+An <em>independent <span class="math inline">\(E\)</span>-merging function (<span class="math inline">\(iE\)</span>-merging function)</em> of <span class="math inline">\(K\)</span> independent <span class="math inline">\(E\)</span>-values is an increasing Borel function <span class="math inline">\(F : [0, \infty]^K \rightarrow [0, \infty]\)</span> such that, for any probability space <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span>, if <span class="math inline">\(\{E_j\}_{j=1}^K\)</span> are independent <span class="math inline">\(E\)</span>-variables variables on that space, then <span class="math inline">\(F(E_1, \ldots, E_K)\)</span> is an <span class="math inline">\(E\)</span>-value on that space.</p>
+<p>Examples of <span class="math inline">\(iE\)</span>-merging functions include multiplication and averaging. In particular, the <span class="math inline">\(U\)</span>-statistics are valid <span class="math inline">\(iE\)</span>-merging functions: <span class="math display">\[\begin{equation}
+   U_n(e_1, \ldots, e_K) := \frac{1}{{K \choose n}} \sum_{\{k_1, \ldots, k_n \} \subset \{1, \ldots, K\}}
+   e_{k_1}e_{k_1} \cdots e_{k_n}, \;\;\; n \in \{0, 1, \ldots, K\}.
+\end{equation}\]</span> For <span class="math inline">\(n=0\)</span>, <span class="math inline">\(U_n = 1\)</span>. For <span class="math inline">\(n=1\)</span>, <span class="math inline">\(U_n\)</span> is the mean of all <span class="math inline">\(K\)</span> <span class="math inline">\(E\)</span>-values. For <span class="math inline">\(n=K\)</span>, <span class="math inline">\(U_n\)</span> is the product of all <span class="math inline">\(K\)</span> <span class="math inline">\(E\)</span>-values. Convex combinations of <span class="math inline">\(U\)</span>-statistics of <span class="math inline">\(E\)</span>-values are also <span class="math inline">\(iE\)</span>-merging functions.</p>
+<p><strong>Definition.</strong> An <span class="math inline">\(iE\)</span>-merging function <span class="math inline">\(F\)</span> <em>weakly dominates</em> an <span class="math inline">\(iE\)</span>-merging function <span class="math inline">\(G\)</span> if, for all <span class="math inline">\((e_1, \ldots , e_K) \in [1, \infty)^K\)</span> (<em>not necessarily in</em> <span class="math inline">\([0, \infty)^K\)</span>, <span class="math display">\[\begin{equation}
+F(e_1, \ldots ,e_K) \ge G(e_1, \ldots , e_K).
+\end{equation}\]</span></p>
+<p><strong>Proposition.</strong> (Vovk &amp; Wang)<br>
+The product <span class="math inline">\((e_1, \ldots, e_K) \rightarrow \prod_{i=1}^K e_j\)</span> weakly dominates every <span class="math inline">\(iE\)</span>-merging function.</p>
+<p>Multiplication can also be used to combine sequential <span class="math inline">\(E\)</span>-values: if the expected value of the next bet given the outcome of all previous bets is always 1, then the betting scores can be multiplied.</p>
+<p>It isn’t always desirable to use symmetric <span class="math inline">\(E\)</span>-merging functions.</p>
+<p>Suppose <span class="math inline">\((E_{jt})_{t \in \mathbb{N}}\)</span> is an <span class="math inline">\(E\)</span>-process for <span class="math inline">\(\mathcal{P}_0\)</span> for the filtration <span class="math inline">\((\mathcal{F}_{jt})_{t \in \mathbb{N}}\)</span>, <span class="math inline">\(j = 1, \ldots, K\)</span>, and let <span class="math inline">\((\gamma_{jt})_{t \in \mathbb{N}}\)</span> be predictable with respect to <span class="math inline">\((\mathcal{F}_{jt})\)</span> and satisfy <span class="math inline">\(\gamma_{jt} \ge 0\)</span> and <span class="math inline">\(\sum_{j=1}^K \gamma_{jt} \le 1\)</span>.</p>
+<p>Define <span class="math inline">\(\gamma_t \cdot E_t := \sum_{j=1}^K  \gamma_{jt} E_{jt}\)</span>. Then <span class="math inline">\((\gamma_t \cdot E_t)_{t \in \mathbb{N}}\)</span> is an <span class="math inline">\(E\)</span>-process for <span class="math inline">\(\mathcal{P}_0\)</span>.</p>
+<p>Can adaptively bet more on <span class="math inline">\(E\)</span>-processes that are growing large.</p>
+</section>
+<section id="testing-multiple-hypotheses-using-e-values" class="level2">
+<h2 class="anchored" data-anchor-id="testing-multiple-hypotheses-using-e-values">Testing multiple hypotheses using <span class="math inline">\(E\)</span>-values</h2>
+<p>See: + Marcus, R., E. Peritz, and K.R. Gabriel, 1976. On Closed Testing Procedures with Special Reference to Ordered Analysis of Variance, <em>Biometrika, 63</em>, 655-660, https://doi.org/10.2307/2335748</p>
+<ul>
+<li>pp1743ff of Vovk &amp; Wang.</li>
+</ul>
+<p>We have a set of <span class="math inline">\(K\)</span> composite null hypotheses, <span class="math inline">\(\{\mathcal{P}_k \}_{k=1}^K\)</span>. We want to test all <span class="math inline">\(K\)</span> hypotheses in such a way that the chance of erroneously rejecting one or more true nulls is at most <span class="math inline">\(\alpha\)</span>; that is, we want the <em>familywise error rate</em> to be at most <span class="math inline">\(\alpha\)</span>.</p>
+<p>Let <span class="math inline">\(\mathcal{P}\)</span> denote the set of all intersections of subsets of <span class="math inline">\(\{\mathcal{P}_k\}\)</span>. The <em>closure principle</em> says that if we test as follows. Suppose we have a level <span class="math inline">\(\alpha\)</span> test of every (composite) null in <span class="math inline">\(\mathcal{P}\)</span>. If we reject a null <span class="math inline">\(\mathcal{P}_0 \in \mathcal{P}\)</span> only if its test and the test of every hypothesis in <span class="math inline">\(\mathcal{P}\)</span> that is a subset of <span class="math inline">\(\mathcal{P}_0\)</span> all reject, then the familywise error rate is at most <span class="math inline">\(\alpha\)</span>.</p>
+<p>The proof is simple. Let <span class="math inline">\(A\)</span> be the event that any <em>true</em> <span class="math inline">\(\mathcal{P}_k\)</span> is rejected. Let <span class="math inline">\(B\)</span> be the event that the intersection of all the true nulls is rejected (that <em>every</em> true null is rejected). Because <span class="math inline">\(\mathcal{P}\)</span> is closed under intersections, the intersection of all true nulls is one of the hypotheses in <span class="math inline">\(\mathcal{P}\)</span>. Then <span class="math display">\[\begin{equation}
+\mathbb{P} \{A \cap B \} = \mathbb{P}(A | B) \mathbb{P}(B) \le \alpha
+\end{equation}\]</span> since the intersection is tested at level <span class="math inline">\(\alpha\)</span>. Clearly $ But since this procedure will only reject a true null if it has also rejected the intersection of all true nulls, <span class="math inline">\(\{A \cap B \} = A\)</span>, and hence <span class="math inline">\(\mathbb{P}(A) \le \alpha\)</span>.</p>
+<p>Let’s translate this into tests using <span class="math inline">\(E\)</span>-values. Suppose that for each hypothesis <span class="math inline">\(k\)</span>, we have an <span class="math inline">\(E\)</span>-variable <span class="math inline">\(E_k\)</span>, i.e., a nonnegative extended-real-valued random variable such that <span class="math display">\[\begin{equation}
+   \mathbb{P}E_k \le 1 \;\;\; \forall \mathbb{P} \in \mathcal{P}_k.
+\end{equation}\]</span> Vovk &amp; Wang give two algorithms, one for any <span class="math inline">\(E\)</span>-values and one for sequential <span class="math inline">\(E\)</span>-values.</p>
+<section id="algorithm-1-adjusting-e-values-for-multiplicity" class="level3">
+<h3 class="anchored" data-anchor-id="algorithm-1-adjusting-e-values-for-multiplicity">Algorithm 1: adjusting <span class="math inline">\(E\)</span>-values for multiplicity</h3>
+<ul>
+<li>Input: a multiset of <span class="math inline">\(E\)</span>-values <span class="math inline">\(e_1, \ldots, e_K\)</span>.</li>
+<li>Order them so that <span class="math inline">\(e_{(1)} \le e_{(2)} \le \cdots \le e_{(K)}\)</span>.</li>
+<li>Set <span class="math inline">\(S_0 := 0\)</span>.</li>
+<li>for <span class="math inline">\(i = 1, \ldots, K\)</span>:
+<ul>
+<li><span class="math inline">\(S_i := S_{i-1} + e_{(i)}\)</span></li>
+</ul></li>
+<li>for <span class="math inline">\(k=1, \ldots, K\)</span>:
+<ul>
+<li><span class="math inline">\(e_{(k)}^* := e_{(k)}\)</span></li>
+<li>for <span class="math inline">\(i = 1, \ldots, k-1\)</span>:
+<ul>
+<li><span class="math inline">\(e := \frac{e_{(k)} + S_i}{i+1}\)</span></li>
+<li><span class="math inline">\(e_{(k)}^* := \min(e_{(k)}^*, e)\)</span></li>
+</ul></li>
+</ul></li>
+</ul>
+</section>
+<section id="algorithm-2-adjusting-sequential-e-values-for-multiplicity" class="level3">
+<h3 class="anchored" data-anchor-id="algorithm-2-adjusting-sequential-e-values-for-multiplicity">Algorithm 2: adjusting sequential <span class="math inline">\(E\)</span>-values for multiplicity</h3>
+<ul>
+<li>Input: a sequence of <span class="math inline">\(E\)</span>-values <span class="math inline">\(e_1, \ldots, e_K\)</span>.</li>
+<li>let <span class="math inline">\(a\)</span> be the product of all the <span class="math inline">\(E\)</span>-values that are less than <span class="math inline">\(1\)</span>, or <span class="math inline">\(1\)</span> if there are none</li>
+<li>for <span class="math inline">\(k=1, \ldots, K\)</span>:
+<ul>
+<li><span class="math inline">\(e_k^* := ae_k\)</span></li>
+</ul></li>
+</ul>
+<p>Both of these ways of adjusting the <span class="math inline">\(E\)</span> values gives familywise valid <span class="math inline">\(E\)</span>-values, in the sense that the expected value of the maximum (across composite nulls) <span class="math inline">\(E\)</span>-value is not greater than <span class="math inline">\(1\)</span>.</p>
+</section>
+</section>
+<section id="controlling-the-false-discovery-rate-fdr-with-p-values-and-e-values" class="level2">
+<h2 class="anchored" data-anchor-id="controlling-the-false-discovery-rate-fdr-with-p-values-and-e-values">Controlling the false discovery rate (FDR) with <span class="math inline">\(P\)</span>-values and <span class="math inline">\(E\)</span>-values</h2>
+<p>See:</p>
+<ul>
+<li><p>Benjamini, Y. and Y. Hochberg, 1995. Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing, <em>JRSSB, 57</em>, 289-300. https://www.jstor.org/stable/2346101</p></li>
+<li><p>Benjamini, Y. and D. Yekutieli, 2001. The control of the false discovery rate in multiple testing under dependency, <em>Ann. Statist., 29</em>, (4) 1165-1188. https://doi.org/10.1214/aos/1013699998</p></li>
+<li><p>Wang and Ramdas, 2022. False Discovery Rate Control with E-values, <em>Journal of the Royal Statistical Society Series B, 84</em>, 822–852. https://doi.org/10.1111/rssb.12489</p></li>
+</ul>
+<p>The <em>False Discovery Rate</em> (FDR) of a testing procedure is the expected fraction of rejected null hypotheses that were indeed false. That is, let <span class="math inline">\(V\)</span> denote the number of incorrectly rejected null hypotheses and let <span class="math inline">\(R\)</span> denote the total number of rejected null hypotheses, and define <span class="math display">\[\begin{equation}
+  \mbox{FDR} := \mathbb{E}(V/R | R&gt;0) \mathbb{P}(R&gt;0).
+\end{equation}\]</span> (The conditioning is to prevent division by zero; it amounts to defining <span class="math inline">\(V/R\)</span> to be zero when <span class="math inline">\(V\)</span> (and therefore also <span class="math inline">\(R\)</span>) is 0. This makes sense because if no hypothesis was rejected, no hypothesis was erroneously rejected.)</p>
+<p>The Benjamini-Hochberg procedure for testing <span class="math inline">\(K\)</span> hypotheses at FDR level <span class="math inline">\(\alpha\)</span> is as follows: Let <span class="math inline">\(\{P_1, \ldots, P_K\}\)</span> be the <span class="math inline">\(P\)</span>-values of the <span class="math inline">\(K\)</span> hypotheses, and let <span class="math inline">\(\{\{P_{(1)}, \ldots, P_{(K)}\}\)</span> be the <span class="math inline">\(P\)</span>-values ordered so that <span class="math inline">\(P_{(1)} \le \cdots \le P_{(K)}\)</span>.</p>
+<ul>
+<li>Find the largest <span class="math inline">\(k\)</span> such that <span class="math inline">\(P_{(k)} \le \frac{k}{K} \alpha\)</span>.</li>
+<li>Reject the corresponding null hypotheses.</li>
+</ul>
+<p>This procedure works for independent <span class="math inline">\(P\)</span>-values and <span class="math inline">\(P\)</span>-values that have <em>positive regression dependence</em>. It guarantees that <span class="math inline">\(\mbox{FDR} \le \frac{m_0}{m}\alpha \le \alpha\)</span>, where <span class="math inline">\(m_0\)</span> is the number of true null hypotheses. The Benjamini-Yekutieli procedure works for arbitrary dependence. It involves an additional function <span class="math inline">\(c(K):= \sum_{i=1}^K 1/i\)</span>:</p>
+<ul>
+<li>Find the largest <span class="math inline">\(k\)</span> such that <span class="math inline">\(P_{(k)} \le \frac{k}{Kc(K)} \alpha\)</span>.</li>
+<li>Reject the corresponding null hypotheses.</li>
+</ul>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/dvukcevic\.github\.io\/tutorial-stark-dec2026");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Built with <a href="https://quarto.org/">Quarto</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/dvukcevic/tutorial-stark-dec2026/blob/main/evalues.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>Content licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

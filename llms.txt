@@ -4,7 +4,13 @@
 
 ## Pages
 
-- [Permutation & Randomisation Tests in Practice](https://dvukcevic.github.io/tutorial-stark-dec2026/index.llms.md)
+- [| Workshop on Randomization and Permutation Inference
+| Department of Econometrics and Business Statistics
+| Monash School of Business
+| Monash University
+](https://dvukcevic.github.io/tutorial-stark-dec2026/notebook.llms.md)
+- [$E$-values and Betting Scores](https://dvukcevic.github.io/tutorial-stark-dec2026/evalues.llms.md)
 - [Part 2: Monte Carlo computation & reproducibility gotchas](https://dvukcevic.github.io/tutorial-stark-dec2026/02_notes_and_lab.llms.md)
 - [Part 1: Design, nulls & test inversion](https://dvukcevic.github.io/tutorial-stark-dec2026/01_notes_and_lab.llms.md)
 - [Part 3: Broader test structures & conformal teaser](https://dvukcevic.github.io/tutorial-stark-dec2026/03_notes_and_lab.llms.md)
+- [Permutation & Randomisation Tests in Practice](https://dvukcevic.github.io/tutorial-stark-dec2026/index.llms.md)

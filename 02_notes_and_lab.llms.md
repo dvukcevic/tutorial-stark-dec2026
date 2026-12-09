@@ -19,7 +19,7 @@ Presented on
 
 ------------------------------------------------------------------------
 
-## 2. Conservative Simulation \\P\\-Values
+## 2. Conservative Simulation $P$-Values
 
 - **Why “plus one adds something”:** `[TODO: Explain why (hits + 1) / (reps + 1) gives a valid/conservative level bound rather than treating Monte Carlo solely as an approximation error]`
 
@@ -40,11 +40,11 @@ Presented on
 
 ------------------------------------------------------------------------
 
-## Hands-On Lab 2: Monte Carlo \\P\\-Values & Sampling Quirks (~15 min)
+## Hands-On Lab 2: Monte Carlo $P$-Values & Sampling Quirks (~15 min)
 
 > **IMPORTANT:**
 >
-> 1.  Implement \\(\text{hits} + 1) / (\text{reps} + 1)\\ for a Monte Carlo test and check how results behave across seeds and replicate counts.
+> 1.  Implement $(\text{hits} + 1) / (\text{reps} + 1)$ for a Monte Carlo test and check how results behave across seeds and replicate counts.
 > 2.  Inspect the starter snippet for a subtle PRNG or sampling quirk and test how it affects output.
 
 `[TODO: Insert starter code chunk in R or Python with # TODO: markers and a small diagnostic/quirk to explore]`

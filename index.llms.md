@@ -23,9 +23,7 @@ The tutorial includes software demos and hands-on coding exercises.
 
 ## Content
 
-1.  [Design, nulls & test inversion](01_notes_and_lab.llms.md)
-2.  [Monte Carlo computation & reproducibility gotchas](02_notes_and_lab.llms.md)
-3.  [Broader test structures & conformal teaser](03_notes_and_lab.llms.md)
+See the [notebook](notebook.llms.md) for a self-contained, interactive version of the tutorial.
 
 ## Setup & prerequisites
 

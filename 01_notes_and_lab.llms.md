@@ -44,9 +44,9 @@ Presented on
 
 > **IMPORTANT:**
 >
-> 1.  Compare a two-sample permutation test against a standard two-sample \\t\\-test on the sample data below.
-> 2.  Invert the test across a grid of candidate shift values \\\Delta\\ to inspect the resulting confidence set.
-> 3.  Note where the \\P\\-value jumps or behaves non-smoothly.
+> 1.  Compare a two-sample permutation test against a standard two-sample $t$-test on the sample data below.
+> 2.  Invert the test across a grid of candidate shift values $\Delta$ to inspect the resulting confidence set.
+> 3.  Note where the $P$-value jumps or behaves non-smoothly.
 
 `[TODO: Insert starter code chunk in R or Python with synthetic/example data and clear # TODO: markers]`
 

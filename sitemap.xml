@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://dvukcevic.github.io/tutorial-stark-dec2026/index.html</loc>
-    <lastmod>2026-12-07T10:23:01.351Z</lastmod>
+    <loc>https://dvukcevic.github.io/tutorial-stark-dec2026/notebook.html</loc>
+    <lastmod>2026-12-09T09:45:55.380Z</lastmod>
+  </url>
+  <url>
+    <loc>https://dvukcevic.github.io/tutorial-stark-dec2026/evalues.html</loc>
+    <lastmod>2026-12-09T09:44:51.434Z</lastmod>
   </url>
   <url>
     <loc>https://dvukcevic.github.io/tutorial-stark-dec2026/02_notes_and_lab.html</loc>
@@ -15,5 +19,9 @@
   <url>
     <loc>https://dvukcevic.github.io/tutorial-stark-dec2026/03_notes_and_lab.html</loc>
     <lastmod>2026-12-07T10:23:01.328Z</lastmod>
+  </url>
+  <url>
+    <loc>https://dvukcevic.github.io/tutorial-stark-dec2026/index.html</loc>
+    <lastmod>2026-12-09T09:57:16.419Z</lastmod>
   </url>
 </urlset>

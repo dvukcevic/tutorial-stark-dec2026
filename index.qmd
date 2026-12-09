@@ -59,10 +59,13 @@ No prior experience with randomisation testing is required.
 
 ## Content
 
+See the [notebook](notebook.qmd) for a self-contained, interactive version of the tutorial.
+
+<!--
 1. [Design, nulls & test inversion](01_notes_and_lab.qmd)
 2. [Monte Carlo computation & reproducibility gotchas](02_notes_and_lab.qmd)
 3. [Broader test structures & conformal teaser](03_notes_and_lab.qmd)
-
+ -->
 
 ## Setup & prerequisites
 

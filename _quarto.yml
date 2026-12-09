@@ -13,15 +13,19 @@ website:
   llms-txt: true
   navbar:
     search: true
-    title: "Nonparametric testing"
+    title: "Randomisation inference"
     left:
       - href: index.qmd
         text: Overview
-      - text: Content
-        menu:
-          - href: 01_notes_and_lab.qmd
-          - href: 02_notes_and_lab.qmd
-          - href: 03_notes_and_lab.qmd
+      #- text: Content
+      #  menu:
+      #    - href: 01_notes_and_lab.qmd
+      #    - href: 02_notes_and_lab.qmd
+      #    - href: 03_notes_and_lab.qmd
+      - href: notebook.qmd
+        text: Notebook
+      - href: evalues.qmd
+        text: E-values
     tools:
       - icon: github
         href: https://github.com/dvukcevic/tutorial-stark-dec2026

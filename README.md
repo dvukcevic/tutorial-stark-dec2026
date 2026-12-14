@@ -37,6 +37,8 @@ Topics include:
 The tutorial includes software demos and hands-on coding exercises. No
 prior experience with randomisation testing is required.
 
+The original version of the content is in the [Monash26.ipynb](https://github.com/pbstark/StatNotes/blob/main/Monash26.ipynb) Jupyter notebook, available in the [StatNotes](https://github.com/pbstark/StatNotes) repository.
+
 
 ## Dependencies and required versions
 

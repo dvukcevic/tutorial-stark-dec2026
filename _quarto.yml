@@ -26,28 +26,17 @@ website:
       - section: Main content
         contents:
           - href: notebook-01-key-ideas.qmd
-            text: Key ideas in this tutorial
           - href: notebook-02-randomized-tests.qmd
-            text: Randomized tests
           - href: notebook-03-motivating-example-rct.qmd
-            text: "Motivating example for permutation/randomization tests: an RCT"
           - href: notebook-04-k-sample-problem-rcts.qmd
-            text: The k-sample problem and RCTs
           - href: notebook-05-pseudorandom-number-generators.qmd
-            text: Pseudo-random number generators and pseudorandom sampling
           - href: notebook-06-monte-carlo-tests.qmd
-            text: Hypothesis tests based on Monte Carlo
           - href: notebook-07-gender-bias-case-study.qmd
-            text: "Case study: Gender Bias in Student Evaluations of Teaching"
           - href: notebook-08-combining-tests.qmd
-            text: Combining tests
           - href: notebook-09-npc-dependent-tests.qmd
-            text: Nonparametric combination of tests (NPC)
           - href: notebook-10-permutation-tests-general.qmd
-            text: Permutation tests in greater generality
       - text: "---"
       - href: references.qmd
-        text: References
       - href: evalues.qmd
         text: E-values (supplementary content)
   page-navigation: true
@@ -86,3 +75,6 @@ execute:
   enabled: true
   engine: knitr
   freeze: auto
+
+filters:
+  - auto-pagetitle.lua

@@ -259,11 +259,11 @@ where $+$ denotes string concatenation, and the resulting string is interpreted 
 
 **“Counter mode.” Hash-based generators of this type have unbounded state spaces.**
 
-Implementation in Python by Ron Rivest: http://people.csail.mit.edu/rivest/sampler.py
+Implementation in Python by Ron Rivest: <http://people.csail.mit.edu/rivest/sampler.py>
 
-Implementation in angular-js by Chris Jerdonek: https://github.com/cjerdonek/quick-sampler
+Implementation in angular-js by Chris Jerdonek: <https://github.com/cjerdonek/quick-sampler>
 
-Implementation in JavaScript by Philip Stark: https://www.stat.berkeley.edu/~stark/Java/Html/sha256Rand.htm
+Implementation in JavaScript by Philip Stark: <https://www.stat.berkeley.edu/~stark/Java/Html/sha256Rand.htm>
 
 #### Variation to take advantage of incremental hashing
 
@@ -476,7 +476,7 @@ def R(n: int, k: int, gen=np.random) -> set:  # Waterman's algorithm R
 R(100,5)
 ```
 
-    {96, 48, 31, 93, 63}
+    {32, 39, 19, 88, 25}
 
 ## R
 
@@ -498,7 +498,7 @@ R <- function(n, k) {
 R(100, 5)
 ```
 
-    [1] 18 31 59 63 91
+    [1] 28 41 58 68 76
 
 ## Algorithm Z, Vitter (1985)
 

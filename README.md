@@ -38,6 +38,23 @@ The tutorial includes software demos and hands-on coding exercises. No
 prior experience with randomisation testing is required.
 
 
+## Dependencies and required versions
+
+The website is built with [Quarto](https://quarto.org/) and executes code using
+the `knitr` engine. It contains examples in both R and Python, so rendering the
+complete site requires R and Python.
+
+- Quarto: 1.11.9 or newer
+- R: 4.2 or newer
+- R package: `knitr`
+- Python: 3.14.7
+- Python packages:
+  - `numpy==2.5.5`
+  - `scipy==1.18.1`
+  - `pandas==3.1.2`
+  - `matplotlib==3.11.2`
+
+
 ## Licence
 
 [![Creative Commons License][cc-img]][cc]  

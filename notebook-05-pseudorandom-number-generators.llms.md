@@ -259,7 +259,7 @@ where $+$ denotes string concatenation, and the resulting string is interpreted 
 
 **“Counter mode.” Hash-based generators of this type have unbounded state spaces.**
 
-Implementation in Python by Ron Rivest: <http://people.csail.mit.edu/rivest/sampler.py>
+Implementation in Python by Ron Rivest: <https://github.com/ron-rivest/consistent_sampler>
 
 Implementation in angular-js by Chris Jerdonek: <https://github.com/cjerdonek/quick-sampler>
 
@@ -476,7 +476,7 @@ def R(n: int, k: int, gen=np.random) -> set:  # Waterman's algorithm R
 R(100,5)
 ```
 
-    {32, 39, 19, 88, 25}
+    {68, 41, 76, 83, 25}
 
 ## R
 
@@ -498,7 +498,7 @@ R <- function(n, k) {
 R(100, 5)
 ```
 
-    [1] 28 41 58 68 76
+    [1] 16 21 51 62 69
 
 ## Algorithm Z, Vitter (1985)
 

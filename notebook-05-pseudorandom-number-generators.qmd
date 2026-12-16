@@ -250,7 +250,7 @@ where $+$ denotes string concatenation, and the resulting string is interpreted 
 
 **"Counter mode."  Hash-based generators of this type have unbounded state spaces.**
 
-Implementation in Python by Ron Rivest: <http://people.csail.mit.edu/rivest/sampler.py>
+Implementation in Python by Ron Rivest: <https://github.com/ron-rivest/consistent_sampler>
 
 Implementation in angular-js by Chris Jerdonek: <https://github.com/cjerdonek/quick-sampler>
 
